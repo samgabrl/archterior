@@ -1,0 +1,721 @@
+export type BudgetFilterOption =
+  | 'Semua Budget'
+  | 'Rp 400 Jt – Rp 1,5 M'
+  | 'Rp 750 Jt – Rp 3 M'
+  | 'Rp 1 M – Rp 5 M+';
+
+export type StyleCategoryOption =
+  | 'Semua Gaya'
+  | 'Contemporary & Eclectic'
+  | 'Tropical & Warm Modern'
+  | 'Modern Classic & Luxury';
+
+export type DesignerBudgetTier = Exclude<BudgetFilterOption, 'Semua Budget'>;
+export type DesignerStyleCategory = Exclude<StyleCategoryOption, 'Semua Gaya'>;
+
+export interface PortfolioProject {
+  imageUrl: string;
+  projectName: string;
+  location: string;
+  roomType: string;
+}
+
+export interface Designer {
+  id: string;
+  prefix: string;
+  name: string;
+  studio: string;
+  city: string;
+  featuredOnHome: boolean;
+  projectBudget: string;
+  designFee: string;
+  feeNote: string;
+  budgetFilter: DesignerBudgetTier;
+  styleCategory: DesignerStyleCategory;
+  styles: string[];
+  specialty: string;
+  bio: string;
+  linkedinUrl: string | null;
+  instagramUrl: string;
+  avatar: string;
+  portfolioProjects: PortfolioProject[];
+  portfolioImages: string[];
+}
+
+export interface MatchmakingStep {
+  number: string;
+  title: string;
+  shortDescription: string;
+  detailedDescription: string;
+  deliverable: string;
+}
+
+export interface CurationPillar {
+  code: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface CuratorMember {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+}
+
+export const HERO_BG_IMAGE =
+  '/assets/aistudio/Gemini_Generated_Image_clrvmgclrvmgclrv__1__1086c841.jfif';
+
+export const LOGO_IMAGE =
+  '/assets/aistudio/Gemini_Generated_Image_hg9kuhg9kuhg9kuh-Photoroom__1__d1cc992f.png';
+
+export const ABOUT_HERO_IMAGE =
+  '/assets/about/about_studio_hero_1795234647437.jpg';
+
+export const ABOUT_PHILOSOPHY_IMAGE =
+  '/assets/about/about_philosophy_studio_1795234646166.jpg';
+
+export const HOME_ABOUT_TEASER_IMAGE =
+  '/assets/about/home_about_teaser_studio_1795315435477.jpg';
+
+export const SERVICE_JOURNEY_BG =
+  '/assets/services/service_journey_corridor_1795238360323.jpg';
+
+export const SERVICE_CTA_TEXTURE =
+  '/assets/services/service_3d_visualization_1795238359909.jpg';
+
+export const DIRECTORY_HERO_BG =
+  '/assets/services/service_journey_corridor_1795238360323.jpg';
+
+export const NAV_LINKS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'portfolio', label: 'Direktori Arsitek', href: '#direktori' },
+  { id: 'services', label: 'Cara Kerja', href: '#cara-kerja' },
+  { id: 'about', label: 'Tentang Kami', href: '#tentang-kami' },
+] as const;
+
+export const FOOTER_MATCHMAKING_LINKS = [
+  { label: 'Kurasi Gaya & Budget', target: 'services' },
+  { label: 'Rekomendasi Prinsipal', target: 'portfolio' },
+  { label: 'Sesi Discovery Call', target: 'services' },
+  { label: 'Pendampingan Brief', target: 'contact' },
+] as const;
+
+export const BUDGET_FILTER_OPTIONS: BudgetFilterOption[] = [
+  'Semua Budget',
+  'Rp 400 Jt – Rp 1,5 M',
+  'Rp 750 Jt – Rp 3 M',
+  'Rp 1 M – Rp 5 M+',
+];
+
+export const STYLE_CATEGORY_OPTIONS: StyleCategoryOption[] = [
+  'Semua Gaya',
+  'Contemporary & Eclectic',
+  'Tropical & Warm Modern',
+  'Modern Classic & Luxury',
+];
+
+export const PROPERTY_TYPES = [
+  'Rumah Tinggal',
+  'Apartemen / Penthouse',
+  'Kafe / Restoran',
+  'Hotel / Vila',
+  'Kantor / Retail',
+] as const;
+
+export const CONSULTATION_BUDGET_RANGES = [
+  'Rp 400 Jt – Rp 750 Jt',
+  'Rp 750 Jt – Rp 1,5 M',
+  'Rp 1,5 M – Rp 3 M',
+  'Rp 3 M – Rp 5 M+',
+] as const;
+
+export const DEFAULT_ARCHITECT_OPTION =
+  'Rekomendasikan Arsitek Paling Cocok untuk Saya';
+
+const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
+  {
+    id: 'agatha-carolina',
+    prefix: 'agatha',
+    name: 'Agatha Carolina',
+    studio: 'Bitte Design Studio',
+    city: 'Jakarta',
+    featuredOnHome: true,
+    projectBudget: 'Rp 400 Jt – Rp 1,5 M',
+    designFee: 'Mulai Rp 450 rb / m²',
+    feeNote: '8% – 12% RAB',
+    budgetFilter: 'Rp 400 Jt – Rp 1,5 M',
+    styleCategory: 'Contemporary & Eclectic',
+    styles: ['Mid-Century Modern', 'Playful Materiality', 'Experiential'],
+    specialty: 'Kafe, Restoran, Retail & Hunian Modern',
+    bio: 'Berdiri sejak 2012, Agatha Carolina melalui Bitte Design Studio dikenal luas lewat eksplorasi material yang berani, estetika mid-century modern, serta penciptaan pengalaman ruang komersial dan hunian yang ikonik.',
+    linkedinUrl: 'https://www.linkedin.com/in/agatha-carolina-3353358a',
+    instagramUrl: 'https://www.instagram.com/agathacarolina',
+    avatar: '/images/designers/agatha-avatar.jpg',
+    portfolioProjects: [
+      {
+        imageUrl: '/images/designers/agatha-1.jpg',
+        projectName: 'Senopati Roastery & Social Bar',
+        location: 'Jakarta Selatan',
+        roomType: 'Cafe & Hospitality',
+      },
+      {
+        imageUrl: '/images/designers/agatha-2.jpg',
+        projectName: 'Kemang Mid-Century Loft',
+        location: 'Jakarta Selatan',
+        roomType: 'Living Lounge',
+      },
+      {
+        imageUrl: '/images/designers/agatha-3.jpg',
+        projectName: 'Dharmawangsa Residence',
+        location: 'Jakarta Selatan',
+        roomType: 'Dining & Pantry',
+      },
+      {
+        imageUrl: '/images/designers/agatha-4.jpg',
+        projectName: 'Kebayoran Creative Study',
+        location: 'Jakarta Selatan',
+        roomType: 'Reading Lounge',
+      },
+      {
+        imageUrl: '/images/designers/agatha-5.jpg',
+        projectName: 'Bitte Tactile Material Studio',
+        location: 'Jakarta Pusat',
+        roomType: 'Material Gallery',
+      },
+      {
+        imageUrl: '/images/designers/agatha-6.jpg',
+        projectName: 'Menteng Private Dining Salon',
+        location: 'Jakarta Pusat',
+        roomType: 'Bespoke Dining',
+      },
+    ],
+  },
+  {
+    id: 'roland-adam',
+    prefix: 'roland',
+    name: 'Roland Adam',
+    studio: 'Goodlife Interior',
+    city: 'Jakarta',
+    featuredOnHome: true,
+    projectBudget: 'Rp 750 Jt – Rp 2,5 M',
+    designFee: 'Mulai Rp 600 rb / m²',
+    feeNote: '8% – 12% RAB',
+    budgetFilter: 'Rp 750 Jt – Rp 3 M',
+    styleCategory: 'Contemporary & Eclectic',
+    styles: ['Refined Contemporary', 'Storytelling Luxury', 'Bespoke'],
+    specialty: 'Hunian Privat, Hospitality & Flagship Showroom',
+    bio: 'Anggota kolektif desainer ternama ID12 yang menghadirkan ruang kontemporer dan neo-klasik berkelas dengan pendekatan storytelling personal serta detail furnitur kustom berpresisi tinggi.',
+    linkedinUrl: 'https://www.linkedin.com/in/roland-adam-a1b01a45',
+    instagramUrl: 'https://www.instagram.com/roland_adam08',
+    avatar: '/images/designers/roland-avatar.jpg',
+    portfolioProjects: [
+      {
+        imageUrl: '/images/designers/roland-1.png',
+        projectName: 'Menteng Heritage Penthouse',
+        location: 'Jakarta Pusat',
+        roomType: 'Grand Living Salon',
+      },
+      {
+        imageUrl: '/images/designers/roland-2.png',
+        projectName: 'Senayan Private Suite',
+        location: 'Jakarta Selatan',
+        roomType: 'Master Suite',
+      },
+      {
+        imageUrl: '/images/designers/roland-3.jpg',
+        projectName: 'Pacific Flagship Lounge',
+        location: 'Jakarta Selatan',
+        roomType: 'Lobby & Reception',
+      },
+      {
+        imageUrl: '/images/designers/roland-4.png',
+        projectName: 'Pondok Indah Bespoke Residence',
+        location: 'Jakarta Selatan',
+        roomType: 'Dining & Kitchen',
+      },
+      {
+        imageUrl: '/images/designers/roland-5.png',
+        projectName: 'Kuningan Penthouse Wardrobe',
+        location: 'Jakarta Selatan',
+        roomType: 'Dressing Gallery',
+      },
+      {
+        imageUrl: '/images/designers/roland-6.jpg',
+        projectName: 'Kemang Storytelling Residence',
+        location: 'Jakarta Selatan',
+        roomType: 'Private Library',
+      },
+    ],
+  },
+  {
+    id: 'eko-priharseno',
+    prefix: 'eko',
+    name: 'Eko Priharseno',
+    studio: 'AEDI Design Bureau',
+    city: 'Jakarta',
+    featuredOnHome: true,
+    projectBudget: 'Rp 850 Jt – Rp 3 M',
+    designFee: 'Mulai Rp 650 rb / m²',
+    feeNote: '8% – 12% RAB',
+    budgetFilter: 'Rp 750 Jt – Rp 3 M',
+    styleCategory: 'Tropical & Warm Modern',
+    styles: ['Warm Contemporary', 'Tactile Craft', 'Serene Minimalism'],
+    specialty: 'Hunian Privat, Show Unit Mewah & Galeri',
+    bio: 'Pendiri AEDI Design Bureau (sejak 2004) dan anggota ID12 yang memadukan ketenangan visual, kejujuran tekstur kriya alami, serta proporsi ruang kontemporer yang hangat dan berkarakter.',
+    linkedinUrl: 'https://www.linkedin.com/in/eko-priharseno-27625a37',
+    instagramUrl: 'https://www.instagram.com/aedidesignbureau',
+    avatar: '/images/designers/eko-avatar.jpg',
+    portfolioProjects: [
+      {
+        imageUrl: '/images/designers/eko-1.jpg',
+        projectName: 'Simprug Serene House',
+        location: 'Jakarta Selatan',
+        roomType: 'Main Living Room',
+      },
+      {
+        imageUrl: '/images/designers/eko-2.jpg',
+        projectName: 'Cilandak Courtyard Villa',
+        location: 'Jakarta Selatan',
+        roomType: 'Family Lounge',
+      },
+      {
+        imageUrl: '/images/designers/eko-3.jpg',
+        projectName: 'Bintaro Private Sanctuary',
+        location: 'Tangerang Selatan',
+        roomType: 'Master Bedroom',
+      },
+      {
+        imageUrl: '/images/designers/eko-4.jpg',
+        projectName: 'AEDI Show Unit Bath',
+        location: 'Jakarta Selatan',
+        roomType: 'Spa Bathroom',
+      },
+      {
+        imageUrl: '/images/designers/eko-5.jpg',
+        projectName: 'Kemang Double-Height Gallery',
+        location: 'Jakarta Selatan',
+        roomType: 'Double-Height Hall',
+      },
+      {
+        imageUrl: '/images/designers/eko-6.jpg',
+        projectName: 'Pondok Indah Warm Pavilion',
+        location: 'Jakarta Selatan',
+        roomType: 'Dining & Lounge',
+      },
+    ],
+  },
+  {
+    id: 'santi-alaysius',
+    prefix: 'santi',
+    name: 'Santi Alaysius',
+    studio: 'Domisilium Studio',
+    city: 'Jakarta & Bali',
+    featuredOnHome: true,
+    projectBudget: 'Rp 1 M – Rp 3,5 M+',
+    designFee: 'Mulai Rp 700 rb / m²',
+    feeNote: '10% – 12% RAB',
+    budgetFilter: 'Rp 1 M – Rp 5 M+',
+    styleCategory: 'Contemporary & Eclectic',
+    styles: ['Eclectic Contemporary', 'Cultural Depth', 'Boutique Luxury'],
+    specialty: 'Hotel Butik, Restoran Fine Dining & Hunian Privat',
+    bio: 'Spesialis hospitality kelas atas, hotel butik, dan hunian kustom yang meramu kekayaan budaya serta kriya lokal dengan sentuhan kontemporer eklektik bertaraf internasional.',
+    linkedinUrl: 'https://www.linkedin.com/in/santi-alaysius-domisilium',
+    instagramUrl: 'https://www.instagram.com/salaysius',
+    avatar: '/images/designers/santi-avatar.png',
+    portfolioProjects: [
+      {
+        imageUrl: '/images/designers/santi-1.jpg',
+        projectName: 'Seminyak Heritage Boutique Hotel',
+        location: 'Seminyak, Bali',
+        roomType: 'Cultural Salon',
+      },
+      {
+        imageUrl: '/images/designers/santi-2.jpg',
+        projectName: 'Menteng Collector Residence',
+        location: 'Jakarta Pusat',
+        roomType: 'Living Salon',
+      },
+      {
+        imageUrl: '/images/designers/santi-3.jpg',
+        projectName: 'Ubud Fine Dining Pavilion',
+        location: 'Ubud, Bali',
+        roomType: 'Dining Room',
+      },
+      {
+        imageUrl: '/images/designers/santi-4.jpg',
+        projectName: 'Sanur Heritage Suite',
+        location: 'Sanur, Bali',
+        roomType: 'Boutique Suite',
+      },
+      {
+        imageUrl: '/images/designers/santi-5.jpg',
+        projectName: 'Peranakan Courtyard House',
+        location: 'Jakarta Pusat',
+        roomType: 'Courtyard Terrace',
+      },
+    ],
+  },
+  {
+    id: 'denny-gondo',
+    prefix: 'denny',
+    name: 'Denny Gondo',
+    studio: 'Studio Air Putih',
+    city: 'Jakarta & Bali',
+    featuredOnHome: true,
+    projectBudget: 'Rp 1,2 M – Rp 4 M+',
+    designFee: 'Mulai Rp 750 rb / m²',
+    feeNote: '8% – 12% RAB',
+    budgetFilter: 'Rp 1 M – Rp 5 M+',
+    styleCategory: 'Tropical & Warm Modern',
+    styles: ['Sleek Tropical Modernism', 'Exposed Concrete & Teak'],
+    specialty: 'Vila Tropis, Hunian Privat & Ruang Komersial',
+    bio: 'Pelopor modernisme tropis Indonesia melalui Studio Air Putih yang menonjolkan presisi bidang beton ekspos, kehangatan kayu jati, dan bukaan ruang lebar yang menyatu dengan lanskap alam.',
+    linkedinUrl: null,
+    instagramUrl: 'https://www.instagram.com/dennygondo',
+    avatar: '/images/designers/denny-avatar.jpg',
+    portfolioProjects: [
+      {
+        imageUrl: '/images/designers/denny-1.jpg',
+        projectName: 'Canggu Concrete Pavilion',
+        location: 'Canggu, Bali',
+        roomType: 'Open Living Deck',
+      },
+      {
+        imageUrl: '/images/designers/denny-2.jpg',
+        projectName: 'Uluwatu Lap Pool Villa',
+        location: 'Uluwatu, Bali',
+        roomType: 'Poolside Pavilion',
+      },
+      {
+        imageUrl: '/images/designers/denny-3.jpg',
+        projectName: 'BSD Tropical Modern House',
+        location: 'Tangerang',
+        roomType: 'Kitchen & Dining',
+      },
+      {
+        imageUrl: '/images/designers/denny-4.jpg',
+        projectName: 'Pantai Indah Open Suite',
+        location: 'Jakarta Utara',
+        roomType: 'Tropical Bedroom',
+      },
+      {
+        imageUrl: '/images/designers/denny-5.jpg',
+        projectName: 'Jimbaran Monolith Spa',
+        location: 'Jimbaran, Bali',
+        roomType: 'Concrete Bath',
+      },
+      {
+        imageUrl: '/images/designers/denny-6.jpg',
+        projectName: 'Seminyak Teak Courtyard',
+        location: 'Seminyak, Bali',
+        roomType: 'Tropical Lounge',
+      },
+    ],
+  },
+  {
+    id: 'revano-satria',
+    prefix: 'revano',
+    name: 'Revano Satria',
+    studio: 'RSI Group (Revastudio)',
+    city: 'Jakarta & Semarang',
+    featuredOnHome: false,
+    projectBudget: 'Rp 1,5 M – Rp 5 M+',
+    designFee: 'Mulai Rp 800 rb / m²',
+    feeNote: '10% – 15% RAB',
+    budgetFilter: 'Rp 1 M – Rp 5 M+',
+    styleCategory: 'Tropical & Warm Modern',
+    styles: ['Architectural Contemporary', 'Sculptural', 'Balanced'],
+    specialty: 'Hunian Skulptural Mewah & Arsitektur Terintegrasi',
+    bio: 'Lulusan AA School London dengan rekam jejak proyek internasional, menghadirkan keselarasan garis arsitektur skulptural yang tegas dengan interior kontemporer yang hangat dan seimbang.',
+    linkedinUrl: 'https://www.linkedin.com/in/revano-satria-a6829b17',
+    instagramUrl: 'https://www.instagram.com/revanosatria',
+    avatar: '/images/designers/revano-avatar.jpg',
+    portfolioProjects: [
+      {
+        imageUrl: '/images/designers/revano-1.jpg',
+        projectName: 'Candi Sculptural Residence',
+        location: 'Semarang',
+        roomType: 'Sculptural Atrium',
+      },
+      {
+        imageUrl: '/images/designers/revano-2.jpg',
+        projectName: 'Nusa Dua Architectural Pavilion',
+        location: 'Nusa Dua, Bali',
+        roomType: 'Reception Hall',
+      },
+      {
+        imageUrl: '/images/designers/revano-3.jpg',
+        projectName: 'SCBD Sky Lounge & Bar',
+        location: 'Jakarta Selatan',
+        roomType: 'Hospitality Bar',
+      },
+      {
+        imageUrl: '/images/designers/revano-4.jpg',
+        projectName: 'Ungaran Hillside Terrace',
+        location: 'Semarang',
+        roomType: 'Dusk Terrace',
+      },
+      {
+        imageUrl: '/images/designers/revano-5.jpg',
+        projectName: 'Menteng Timber Gallery',
+        location: 'Jakarta Pusat',
+        roomType: 'Architectural Corridor',
+      },
+      {
+        imageUrl: '/images/designers/revano-6.jpg',
+        projectName: 'Pondok Indah Cantilever Villa',
+        location: 'Jakarta Selatan',
+        roomType: 'Sculptural Lounge',
+      },
+    ],
+  },
+  {
+    id: 'vivianne-faye',
+    prefix: 'vivianne',
+    name: 'Vivianne Faye',
+    studio: 'Vivianne Faye Interiors',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 1,5 M – Rp 5 M+',
+    designFee: 'Mulai Rp 850 rb / m²',
+    feeNote: '10% – 15% RAB',
+    budgetFilter: 'Rp 1 M – Rp 5 M+',
+    styleCategory: 'Modern Classic & Luxury',
+    styles: ['Refined Luxury', 'Material-Driven', 'Bespoke Residential'],
+    specialty: 'Ultra-Luxury Residential, Penthouse & Furnitur Bespoke',
+    bio: 'Anggota senior ID12 yang dikenal akan kemewahan residensial berkelas tinggi melalui kurasi batu marmer alami, aksen logam hangat, furnitur bespoke, dan tata cahaya dramatis.',
+    linkedinUrl: null,
+    instagramUrl: 'https://www.instagram.com/viviannefaye',
+    avatar: '/images/designers/vivian-avatar.webp',
+    portfolioProjects: [
+      {
+        imageUrl: '/images/designers/vivian-1.webp',
+        projectName: 'Kebayoran Marble Penthouse',
+        location: 'Jakarta Selatan',
+        roomType: 'Grand Living Room',
+      },
+      {
+        imageUrl: '/images/designers/vivian-2.webp',
+        projectName: 'Dharmawangsa Formal Dining',
+        location: 'Jakarta Selatan',
+        roomType: 'Formal Dining',
+      },
+      {
+        imageUrl: '/images/designers/vivian-3.webp',
+        projectName: 'Senopati Ultra-Luxury Suite',
+        location: 'Jakarta Selatan',
+        roomType: 'Master Suite',
+      },
+      {
+        imageUrl: '/images/designers/vivian-4.webp',
+        projectName: 'Private Onyx Spa Suite',
+        location: 'Jakarta Selatan',
+        roomType: 'Private Spa Bath',
+      },
+      {
+        imageUrl: '/images/designers/vivian-5.webp',
+        projectName: 'Pondok Indah Reflection Veranda',
+        location: 'Jakarta Selatan',
+        roomType: 'Veranda & Reflection Pond',
+      },
+      {
+        imageUrl: '/images/designers/vivian-6.webp',
+        projectName: 'Menteng Bespoke Salon',
+        location: 'Jakarta Pusat',
+        roomType: 'Private Salon',
+      },
+    ],
+  },
+  {
+    id: 'shirley-gouw',
+    prefix: 'shirley',
+    name: 'Shirley Gouw',
+    studio: 'Shirley Gouw Interior',
+    city: 'Jakarta',
+    featuredOnHome: true,
+    projectBudget: 'Rp 1,5 M – Rp 5 M+',
+    designFee: 'Mulai Rp 850 rb / m²',
+    feeNote: '10% – 15% RAB',
+    budgetFilter: 'Rp 1 M – Rp 5 M+',
+    styleCategory: 'Modern Classic & Luxury',
+    styles: ['Modern Classic', 'Detailed Luxury', 'Timeless Elegance'],
+    specialty: 'Hunian Klasik Modern & Showroom Mewah',
+    bio: 'Anggota senior ID12 dan ikon gaya Modern Classic di Indonesia yang merancang kediaman serta showroom elite lewat profil molding halus, palet netral hangat, dan keanggunan abadi.',
+    linkedinUrl: null,
+    instagramUrl: 'https://www.instagram.com/shirleygouw_interior',
+    avatar: '/images/designers/shirley-avatar.jpg',
+    portfolioProjects: [
+      {
+        imageUrl: '/images/designers/shirley-1.jpg',
+        projectName: 'Pakubuwono Modern Classic Villa',
+        location: 'Jakarta Selatan',
+        roomType: 'Formal Salon',
+      },
+      {
+        imageUrl: '/images/designers/shirley-2.jpg',
+        projectName: 'Menteng Timeless Residence',
+        location: 'Jakarta Pusat',
+        roomType: 'Living Room',
+      },
+      {
+        imageUrl: '/images/designers/shirley-3.jpg',
+        projectName: 'Kemang Atelier Dining',
+        location: 'Jakarta Selatan',
+        roomType: 'Formal Dining',
+      },
+      {
+        imageUrl: '/images/designers/shirley-4.jpg',
+        projectName: 'Senayan Classic Master Suite',
+        location: 'Jakarta Selatan',
+        roomType: 'Master Bedroom',
+      },
+      {
+        imageUrl: '/images/designers/shirley-5.jpg',
+        projectName: 'Flagship Bespoke Walk-In',
+        location: 'Jakarta Selatan',
+        roomType: 'Dressing Room',
+      },
+      {
+        imageUrl: '/images/designers/shirley-6.jpg',
+        projectName: 'Pondok Indah Classic Conservatory',
+        location: 'Jakarta Selatan',
+        roomType: 'Private Lounge',
+      },
+    ],
+  },
+];
+
+export const DESIGNERS: Designer[] = RAW_DESIGNERS.map((designer) => ({
+  ...designer,
+  portfolioImages: designer.portfolioProjects.map((p) => p.imageUrl),
+}));
+
+export function getDesignerInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 0) return 'AR';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+export const MATCHMAKING_STEPS: MatchmakingStep[] = [
+  {
+    number: '01',
+    title: 'Kirim Brief & Budget',
+    shortDescription:
+      'Sampaikan jenis properti, lokasi, gaya impian, serta kisaran anggaran proyek Anda.',
+    detailedDescription:
+      'Anda mengisi formulir brief terstruktur mencakup tipe properti, lokasi, luas perkiraan, referensi karakter visual, dan rentang investasi proyek. Tim kurator kami memastikan informasi ini siap dievaluasi secara objektif.',
+    deliverable: 'Ringkasan Project Brief & Parameter Anggaran',
+  },
+  {
+    number: '02',
+    title: 'Kurasi & Pencocokan Tepat',
+    shortDescription:
+      'Tim Archterior mencocokkan kebutuhan Anda dengan 2–3 prinsipal desainer yang paling selaras secara gaya dan kapasitas anggaran.',
+    detailedDescription:
+      'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 8 prinsipal terkurasi berdasarkan spesialisasi tipologi ruang, bahasa desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
+    deliverable: 'Shortlist 2–3 Prinsipal Beserta Perbandingan Estimasi Fee',
+  },
+  {
+    number: '03',
+    title: 'Sesi Perkenalan (Discovery Call)',
+    shortDescription:
+      'Kami memfasilitasi pertemuan awal yang terarah antara Anda dan arsitek pilihan tanpa komitmen mengikat.',
+    detailedDescription:
+      'Archterior menjadwalkan sesi perkenalan langsung (daring maupun tatap muka) dengan agenda diskusi yang jelas—agar Anda dapat menilai kecocokan komunikasi, proses kerja, dan visi desain tiap prinsipal.',
+    deliverable: 'Sesi Discovery Call Terfasilitasi Tanpa Komitmen Awal',
+  },
+  {
+    number: '04',
+    title: 'Kesepakatan Transparan',
+    shortDescription:
+      'Lanjutkan kontrak desain dan eksekusi langsung dengan studio terpilih secara aman dan terukur.',
+    detailedDescription:
+      'Setelah menemukan prinsipal yang paling tepat, Anda melanjutkan proposal resmi, survei lokasi, dan perjanjian kerja secara langsung bersama studio terpilih dengan struktur biaya yang terbuka sejak awal.',
+    deliverable: 'Transisi Resmi ke Proposal & Kontrak Studio Terpilih',
+  },
+];
+
+export const CURATION_PILLARS: CurationPillar[] = [
+  {
+    code: '01',
+    title: 'Rekam Jejak Terbangun',
+    description:
+      'Setiap prinsipal dalam direktori Archterior dipilih berdasarkan portofolio karya terbangun nyata—bukan sekadar konsep visual—dengan standar eksekusi detail yang telah teruji di proyek residensial, komersial, maupun hospitality.',
+  },
+  {
+    code: '02',
+    title: 'Kejujuran Karakter Gaya',
+    description:
+      'Kami memetakan identitas desain masing-masing prinsipal secara jernih—mulai dari Contemporary & Eclectic, Tropical & Warm Modern, hingga Modern Classic & Luxury—sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
+  },
+  {
+    code: '03',
+    title: 'Transparansi Investasi',
+    description:
+      'Archterior menampilkan rentang estimasi total proyek dan kisaran jasa desain sejak halaman pertama agar ekspektasi antara pemilik proyek dan studio selaras sebelum sesi diskusi dimulai.',
+  },
+];
+
+export const MATCHMAKING_FAQS: FaqItem[] = [
+  {
+    id: 'faq-biaya-awal',
+    question:
+      'Apakah layanan konsultasi brief dan pencocokan awal di Archterior berbayar?',
+    answer:
+      'Tidak. Pengisian brief, kurasi shortlist prinsipal, hingga fasilitasi sesi perkenalan awal (Discovery Call) disediakan secara gratis untuk klien tanpa komitmen kontrak mengikat.',
+  },
+  {
+    id: 'faq-transparansi-kontrak',
+    question:
+      'Bagaimana sistem kontrak dan transparansi biaya jasa desain dengan prinsipal?',
+    answer:
+      'Archterior bertindak sebagai penengah independen. Setelah Anda memilih prinsipal yang cocok, kontrak perancangan, jadwal pembayaran, dan penawaran resmi disepakati langsung antara Anda dan studio arsitek pilihan tanpa mark-up tersembunyi.',
+  },
+  {
+    id: 'faq-jangkauan-kota',
+    question:
+      'Apakah proyek di luar Jakarta dan Bali dapat difasilitasi oleh Archterior?',
+    answer:
+      'Ya. Meskipun mayoritas studio berbasis di Jakarta, Bali, dan Semarang, seluruh prinsipal terkurasi kami menangani proyek hunian maupun komersial di berbagai kota besar Indonesia seperti Surabaya, Bandung, Surakarta, Yogyakarta, Medan, hingga proyek luar negeri.',
+  },
+  {
+    id: 'faq-belum-yakin-gaya',
+    question:
+      'Bagaimana jika saya belum yakin memilih satu arsitek tertentu?',
+    answer:
+      'Anda cukup memilih opsi "Rekomendasikan Arsitek Paling Cocok untuk Saya" di formulir Konsultasi Brief. Tim kurator Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2–3 rekomendasi prinsipal terbaik.',
+  },
+];
+
+export const CURATORIAL_TEAM: CuratorMember[] = [
+  {
+    id: 'samuel-gabriel',
+    name: 'Samuel Gabriel',
+    role: 'FOUNDER & HEAD OF CURATION',
+    bio: 'Memimpin standar seleksi prinsipal, audit rekam jejak karya terbangun, dan keselarasan brief strategis proyek.',
+    image: '/assets/about/team_samuel_gabriel_1795234648644.jpg',
+  },
+  {
+    id: 'nadia-larasati',
+    name: 'Nadia Larasati',
+    role: 'ARCHITECTURAL STYLE CURATOR',
+    bio: 'Memetakan karakter estetika, bahasa material, dan kesesuaian gaya desain antara referensi klien dan portofolio studio.',
+    image: '/assets/about/team_nadia_larasati_1795234648578.jpg',
+  },
+  {
+    id: 'raka-pratama',
+    name: 'Raka Pratama',
+    role: 'CLIENT MATCHMAKING ADVISOR',
+    bio: 'Mendampingi klien menyusun estimasi anggaran proyek, menjadwalkan Discovery Call, dan memastikan transisi brief berjalan mulus.',
+    image: '/assets/about/team_raka_pratama_1795234649067.jpg',
+  },
+];

@@ -70,11 +70,9 @@ export interface CuratorMember {
   image: string;
 }
 
-export const HERO_BG_IMAGE =
-  '/assets/aistudio/Gemini_Generated_Image_clrvmgclrvmgclrv__1__1086c841.jfif';
+export const HERO_BG_IMAGE = '/assets/hero-bg.jpg';
 
-export const LOGO_IMAGE =
-  '/assets/aistudio/Gemini_Generated_Image_hg9kuhg9kuhg9kuh-Photoroom__1__d1cc992f.png';
+export const LOGO_IMAGE = '/assets/archterior-logo.png';
 
 export const ABOUT_HERO_IMAGE =
   '/assets/about/about_studio_hero_1795234647437.jpg';

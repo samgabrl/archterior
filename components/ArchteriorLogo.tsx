@@ -1,49 +1,57 @@
 'use client';
 
 import Image from 'next/image';
-import { LOGO_IMAGE } from '@/src/data/designers';
+
+const NEW_LOGO_IMAGE = '/assets/aistudio/122209_f24b6fe9.png';
 
 interface ArchteriorLogoProps {
   variant?: 'light' | 'dark';
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'fluid';
   className?: string;
 }
 
 /**
- * Renders the geometric ARCHTERIOR wordmark PNG cropped cleanly to its opaque bounds
- * (1448x160 centered inside a 2048x2048 transparent canvas) and tinted accurately
- * to either #F9F2E4 (Alabaster) or #4A3A34 (Dark Espresso).
+ * Renders the new Archterior wordmark PNG (/assets/aistudio/122209_f24b6fe9.png)
+ * cropped cleanly to its opaque letter bounds (1678x246 inside 2172x724)
+ * with transparent background preserved:
+ * - dark: solid dark charcoal (#000 / #1B1815) via brightness-0
+ * - light: solid pure white (#FFFFFF) via brightness-0 invert
  */
 export default function ArchteriorLogo({
-  variant = 'light',
+  variant = 'dark',
   size = 'md',
   className = '',
 }: ArchteriorLogoProps) {
-  const dimensions = {
-    sm: { box: 'h-[18px] w-[132px]', px: 186, img: 'w-[186px] h-[186px]' },
-    md: { box: 'h-[22px] w-[160px]', px: 224, img: 'w-[224px] h-[224px]' },
-    lg: { box: 'h-[26px] w-[190px]', px: 266, img: 'w-[266px] h-[266px]' },
+  const sizeClass = {
+    sm: 'w-[120px] sm:w-[132px]',
+    md: 'w-[126px] sm:w-[150px] xl:w-[164px]',
+    lg: 'w-[172px] sm:w-[196px]',
+    fluid: 'w-full',
   }[size];
 
-  // Light variant tints black PNG cleanly into warm Alabaster (#F9F2E4)
-  // Dark variant tints black PNG cleanly into Dark Espresso (#4A3A34)
   const filterClass =
     variant === 'light'
-      ? '[filter:brightness(0)_invert(96%)_sepia(14%)_saturate(360%)_hue-rotate(344deg)_brightness(101%)_contrast(96%)]'
-      : '[filter:brightness(0)_invert(21%)_sepia(14%)_saturate(680%)_hue-rotate(334deg)_brightness(94%)_contrast(92%)]';
+      ? '[filter:brightness(0)_invert(1)]'
+      : '[filter:brightness(0)]';
 
   return (
     <span
-      className={`relative block overflow-hidden shrink-0 select-none ${dimensions.box} ${className}`}
+      className={`relative block aspect-[1678/246] shrink-0 select-none overflow-hidden ${sizeClass} ${className}`}
     >
       <Image
-        src={LOGO_IMAGE}
-        alt="ARCHTERIOR"
-        width={dimensions.px}
-        height={dimensions.px}
+        src={NEW_LOGO_IMAGE}
+        alt="Archterior"
+        width={2172}
+        height={724}
         priority
         referrerPolicy="no-referrer"
-        className={`pointer-events-none absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 ${dimensions.img} ${filterClass}`}
+        style={{
+          left: '-14.7795%',
+          top: '-93.0894%',
+          width: '129.4398%',
+          height: '294.3089%',
+        }}
+        className={`pointer-events-none absolute max-w-none ${filterClass}`}
       />
     </span>
   );

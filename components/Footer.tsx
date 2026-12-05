@@ -1,85 +1,146 @@
 'use client';
 
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import {
+  ArrowRight,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Twitter,
+} from 'lucide-react';
 import ArchteriorLogo from '@/components/ArchteriorLogo';
 import type { PageId } from '@/components/Header';
-import { FOOTER_MATCHMAKING_LINKS, NAV_LINKS } from '@/src/data/designers';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
 }
 
-export default function Footer({ onNavigate }: FooterProps) {
-  return (
-    <footer className="border-t border-[#EBD7BE]/15 bg-[#4A3A34] text-[#EBD7BE]">
-      <div className="mx-auto max-w-[1380px] px-6 py-16 sm:px-10 lg:px-14 lg:py-20">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Col 1: Brand Identity */}
-          <div className="lg:col-span-4">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('home');
-              }}
-              aria-label="ARCHTERIOR Home"
-              className="inline-block"
-            >
-              <ArchteriorLogo variant="light" size="md" />
-            </a>
-            <p className="mt-4 max-w-xs font-sans text-[14px] font-light leading-relaxed text-[#EBD7BE]">
-              Platform kurasi independen yang mempertemukan klien dengan
-              prinsipal desainer interior terbaik di Indonesia.
-            </p>
-          </div>
+const FOOTER_SERVICES_LINKS: { label: string; target: PageId }[] = [
+  { label: 'Kurasi Gaya & Anggaran', target: 'services' },
+  { label: 'Rekomendasi Prinsipal', target: 'designer' },
+  { label: 'Sesi Discovery Call', target: 'services' },
+  { label: 'Pendampingan Brief', target: 'contact' },
+];
 
-          {/* Col 2: Navigasi Halaman */}
-          <div className="lg:col-span-2">
-            <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#D0AE92]">
-              Navigasi Halaman
+const FOOTER_COMPANY_LINKS: { label: string; target: PageId; href: string }[] = [
+  { label: 'Home', target: 'home', href: '#home' },
+  { label: 'About Us', target: 'about', href: '#about' },
+  { label: 'Designer', target: 'designer', href: '#designer' },
+  { label: 'Service', target: 'services', href: '#service' },
+  { label: 'Contact Us', target: 'contact', href: '#contact' },
+];
+
+const SOCIAL_LINKS = [
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com',
+    icon: Facebook,
+  },
+  {
+    name: 'X (Twitter)',
+    href: 'https://x.com',
+    icon: Twitter,
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com',
+    icon: Instagram,
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com',
+    icon: Linkedin,
+  },
+] as const;
+
+export default function Footer({ onNavigate }: FooterProps) {
+  const [email, setEmail] = useState('');
+  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+
+  const handleNewsletterSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = email.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setEmailError('Masukkan alamat email yang valid.');
+      setSubscribedEmail(null);
+      return;
+    }
+    setEmailError(null);
+    setSubscribedEmail(trimmed);
+    setEmail('');
+  };
+
+  return (
+    <footer className="bg-[#1B1815] text-[#FFFFFF]">
+      <div className="mx-auto max-w-[1440px] px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pb-14 lg:pt-24">
+        {/* Zona Atas: Headline Saja di Sisi Kiri (Sisi Kanan Dikosongkan) */}
+        <div className="pb-12 sm:pb-14 lg:pb-16">
+          <h2 className="max-w-3xl font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[42px] lg:text-[48px]">
+            <span className="block font-normal">Mewujudkan Ruang yang Terasa</span>
+            <span className="block italic">Indah, Personal &amp; Abadi</span>
+          </h2>
+        </div>
+
+        {/* Zona Tengah: Grid 4 Kolom Berbatas Garis Tipis */}
+        <div className="grid grid-cols-1 divide-y divide-white/[0.12] border-y border-white/[0.12] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-white/[0.12]">
+          {/* Kolom 1: Contact */}
+          <div className="py-9 sm:border-b sm:border-white/[0.12] sm:pr-8 lg:border-b-0 lg:py-11 lg:pr-8">
+            <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
+              Contact
             </h3>
-            <ul className="mt-4 space-y-2.5 font-sans text-[14px]">
-              {NAV_LINKS.map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(link.id);
-                    }}
-                    className="text-[#EBD7BE]/85 transition-colors duration-200 hover:text-[#F9F2E4]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              <li>
+            <ul className="mt-5 space-y-3.5 font-sans text-[13.5px] font-normal leading-relaxed text-[#A6A19C]">
+              <li className="flex items-start gap-2.5">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#A6A19C]"
+                  aria-hidden="true"
+                />
+                <span>
+                  Jl. Slamet Riyadi No. 348, Sriwedari, Laweyan, Surakarta
+                </span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail
+                  className="h-4 w-4 shrink-0 stroke-[1.5] text-[#A6A19C]"
+                  aria-hidden="true"
+                />
                 <a
-                  href="#konsultasi"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('contact');
-                  }}
-                  className="text-[#EBD7BE]/85 transition-colors duration-200 hover:text-[#F9F2E4]"
+                  href="mailto:halo@archterior.id"
+                  className="transition-colors duration-200 hover:text-[#FFFFFF]"
                 >
-                  Konsultasi Brief
+                  halo@archterior.id
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone
+                  className="h-4 w-4 shrink-0 stroke-[1.5] text-[#A6A19C]"
+                  aria-hidden="true"
+                />
+                <a
+                  href="tel:+6281234567890"
+                  className="tabular-nums transition-colors duration-200 hover:text-[#FFFFFF]"
+                >
+                  +62 812-3456-7890
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Alur Pencocokan */}
-          <div className="lg:col-span-3">
-            <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#D0AE92]">
-              Alur Pencocokan
+          {/* Kolom 2: Services */}
+          <div className="py-9 sm:border-b sm:border-l sm:border-white/[0.12] sm:pl-8 lg:border-b-0 lg:border-l-0 lg:px-8 lg:py-11">
+            <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
+              Services
             </h3>
-            <ul className="mt-4 space-y-2.5 font-sans text-[14px]">
-              {FOOTER_MATCHMAKING_LINKS.map((item) => (
+            <ul className="mt-5 space-y-3 font-sans text-[13.5px]">
+              {FOOTER_SERVICES_LINKS.map((item) => (
                 <li key={item.label}>
                   <button
                     type="button"
-                    onClick={() => onNavigate(item.target as PageId)}
-                    className="cursor-pointer text-left text-[#EBD7BE]/85 transition-colors duration-200 hover:text-[#F9F2E4]"
+                    onClick={() => onNavigate(item.target)}
+                    className="cursor-pointer text-left text-[#A6A19C] transition-colors duration-200 hover:text-[#FFFFFF] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
                   >
                     {item.label}
                   </button>
@@ -88,45 +149,125 @@ export default function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          {/* Col 4: Kontak Platform */}
-          <div className="lg:col-span-3">
-            <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#D0AE92]">
-              Kontak Platform
+          {/* Kolom 3: Company */}
+          <div className="py-9 sm:pr-8 lg:px-8 lg:py-11">
+            <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
+              Company
             </h3>
-            <ul className="mt-4 space-y-3 font-sans text-[14px] font-light text-[#EBD7BE]/90">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D0AE92]" />
-                <span>
-                  Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta
-                </span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#D0AE92]" />
-                <a
-                  href="mailto:hello@archterior.id"
-                  className="transition-colors hover:text-[#F9F2E4]"
-                >
-                  hello@archterior.id
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#D0AE92]" />
-                <a
-                  href="tel:+6281234567890"
-                  className="tabular-nums transition-colors hover:text-[#F9F2E4]"
-                >
-                  +62 812-3456-7890
-                </a>
-              </li>
+            <ul className="mt-5 space-y-3 font-sans text-[13.5px]">
+              {FOOTER_COMPANY_LINKS.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.target);
+                    }}
+                    className="text-[#A6A19C] transition-colors duration-200 hover:text-[#FFFFFF] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
+          </div>
+
+          {/* Kolom 4: News Letter */}
+          <div className="py-9 sm:border-l sm:border-white/[0.12] sm:pl-8 lg:border-l-0 lg:py-11 lg:pl-8">
+            <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
+              News Letter
+            </h3>
+            <p className="mt-5 font-sans text-[13.5px] leading-relaxed text-[#A6A19C]">
+              Tetap terinspirasi dengan tren interior dan kurasi desain terbaru.
+            </p>
+
+            <form
+              onSubmit={handleNewsletterSubmit}
+              noValidate
+              className="mt-5"
+            >
+              <div className="flex items-center rounded-full border border-white/20 bg-transparent p-1.5 pl-4 transition-colors focus-within:border-white/45">
+                <label htmlFor="footer-newsletter-email" className="sr-only">
+                  Email untuk newsletter Archterior
+                </label>
+                <input
+                  id="footer-newsletter-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (emailError) setEmailError(null);
+                  }}
+                  placeholder="Enter your email"
+                  className="min-w-0 flex-1 bg-transparent font-sans text-[13px] text-[#FFFFFF] placeholder:text-[#A6A19C] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label="Daftar newsletter"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#FFFFFF] text-[#1B1815] transition-transform duration-200 hover:scale-[1.04] hover:bg-[#F2EDE4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1B1815]"
+                >
+                  <ArrowRight className="h-4 w-4 stroke-[2]" />
+                </button>
+              </div>
+
+              {emailError && (
+                <p className="mt-2 font-sans text-[12px] text-[#E5A99B]">
+                  {emailError}
+                </p>
+              )}
+              {subscribedEmail && (
+                <p className="mt-2 font-sans text-[12px] text-[#D8D3CE]">
+                  Terima kasih, {subscribedEmail} telah terdaftar.
+                </p>
+              )}
+            </form>
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="mt-14 border-t border-[#EBD7BE]/15 pt-6">
-          <p className="font-sans text-[13px] text-[#D0AE92]">
-            © 2026 ARCHTERIOR. Curated Interior Architect Matchmaking Platform.
-          </p>
+        {/* Zona Bawah: Oversized Logo Putih Kiri (~65%) & Social Media Kanan (~35%) */}
+        <div className="mt-12 flex flex-col gap-10 lg:mt-14 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          {/* Sisi Kiri (~65%): Oversized White Archterior Logo */}
+          <div className="w-full lg:w-[65%]">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+              }}
+              aria-label="Archterior — Kembali ke Beranda"
+              className="block w-full max-w-[780px] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1B1815]"
+            >
+              <ArchteriorLogo variant="light" size="fluid" />
+            </a>
+          </div>
+
+          {/* Sisi Kanan (~35%): Social Media & Copyright */}
+          <div className="w-full lg:w-[35%] lg:max-w-[360px]">
+            <h3 className="font-sans text-[14.5px] font-semibold text-[#FFFFFF]">
+              Social Media
+            </h3>
+
+            <div className="mt-4 flex items-center gap-3">
+              {SOCIAL_LINKS.map(({ name, href, icon: Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FFFFFF] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  <Icon className="h-4 w-4 stroke-[1.75]" />
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-6 border-t border-white/[0.12] pt-4">
+              <p className="font-sans text-[12.5px] text-[#A6A19C]">
+                © 2026 Archterior. All Rights Reserved.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
+import ArchteriorLogo from '@/components/ArchteriorLogo';
 import { HEADER_NAV_LINKS } from '@/src/data/designers';
 
 export type PageId = 'home' | 'designer' | 'services' | 'about' | 'contact';
@@ -123,7 +124,7 @@ export default function Header({
             </nav>
           </div>
 
-          {/* Center Column: ARCHTERIOR Wordmark */}
+          {/* Center Column: New Archterior Wordmark Logo */}
           <div className="flex items-center justify-center">
             <a
               href="#home"
@@ -131,14 +132,14 @@ export default function Header({
                 e.preventDefault();
                 handleLinkClick('home');
               }}
-              aria-label="ARCHTERIOR — Kembali ke Beranda"
-              className={`shrink-0 whitespace-nowrap rounded-sm px-1 font-serif text-[18px] font-normal uppercase tracking-[0.22em] transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 sm:text-[21px] xl:text-[22px] ${
+              aria-label="Archterior — Kembali ke Beranda"
+              className={`shrink-0 rounded-sm px-1 py-1 transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${
                 isLight
-                  ? 'text-[#231F1D] focus-visible:ring-[#231F1D] focus-visible:ring-offset-[#F7F4EF]'
-                  : 'text-[#F9F2E4] focus-visible:ring-[#D0AE92] focus-visible:ring-offset-[#4A3A34]'
+                  ? 'focus-visible:ring-[#1B1815] focus-visible:ring-offset-[#F7F4EF]'
+                  : 'focus-visible:ring-[#D0AE92] focus-visible:ring-offset-[#4A3A34]'
               }`}
             >
-              ARCHTERIOR
+              <ArchteriorLogo variant={isLight ? 'dark' : 'light'} size="md" />
             </a>
           </div>
 
@@ -190,9 +191,7 @@ export default function Header({
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#231F1D]/10 pb-5">
-                  <span className="font-serif text-[19px] uppercase tracking-[0.2em] text-[#231F1D]">
-                    ARCHTERIOR
-                  </span>
+                  <ArchteriorLogo variant="dark" size="sm" />
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}

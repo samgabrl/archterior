@@ -230,10 +230,10 @@ export default function ConsultationPage({
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => onNavigate('portfolio')}
+                    onClick={() => onNavigate('designer')}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#4A3A34] px-6 py-3 font-sans text-[14px] font-medium text-[#F9F2E4] transition-colors hover:bg-[#77574A]"
                   >
-                    <span>Kembali ke Direktori Arsitek</span>
+                    <span>Kembali ke Designer</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                   <button

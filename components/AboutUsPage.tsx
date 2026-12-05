@@ -276,10 +276,10 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => onNavigate('portfolio')}
+                    onClick={() => onNavigate('designer')}
                     className="cursor-pointer whitespace-nowrap rounded-full border border-[#EBD7BE]/30 px-4 py-1.5 font-sans text-[12px] uppercase tracking-wider text-[#EBD7BE] transition-colors duration-200 hover:border-[#F9F2E4] hover:bg-[#F9F2E4]/10 hover:text-[#F9F2E4]"
                   >
-                    Direktori Arsitek
+                    Designer
                   </button>
                   <button
                     type="button"

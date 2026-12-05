@@ -373,10 +373,10 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('portfolio')}
+                onClick={() => onNavigate('designer')}
                 className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#EBD7BE]/40 px-6 py-4 font-sans text-[14.5px] font-medium text-[#F9F2E4] transition-colors duration-200 hover:border-[#F9F2E4] hover:bg-[#F9F2E4]/10"
               >
-                <span>Lihat Direktori Arsitek</span>
+                <span>Lihat Designer</span>
               </button>
             </div>
           </div>

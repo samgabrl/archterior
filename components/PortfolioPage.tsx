@@ -143,7 +143,7 @@ export default function PortfolioPage({
             <span aria-hidden="true" className="text-[#D0AE92]/60">
               /
             </span>
-            <span className="text-[#F9F2E4]">Direktori Arsitek</span>
+            <span className="text-[#F9F2E4]">Designer</span>
           </nav>
 
           <motion.div
@@ -155,7 +155,7 @@ export default function PortfolioPage({
               8 PRINSIPAL DESAINER INTERIOR TERKURASI
             </p>
             <h1 className="max-w-3xl font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#F9F2E4] text-balance sm:text-[48px] lg:text-[54px]">
-              Direktori Arsitek &amp; Desainer Interior
+              Designer
             </h1>
             <p className="mt-5 max-w-2xl font-sans text-[15.5px] font-light leading-relaxed text-[#EBD7BE] sm:text-[16px]">
               Telusuri 8 prinsipal desainer interior terkemuka di Indonesia

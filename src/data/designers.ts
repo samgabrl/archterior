@@ -70,9 +70,11 @@ export interface CuratorMember {
   image: string;
 }
 
-export const HERO_BG_IMAGE = '/assets/hero-bg.jpg';
+export const HERO_BG_IMAGE =
+  '/assets/aistudio/Gemini_Generated_Image_clrvmgclrvmgclrv__1__1086c841.jfif';
 
-export const LOGO_IMAGE = '/assets/archterior-logo.png';
+export const LOGO_IMAGE =
+  '/assets/aistudio/Gemini_Generated_Image_hg9kuhg9kuhg9kuh-Photoroom__1__d1cc992f.png';
 
 export const ABOUT_HERO_IMAGE =
   '/assets/about/about_studio_hero_1795234647437.jpg';
@@ -92,16 +94,24 @@ export const SERVICE_CTA_TEXTURE =
 export const DIRECTORY_HERO_BG =
   '/assets/services/service_journey_corridor_1795238360323.jpg';
 
+export const HEADER_NAV_LINKS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About Us', href: '#about' },
+  { id: 'designer', label: 'Designer', href: '#designer' },
+  { id: 'services', label: 'Service', href: '#service' },
+  { id: 'contact', label: 'Contact Us', href: '#contact' },
+] as const;
+
 export const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
-  { id: 'portfolio', label: 'Direktori Arsitek', href: '#direktori' },
+  { id: 'designer', label: 'Designer', href: '#designer' },
   { id: 'services', label: 'Cara Kerja', href: '#cara-kerja' },
   { id: 'about', label: 'Tentang Kami', href: '#tentang-kami' },
 ] as const;
 
 export const FOOTER_MATCHMAKING_LINKS = [
   { label: 'Kurasi Gaya & Budget', target: 'services' },
-  { label: 'Rekomendasi Prinsipal', target: 'portfolio' },
+  { label: 'Rekomendasi Prinsipal', target: 'designer' },
   { label: 'Sesi Discovery Call', target: 'services' },
   { label: 'Pendampingan Brief', target: 'contact' },
 ] as const;

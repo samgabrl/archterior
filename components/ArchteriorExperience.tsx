@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import Header, { type PageId } from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
+import HomeAboutIntroSection from '@/components/HomeAboutIntroSection';
 import StudioSections from '@/components/StudioSections';
 import PortfolioPage from '@/components/PortfolioPage';
 import ServicesPage from '@/components/ServicesPage';
@@ -14,6 +15,26 @@ import PortfolioGalleryModal from '@/components/PortfolioGalleryModal';
 import Footer from '@/components/Footer';
 import type { Designer } from '@/src/data/designers';
 
+const HASH_TO_PAGE: Record<string, PageId> = {
+  '#home': 'home',
+  '#about': 'about',
+  '#tentang-kami': 'about',
+  '#designer': 'designer',
+  '#direktori': 'designer',
+  '#service': 'services',
+  '#cara-kerja': 'services',
+  '#contact': 'contact',
+  '#konsultasi': 'contact',
+};
+
+const PAGE_TO_HASH: Record<PageId, string> = {
+  home: '#home',
+  about: '#about',
+  designer: '#designer',
+  services: '#service',
+  contact: '#contact',
+};
+
 export default function ArchteriorExperience() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
   const [selectedDesigner, setSelectedDesigner] = useState<Designer | null>(
@@ -23,6 +44,18 @@ export default function ArchteriorExperience() {
   const [preselectedDesignerId, setPreselectedDesignerId] = useState<
     string | null
   >(null);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const target = HASH_TO_PAGE[window.location.hash.toLowerCase()];
+      if (target) {
+        setCurrentPage(target);
+      }
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -39,7 +72,13 @@ export default function ArchteriorExperience() {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
     setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      const nextHash = PAGE_TO_HASH[page];
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, '', nextHash);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleRequestDesignerConsultation = (designer: Designer) => {
@@ -47,15 +86,21 @@ export default function ArchteriorExperience() {
     setGalleryDesigner(null);
     setPreselectedDesignerId(designer.id);
     setCurrentPage('contact');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', PAGE_TO_HASH.contact);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  const isLightHeader = currentPage === 'about' || currentPage === 'contact';
+  const isLightHeader =
+    currentPage === 'home' ||
+    currentPage === 'about' ||
+    currentPage === 'contact';
 
   return (
     <div
       className={`min-h-screen w-full overflow-x-clip ${
-        isLightHeader ? 'bg-[#F9F2E4]' : 'bg-[#4A3A34]'
+        isLightHeader ? 'bg-[#F7F4EF]' : 'bg-[#4A3A34]'
       }`}
     >
       <Header
@@ -66,9 +111,9 @@ export default function ArchteriorExperience() {
 
       <main>
         <AnimatePresence mode="wait">
-          {currentPage === 'portfolio' ? (
+          {currentPage === 'designer' ? (
             <PortfolioPage
-              key="direktori-page"
+              key="designer-page"
               onNavigate={handleNavigate}
               onSelectDesigner={(designer) => setSelectedDesigner(designer)}
               onOpenGallery={(designer) => setGalleryDesigner(designer)}
@@ -93,13 +138,16 @@ export default function ArchteriorExperience() {
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             >
               <HeroSection
-                onExploreDirectory={() => handleNavigate('portfolio')}
-                onStartMatchmaking={() => handleNavigate('contact')}
+                onExploreDirectory={() => handleNavigate('designer')}
+              />
+
+              <HomeAboutIntroSection
+                onMoreAboutUs={() => handleNavigate('about')}
               />
 
               <StudioSections
                 onSelectDesigner={(designer) => setSelectedDesigner(designer)}
-                onViewDirectory={() => handleNavigate('portfolio')}
+                onViewDirectory={() => handleNavigate('designer')}
                 onViewHowItWorks={() => handleNavigate('services')}
                 onViewAbout={() => handleNavigate('about')}
                 onStartConsultation={() => handleNavigate('contact')}

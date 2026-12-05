@@ -50,10 +50,10 @@ export default function Header({
 
   const headerBarClasses = isLight
     ? isScrolled
-      ? 'bg-[#F7F4EF]/88 backdrop-blur-md border-b border-[#231F1D]/[0.08] py-3.5 shadow-[0_6px_24px_rgba(35,31,29,0.04)]'
+      ? 'bg-[#FAF8F5]/92 backdrop-blur-md border-b border-[#E5E1DA] py-3.5 shadow-[0_6px_24px_rgba(26,24,22,0.04)]'
       : 'bg-transparent py-5 sm:py-6'
     : isScrolled
-      ? 'bg-[#4A3A34]/95 backdrop-blur-md border-b border-[#EBD7BE]/15 py-3.5 shadow-[0_8px_28px_rgba(32,22,18,0.22)]'
+      ? 'bg-[#1A1816]/95 backdrop-blur-md border-b border-white/[0.12] py-3.5 shadow-[0_8px_28px_rgba(0,0,0,0.22)]'
       : 'bg-transparent py-5 sm:py-6';
 
   const isContactActive = activeSection === 'contact';
@@ -73,8 +73,8 @@ export default function Header({
               aria-expanded={mobileMenuOpen}
               className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 lg:hidden ${
                 isLight
-                  ? 'border-[#231F1D]/15 bg-white/75 text-[#231F1D] hover:border-[#231F1D]/35 hover:bg-white focus-visible:ring-[#231F1D]'
-                  : 'border-[#F9F2E4]/30 bg-[#4A3A34]/40 text-[#F9F2E4] hover:border-[#D0AE92] hover:bg-[#F9F2E4]/10 focus-visible:ring-[#D0AE92]'
+                  ? 'border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:ring-[#1A1816]'
+                  : 'border-white/25 bg-[#1A1816]/45 text-[#FFFFFF] hover:border-[#FFFFFF] hover:bg-white/10 focus-visible:ring-[#FFFFFF]'
               }`}
             >
               <Menu className="h-[18px] w-[18px] stroke-[1.75]" />
@@ -97,11 +97,11 @@ export default function Header({
                     className={`relative shrink-0 whitespace-nowrap py-1 font-sans text-[13px] tracking-[0.015em] transition-colors duration-200 focus-visible:outline-none focus-visible:underline xl:text-[13.5px] ${
                       isLight
                         ? isActive
-                          ? 'font-medium text-[#231F1D]'
-                          : 'text-[#231F1D]/75 hover:text-[#231F1D]'
+                          ? 'font-medium text-[#1A1816]'
+                          : 'text-[#635F5A] hover:text-[#1A1816]'
                         : isActive
-                          ? 'font-medium text-[#F9F2E4]'
-                          : 'text-[#F9F2E4]/80 hover:text-[#D0AE92]'
+                          ? 'font-medium text-[#FFFFFF]'
+                          : 'text-[#D4D0CA] hover:text-[#FFFFFF]'
                     }`}
                   >
                     {link.label}
@@ -114,7 +114,7 @@ export default function Header({
                           damping: 34,
                         }}
                         className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] ${
-                          isLight ? 'bg-[#231F1D]' : 'bg-[#D0AE92]'
+                          isLight ? 'bg-[#1A1816]' : 'bg-[#FFFFFF]'
                         }`}
                       />
                     )}
@@ -135,8 +135,8 @@ export default function Header({
               aria-label="Archterior — Kembali ke Beranda"
               className={`shrink-0 rounded-sm px-1 py-1 transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${
                 isLight
-                  ? 'focus-visible:ring-[#1B1815] focus-visible:ring-offset-[#F7F4EF]'
-                  : 'focus-visible:ring-[#D0AE92] focus-visible:ring-offset-[#4A3A34]'
+                  ? 'focus-visible:ring-[#1A1816] focus-visible:ring-offset-[#FAF8F5]'
+                  : 'focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
               }`}
             >
               <ArchteriorLogo variant={isLight ? 'dark' : 'light'} size="md" />
@@ -151,11 +151,11 @@ export default function Header({
               className={`inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 font-sans text-[12px] font-medium tracking-[0.015em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:px-5 sm:py-2.5 sm:text-[13px] ${
                 isLight
                   ? isContactActive
-                    ? 'border border-[#231F1D] bg-[#231F1D] text-[#F7F4EF] focus-visible:ring-[#231F1D] focus-visible:ring-offset-[#F7F4EF]'
-                    : 'border border-[#231F1D]/12 bg-white/95 text-[#231F1D] shadow-[0_2px_10px_rgba(35,31,29,0.05)] hover:border-[#231F1D] hover:bg-[#231F1D] hover:text-[#F7F4EF] focus-visible:ring-[#231F1D] focus-visible:ring-offset-[#F7F4EF]'
+                    ? 'border border-[#1A1816] bg-[#1A1816] text-[#FFFFFF] focus-visible:ring-[#1A1816] focus-visible:ring-offset-[#FAF8F5]'
+                    : 'border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:ring-[#1A1816] focus-visible:ring-offset-[#FAF8F5]'
                   : isContactActive
-                    ? 'border border-[#F9F2E4] bg-[#F9F2E4] text-[#231F1D] focus-visible:ring-[#F9F2E4] focus-visible:ring-offset-[#4A3A34]'
-                    : 'border border-[#F9F2E4]/25 bg-[#F9F2E4] text-[#231F1D] shadow-[0_4px_16px_rgba(24,16,13,0.18)] hover:bg-[#EBD7BE] focus-visible:ring-[#F9F2E4] focus-visible:ring-offset-[#4A3A34]'
+                    ? 'border border-[#FFFFFF] bg-[#FFFFFF] text-[#1A1816] focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
+                    : 'border border-white/25 bg-[#FFFFFF] text-[#1A1816] hover:bg-[#EAE6DF] focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
               }`}
             >
               Contact Us
@@ -179,7 +179,7 @@ export default function Header({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="absolute inset-0 bg-[#231F1D]/45 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#1A1816]/45 backdrop-blur-sm"
             />
 
             <motion.aside
@@ -187,16 +187,16 @@ export default function Header({
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-y-0 left-0 flex w-full max-w-[310px] flex-col justify-between border-r border-[#231F1D]/10 bg-[#F7F4EF] p-6 text-[#231F1D] shadow-2xl"
+              className="absolute inset-y-0 left-0 flex w-full max-w-[310px] flex-col justify-between border-r border-[#E5E1DA] bg-[#FAF8F5] p-6 text-[#1A1816] shadow-2xl"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[#231F1D]/10 pb-5">
+                <div className="flex items-center justify-between border-b border-[#E5E1DA] pb-5">
                   <ArchteriorLogo variant="dark" size="sm" />
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Tutup menu"
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#231F1D]/15 bg-white text-[#231F1D] transition-colors hover:border-[#231F1D]"
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] transition-colors hover:border-[#1A1816]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -213,15 +213,15 @@ export default function Header({
                           e.preventDefault();
                           handleLinkClick(link.id);
                         }}
-                        className={`flex items-center justify-between border-b border-[#231F1D]/[0.08] py-4 font-sans text-[16px] transition-colors ${
+                        className={`flex items-center justify-between border-b border-[#E5E1DA] py-4 font-sans text-[16px] transition-colors ${
                           isActive
-                            ? 'font-medium text-[#231F1D]'
-                            : 'text-[#5C524B] hover:text-[#231F1D]'
+                            ? 'font-medium text-[#1A1816]'
+                            : 'text-[#635F5A] hover:text-[#1A1816]'
                         }`}
                       >
                         <span>{link.label}</span>
                         {isActive && (
-                          <span className="h-[1.5px] w-5 bg-[#231F1D]" />
+                          <span className="h-[1.5px] w-5 bg-[#1A1816]" />
                         )}
                       </a>
                     );
@@ -229,18 +229,18 @@ export default function Header({
                 </nav>
               </div>
 
-              <div className="border-t border-[#231F1D]/10 pt-5">
-                <p className="font-serif text-[19px] text-[#231F1D]">
+              <div className="border-t border-[#E5E1DA] pt-5">
+                <p className="font-serif text-[19px] text-[#1A1816]">
                   Mulai Proyek Ruang Anda
                 </p>
-                <p className="mt-1 font-sans text-[13px] leading-relaxed text-[#6E655E]">
+                <p className="mt-1 font-sans text-[13px] leading-relaxed text-[#635F5A]">
                   Diskusikan kebutuhan desain dan anggaran bersama tim kurator
                   Archterior.
                 </p>
                 <button
                   type="button"
                   onClick={() => handleLinkClick('contact')}
-                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#231F1D] px-5 py-3 font-sans text-[13.5px] font-medium text-[#F7F4EF] transition-colors hover:bg-[#3A322E]"
+                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1A1816] px-5 py-3 font-sans text-[13.5px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
                 >
                   <span>Contact Us</span>
                   <ArrowRight className="h-4 w-4" />

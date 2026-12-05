@@ -24,8 +24,8 @@ export function DesignerAvatar({
   name,
   sizeClass = 'w-16 h-16',
   textSizeClass = 'text-lg',
-  borderClass = 'ring-1 ring-[#2C221E]/15',
-  fallbackBgClass = 'bg-[#3A2D27] text-[#F5F0EC]',
+  borderClass = 'ring-1 ring-[#1A1816]/15',
+  fallbackBgClass = 'bg-[#2A2724] text-[#FAF8F5]',
   className = '',
 }: DesignerAvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -76,7 +76,7 @@ export function DesignerPolaroidPortrait({
   const initials = getDesignerInitials(name);
 
   return (
-    <div className="relative aspect-square w-full overflow-hidden bg-[#3A2D27]">
+    <div className="relative aspect-square w-full overflow-hidden bg-[#2A2724]">
       {!hasError ? (
         <Image
           src={src}
@@ -90,9 +90,9 @@ export function DesignerPolaroidPortrait({
       ) : (
         <div
           aria-label={name}
-          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#4A3B33] to-[#2B211C]"
+          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2E2B28] to-[#1A1816]"
         >
-          <span className="select-none font-serif text-2xl tracking-wider text-[#F5F0EC] sm:text-3xl">
+          <span className="select-none font-serif text-2xl tracking-wider text-[#FAF8F5] sm:text-3xl">
             {initials}
           </span>
         </div>
@@ -113,8 +113,7 @@ interface DesignerPortfolioImageProps {
 }
 
 /**
- * Portfolio cover / gallery image with a refined warm architectural gradient
- * fallback (no duplicate centered initials or repeated studio names).
+ * Portfolio cover / gallery image with a refined charcoal gradient fallback.
  */
 export function DesignerPortfolioImage({
   src,
@@ -132,14 +131,14 @@ export function DesignerPortfolioImage({
       <div
         role="img"
         aria-label={alt}
-        className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#4A3B33] to-[#261D19]"
+        className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#2E2B28] to-[#1A1816]"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 75% 25%, rgba(208, 174, 146, 0.14) 0%, transparent 58%)',
+              'radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.08) 0%, transparent 58%)',
           }}
         />
       </div>

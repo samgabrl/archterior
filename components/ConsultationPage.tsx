@@ -103,7 +103,7 @@ export default function ConsultationPage({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full bg-[#F9F2E4] text-[#4A3A34]"
+      className="w-full bg-[#FAF8F5] text-[#1A1816]"
     >
       {/* ====================================================================
           TOP EDITORIAL HEADER
@@ -111,29 +111,29 @@ export default function ConsultationPage({
       <section className="mx-auto max-w-7xl px-6 pb-10 pt-32 md:px-12">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2.5 font-sans text-[12px] uppercase tracking-[0.18em] text-[#A8836C]"
+          className="flex items-center gap-2.5 font-sans text-[12px] uppercase tracking-[0.18em] text-[#85807A]"
         >
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="cursor-pointer transition-colors duration-200 hover:text-[#4A3A34] focus-visible:outline-none focus-visible:underline"
+            className="cursor-pointer transition-colors duration-200 hover:text-[#1A1816] focus-visible:outline-none focus-visible:underline"
           >
             Home
           </button>
-          <span aria-hidden="true" className="text-[#D0AE92]">
+          <span aria-hidden="true" className="text-[#85807A]/60">
             /
           </span>
-          <span className="text-[#4A3A34]">Konsultasi Brief</span>
+          <span className="text-[#1A1816]">Konsultasi Brief</span>
         </nav>
 
         <div className="mt-6 max-w-3xl">
-          <p className="mb-3 font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#A8836C]">
+          <p className="mb-3 font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#85807A]">
             FORMULIR PENCOCOKAN PRINSIPAL · GRATIS
           </p>
-          <h1 className="font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#4A3A34] text-balance sm:text-[48px]">
+          <h1 className="font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#1A1816] text-balance sm:text-[48px]">
             Sampaikan Brief Ruang &amp; Estimasi Anggaran Proyek Anda
           </h1>
-          <p className="mt-4 font-sans text-[15.5px] leading-relaxed text-[#77574A] sm:text-[16px]">
+          <p className="mt-4 font-sans text-[15.5px] leading-relaxed text-[#635F5A] sm:text-[16px]">
             Tim kurator independen Archterior akan meninjau kebutuhan ruang,
             preferensi estetika, dan skala budget Anda untuk menyiapkan
             rekomendasi prinsipal serta menjadwalkan sesi Discovery Call dalam
@@ -154,22 +154,22 @@ export default function ConsultationPage({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className="rounded-[24px] border border-[#D0AE92]/55 bg-[#FDFBF7] p-7 shadow-sm sm:p-10"
+                className="rounded-[24px] border border-[#E6E2DC] bg-[#FFFFFF] p-7 shadow-sm sm:p-10"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#4A3A34] text-[#F9F2E4]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1A1816] text-[#FFFFFF]">
                   <Check className="h-6 w-6" />
                 </span>
 
-                <p className="mt-5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#A8836C]">
+                <p className="mt-5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#85807A]">
                   BRIEF PENCOCOKAN DITERIMA
                 </p>
-                <h2 className="mt-1.5 font-serif text-[30px] leading-tight text-[#4A3A34] sm:text-[34px]">
+                <h2 className="mt-1.5 font-serif text-[30px] leading-tight text-[#1A1816] sm:text-[34px]">
                   Terima Kasih, {submittedBrief.fullName}
                 </h2>
-                <p className="mt-3 font-sans text-[15px] leading-relaxed text-[#77574A]">
+                <p className="mt-3 font-sans text-[15px] leading-relaxed text-[#635F5A]">
                   Tim kurator Archterior telah menerima detail brief Anda dan
                   akan menghubungi Anda melalui WhatsApp di{' '}
-                  <strong className="font-medium text-[#4A3A34] tabular-nums">
+                  <strong className="font-medium text-[#1A1816] tabular-nums">
                     {submittedBrief.whatsapp}
                   </strong>{' '}
                   dalam 1×24 jam hari kerja untuk langkah kurasi &amp;
@@ -177,49 +177,49 @@ export default function ConsultationPage({
                 </p>
 
                 {/* Brief Summary Breakdown */}
-                <div className="mt-7 rounded-2xl border border-[#D0AE92]/45 bg-[#EBD7BE]/35 p-5 sm:p-6">
-                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#77574A]">
+                <div className="mt-7 rounded-2xl border border-[#E5E1DA] bg-[#F2EFEA] p-5 sm:p-6">
+                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#85807A]">
                     Ringkasan Brief Proyek Anda
                   </p>
                   <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#77574A]">
+                      <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#85807A]">
                         Pilihan Arsitek
                       </dt>
-                      <dd className="mt-0.5 font-serif text-[18px] text-[#4A3A34]">
+                      <dd className="mt-0.5 font-serif text-[18px] text-[#1A1816]">
                         {submittedBrief.selectedArchitect}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#77574A]">
+                      <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#85807A]">
                         Estimasi Total Budget
                       </dt>
-                      <dd className="mt-0.5 font-sans text-[15px] font-semibold text-[#4A3A34] tabular-nums">
+                      <dd className="mt-0.5 font-sans text-[15px] font-semibold text-[#1A1816] tabular-nums">
                         {submittedBrief.projectBudget}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#77574A]">
+                      <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#85807A]">
                         Tipe Properti
                       </dt>
-                      <dd className="mt-0.5 font-sans text-[14.5px] text-[#4A3A34]">
+                      <dd className="mt-0.5 font-sans text-[14.5px] text-[#1A1816]">
                         {submittedBrief.propertyType}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#77574A]">
+                      <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#85807A]">
                         Kota / Lokasi Proyek
                       </dt>
-                      <dd className="mt-0.5 font-sans text-[14.5px] text-[#4A3A34]">
+                      <dd className="mt-0.5 font-sans text-[14.5px] text-[#1A1816]">
                         {submittedBrief.city}
                       </dd>
                     </div>
                     {submittedBrief.notes.trim() && (
                       <div className="sm:col-span-2">
-                        <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#77574A]">
+                        <dt className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#85807A]">
                           Catatan Kebutuhan &amp; Gaya Ruang
                         </dt>
-                        <dd className="mt-1 font-sans text-[14px] leading-relaxed text-[#4A3A34]/85">
+                        <dd className="mt-1 font-sans text-[14px] leading-relaxed text-[#635F5A]">
                           {submittedBrief.notes}
                         </dd>
                       </div>
@@ -231,7 +231,7 @@ export default function ConsultationPage({
                   <button
                     type="button"
                     onClick={() => onNavigate('designer')}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#4A3A34] px-6 py-3 font-sans text-[14px] font-medium text-[#F9F2E4] transition-colors hover:bg-[#77574A]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1A1816] px-6 py-3 font-sans text-[14px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
                   >
                     <span>Kembali ke Designer</span>
                     <ArrowRight className="h-4 w-4" />
@@ -239,7 +239,7 @@ export default function ConsultationPage({
                   <button
                     type="button"
                     onClick={handleResetForm}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#4A3A34]/30 px-5 py-3 font-sans text-[14px] font-medium text-[#4A3A34] transition-colors hover:border-[#4A3A34] hover:bg-[#4A3A34]/5"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-3 font-sans text-[14px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF]"
                   >
                     <RotateCcw className="h-4 w-4" />
                     <span>Kirim Brief Lainnya</span>
@@ -250,7 +250,7 @@ export default function ConsultationPage({
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="rounded-[24px] border border-[#D0AE92]/50 bg-[#FDFBF7] p-6 shadow-sm sm:p-9"
+                className="rounded-[24px] border border-[#E6E2DC] bg-[#FFFFFF] p-6 shadow-sm sm:p-9"
               >
                 <div className="space-y-5">
                   {/* Row 1: Nama Lengkap + Nomor WhatsApp */}
@@ -258,9 +258,9 @@ export default function ConsultationPage({
                     <div>
                       <label
                         htmlFor="brief-fullname"
-                        className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#77574A]"
+                        className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
                       >
-                        Nama Lengkap <span className="text-[#A8836C]">*</span>
+                        Nama Lengkap <span className="text-[#1A1816]">*</span>
                       </label>
                       <input
                         id="brief-fullname"
@@ -274,16 +274,16 @@ export default function ConsultationPage({
                           }))
                         }
                         placeholder="Contoh: Hendra Wijaya"
-                        className="mt-2 w-full rounded-xl border border-[#4A3A34]/20 bg-[#F9F2E4]/55 px-4 py-3 font-sans text-[14.5px] text-[#4A3A34] placeholder:text-[#4A3A34]/40 focus:border-[#A8836C] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="brief-whatsapp"
-                        className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#77574A]"
+                        className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
                       >
-                        Nomor WhatsApp <span className="text-[#A8836C]">*</span>
+                        Nomor WhatsApp <span className="text-[#1A1816]">*</span>
                       </label>
                       <input
                         id="brief-whatsapp"
@@ -297,7 +297,7 @@ export default function ConsultationPage({
                           }))
                         }
                         placeholder="Contoh: 0812-3456-7890"
-                        className="mt-2 w-full rounded-xl border border-[#4A3A34]/20 bg-[#F9F2E4]/55 px-4 py-3 font-sans text-[14.5px] text-[#4A3A34] tabular-nums placeholder:text-[#4A3A34]/40 focus:border-[#A8836C] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] tabular-nums placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -307,10 +307,10 @@ export default function ConsultationPage({
                     <div>
                       <label
                         htmlFor="brief-city"
-                        className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#77574A]"
+                        className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
                       >
                         Kota / Lokasi Proyek{' '}
-                        <span className="text-[#A8836C]">*</span>
+                        <span className="text-[#1A1816]">*</span>
                       </label>
                       <input
                         id="brief-city"
@@ -324,14 +324,14 @@ export default function ConsultationPage({
                           }))
                         }
                         placeholder="Contoh: Jakarta Selatan / Canggu, Bali"
-                        className="mt-2 w-full rounded-xl border border-[#4A3A34]/20 bg-[#F9F2E4]/55 px-4 py-3 font-sans text-[14.5px] text-[#4A3A34] placeholder:text-[#4A3A34]/40 focus:border-[#A8836C] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="brief-property-type"
-                        className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#77574A]"
+                        className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
                       >
                         Tipe Properti
                       </label>
@@ -344,7 +344,7 @@ export default function ConsultationPage({
                             propertyType: e.target.value,
                           }))
                         }
-                        className="mt-2 w-full rounded-xl border border-[#4A3A34]/20 bg-[#F9F2E4]/55 px-4 py-3 font-sans text-[14.5px] text-[#4A3A34] focus:border-[#A8836C] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
                       >
                         {PROPERTY_TYPES.map((type) => (
                           <option key={type} value={type}>
@@ -359,7 +359,7 @@ export default function ConsultationPage({
                   <div>
                     <label
                       htmlFor="brief-architect"
-                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#77574A]"
+                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
                     >
                       Pilihan Arsitek
                     </label>
@@ -372,7 +372,7 @@ export default function ConsultationPage({
                           selectedArchitect: e.target.value,
                         }))
                       }
-                      className="mt-2 w-full rounded-xl border border-[#4A3A34]/20 bg-[#F9F2E4]/55 px-4 py-3 font-sans text-[14.5px] text-[#4A3A34] focus:border-[#A8836C] focus:bg-white focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
                     >
                       <option value={DEFAULT_ARCHITECT_OPTION}>
                         {DEFAULT_ARCHITECT_OPTION}
@@ -390,7 +390,7 @@ export default function ConsultationPage({
                   <div>
                     <label
                       htmlFor="brief-budget"
-                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#77574A]"
+                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
                     >
                       Estimasi Total Budget Proyek
                     </label>
@@ -403,7 +403,7 @@ export default function ConsultationPage({
                           projectBudget: e.target.value,
                         }))
                       }
-                      className="mt-2 w-full rounded-xl border border-[#4A3A34]/20 bg-[#F9F2E4]/55 px-4 py-3 font-sans text-[14.5px] text-[#4A3A34] tabular-nums focus:border-[#A8836C] focus:bg-white focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] tabular-nums focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
                     >
                       {CONSULTATION_BUDGET_RANGES.map((range) => (
                         <option key={range} value={range}>
@@ -417,7 +417,7 @@ export default function ConsultationPage({
                   <div>
                     <label
                       htmlFor="brief-notes"
-                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#77574A]"
+                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
                     >
                       Catatan Kebutuhan &amp; Gaya Ruang
                     </label>
@@ -432,14 +432,14 @@ export default function ConsultationPage({
                         }))
                       }
                       placeholder="Ceritakan perkiraan luas ruang (m²), referensi gaya desain yang Anda sukai, target jadwal mulai, atau kebutuhan khusus proyek..."
-                      className="mt-2 w-full resize-none rounded-xl border border-[#4A3A34]/20 bg-[#F9F2E4]/55 px-4 py-3 font-sans text-[14.5px] text-[#4A3A34] placeholder:text-[#4A3A34]/40 focus:border-[#A8836C] focus:bg-white focus:outline-none"
+                      className="mt-2 w-full resize-none rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
                     />
                   </div>
 
                   {errorMessage && (
                     <p
                       role="alert"
-                      className="rounded-xl border border-[#A8836C]/45 bg-[#EBD7BE]/45 px-4 py-3 font-sans text-[13.5px] font-medium text-[#4A3A34]"
+                      className="rounded-xl border border-[#1A1816]/25 bg-[#F2EFEA] px-4 py-3 font-sans text-[13.5px] font-medium text-[#1A1816]"
                     >
                       {errorMessage}
                     </p>
@@ -448,7 +448,7 @@ export default function ConsultationPage({
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#4A3A34] px-7 py-4 font-sans text-[15px] font-medium text-[#F9F2E4] transition-colors duration-200 hover:bg-[#77574A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A8836C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFBF7]"
+                      className="group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#1A1816] px-7 py-4 font-sans text-[15px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
                     >
                       <span>Kirim Brief &amp; Ajukan Pencocokan Gratis</span>
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -462,8 +462,8 @@ export default function ConsultationPage({
           {/* Right Column (5 cols): Selected Principal Preview + Platform Contact */}
           <aside className="space-y-6 lg:col-span-5">
             {matchedDesigner ? (
-              <div className="rounded-[24px] border border-[#D0AE92]/55 bg-[#EBD7BE]/40 p-6 sm:p-7">
-                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#A8836C]">
+              <div className="rounded-[24px] border border-[#E6E2DC] bg-[#F2EFEA] p-6 sm:p-7">
+                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#85807A]">
                   PRINSIPAL PILIHAN ANDA
                 </p>
                 <div className="mt-4 flex items-center gap-4">
@@ -472,54 +472,54 @@ export default function ConsultationPage({
                     name={matchedDesigner.name}
                     sizeClass="h-14 w-14"
                     textSizeClass="text-[18px]"
-                    borderClass="border-2 border-[#D0AE92]"
+                    borderClass="border-2 border-[#E5E1DA]"
                   />
                   <div className="min-w-0">
-                    <h3 className="font-serif text-[22px] leading-tight text-[#4A3A34]">
+                    <h3 className="font-serif text-[22px] leading-tight text-[#1A1816]">
                       {matchedDesigner.name}
                     </h3>
-                    <p className="font-sans text-[13px] text-[#77574A]">
+                    <p className="font-sans text-[13px] text-[#635F5A]">
                       {matchedDesigner.studio} · {matchedDesigner.city}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#D0AE92]/45 bg-[#F9F2E4]/80 p-3.5">
+                <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#E5E1DA] bg-[#FFFFFF] p-3.5">
                   <div>
-                    <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#77574A]">
+                    <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#85807A]">
                       Skala Proyek
                     </p>
-                    <p className="mt-0.5 font-sans text-[13px] font-semibold text-[#4A3A34] tabular-nums">
+                    <p className="mt-0.5 font-sans text-[13px] font-semibold text-[#1A1816] tabular-nums">
                       {matchedDesigner.projectBudget}
                     </p>
                   </div>
-                  <div className="border-l border-[#D0AE92]/45 pl-3">
-                    <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#77574A]">
+                  <div className="border-l border-[#E5E1DA] pl-3">
+                    <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#85807A]">
                       Jasa Desain
                     </p>
-                    <p className="mt-0.5 font-sans text-[13px] font-semibold text-[#4A3A34] tabular-nums">
+                    <p className="mt-0.5 font-sans text-[13px] font-semibold text-[#1A1816] tabular-nums">
                       {matchedDesigner.designFee}
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-4 font-sans text-[13.5px] leading-relaxed text-[#77574A]">
+                <p className="mt-4 font-sans text-[13.5px] leading-relaxed text-[#635F5A]">
                   Tim Archterior akan memverifikasi ketersediaan jadwal{' '}
-                  <strong className="font-medium text-[#4A3A34]">
+                  <strong className="font-medium text-[#1A1816]">
                     {matchedDesigner.studio}
                   </strong>{' '}
                   dan menyiapkan sesi perkenalan langsung sesuai brief Anda.
                 </p>
               </div>
             ) : (
-              <div className="rounded-[24px] border border-[#D0AE92]/55 bg-[#EBD7BE]/40 p-6 sm:p-7">
-                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#A8836C]">
+              <div className="rounded-[24px] border border-[#E6E2DC] bg-[#F2EFEA] p-6 sm:p-7">
+                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#85807A]">
                   KURASI REKOMENDASI OBJEKTIF
                 </p>
-                <h3 className="mt-2 font-serif text-[24px] leading-snug text-[#4A3A34]">
+                <h3 className="mt-2 font-serif text-[24px] leading-snug text-[#1A1816]">
                   Biar Kurator Kami Menyusun Shortlist Terbaik
                 </h3>
-                <p className="mt-2.5 font-sans text-[14px] leading-relaxed text-[#77574A]">
+                <p className="mt-2.5 font-sans text-[14px] leading-relaxed text-[#635F5A]">
                   Dengan memilih rekomendasi otomatis, tim Archterior akan
                   membandingkan 8 prinsipal terkurasi berdasarkan tipe properti,
                   bahasa desain, dan rentang investasi Anda untuk menghadirkan
@@ -529,42 +529,42 @@ export default function ConsultationPage({
             )}
 
             {/* Platform Contact Card */}
-            <div className="rounded-[24px] bg-[#4A3A34] p-6 text-[#F9F2E4] sm:p-7">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#D0AE92]">
+            <div className="rounded-[24px] bg-[#1A1816] p-6 text-[#FFFFFF] sm:p-7">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#A6A19C]">
                 KONTAK PLATFORM
               </p>
-              <h3 className="mt-2 font-serif text-[24px] leading-snug text-[#F9F2E4]">
+              <h3 className="mt-2 font-serif text-[24px] leading-snug text-[#FFFFFF]">
                 Butuh Diskusi Cepat Bersama Tim Kurator?
               </h3>
-              <ul className="mt-5 space-y-3.5 font-sans text-[14px] font-light text-[#EBD7BE]">
+              <ul className="mt-5 space-y-3.5 font-sans text-[14px] font-light text-[#D4D0CA]">
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D0AE92]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A6A19C]" />
                   <span>
                     Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta
                   </span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 shrink-0 text-[#D0AE92]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#A6A19C]" />
                   <a
                     href="mailto:hello@archterior.id"
-                    className="transition-colors hover:text-[#F9F2E4]"
+                    className="transition-colors hover:text-[#FFFFFF]"
                   >
                     hello@archterior.id
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 shrink-0 text-[#D0AE92]" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#A6A19C]" />
                   <a
                     href="tel:+6281234567890"
-                    className="tabular-nums transition-colors hover:text-[#F9F2E4]"
+                    className="tabular-nums transition-colors hover:text-[#FFFFFF]"
                   >
                     +62 812-3456-7890
                   </a>
                 </li>
               </ul>
 
-              <div className="mt-6 border-t border-[#EBD7BE]/15 pt-5">
-                <p className="font-sans text-[12.5px] leading-relaxed text-[#D0AE92]">
+              <div className="mt-6 border-t border-white/[0.12] pt-5">
+                <p className="font-sans text-[12.5px] leading-relaxed text-[#A6A19C]">
                   Layanan konsultasi brief &amp; sesi Discovery Call awal
                   sepenuhnya gratis bagi pemilik proyek.
                 </p>

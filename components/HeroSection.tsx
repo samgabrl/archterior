@@ -268,7 +268,7 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative w-full overflow-hidden bg-[#F7F4EF] pt-28 sm:pt-36 lg:pt-40"
+      className="relative w-full overflow-hidden bg-[#FAF8F5] pt-28 sm:pt-36 lg:pt-40"
     >
       {/* Subtle Architectural Interior Perspective Line-Art Sketch (Opacity ~6.5%) */}
       <div
@@ -286,7 +286,7 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="xMidYMin slice"
-          className="h-full w-full text-[#231F1D] opacity-[0.065]"
+          className="h-full w-full text-[#1A1816] opacity-[0.06]"
         >
           {/* One-point perspective architectural room shell */}
           <g stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
@@ -371,12 +371,12 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center"
         >
-          <h1 className="font-serif text-[36px] leading-[1.1] tracking-[-0.015em] text-[#231F1D] text-balance sm:text-[52px] md:text-[60px] lg:text-[68px]">
+          <h1 className="font-serif text-[36px] leading-[1.1] tracking-[-0.015em] text-[#1A1816] text-balance sm:text-[52px] md:text-[60px] lg:text-[68px]">
             <span className="block">Temukan Desainer Interior</span>
             <span className="block italic">Tepat untuk Ruang Anda</span>
           </h1>
 
-          <p className="mt-5 max-w-xl font-sans text-[15px] font-normal leading-[1.7] text-[#5C524B] sm:mt-6 sm:text-[16.5px]">
+          <p className="mt-5 max-w-xl font-sans text-[15px] font-normal leading-[1.7] text-[#635F5A] sm:mt-6 sm:text-[16.5px]">
             Archterior adalah layanan yang membantu Anda menemukan desainer
             interior yang paling sesuai dengan selera gaya desain dan anggaran
             Anda.
@@ -386,7 +386,7 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
             <button
               type="button"
               onClick={onExploreDirectory}
-              className="inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#231F1D] px-8 py-3.5 font-sans text-[14px] font-medium tracking-[0.02em] text-[#F7F4EF] shadow-[0_10px_28px_rgba(35,31,29,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3A322E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#231F1D] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F7F4EF] sm:px-9 sm:py-4 sm:text-[14.5px]"
+              className="inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-8 py-3.5 font-sans text-[14px] font-medium tracking-[0.02em] text-[#FFFFFF] shadow-[0_10px_28px_rgba(26,24,22,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F5] sm:px-9 sm:py-4 sm:text-[14.5px]"
             >
               Jelajahi Designer
             </button>
@@ -422,7 +422,7 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-x-0 -top-px z-20 block h-[34px] w-full sm:h-[52px] lg:h-[74px]"
           >
-            <path d="M0,0 L1440,0 L1440,2 Q720,84 0,2 Z" fill="#F7F4EF" />
+            <path d="M0,0 L1440,0 L1440,2 Q720,84 0,2 Z" fill="#FAF8F5" />
           </svg>
 
           {/* Seamless Infinite Marquee Track (3 identical sets for bidirectional drag) */}
@@ -440,7 +440,7 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
                 {HERO_GALLERY_ITEMS.map((item, idx) => (
                   <div
                     key={`${setIndex}-${item.id}`}
-                    className="relative h-[270px] w-[225px] shrink-0 overflow-hidden bg-[#E7DFD3] sm:h-[340px] sm:w-[280px] lg:h-[420px] lg:w-[340px]"
+                    className="relative h-[270px] w-[225px] shrink-0 overflow-hidden bg-[#F2EFEA] sm:h-[340px] sm:w-[280px] lg:h-[420px] lg:w-[340px]"
                   >
                     <Image
                       src={item.src}
@@ -465,7 +465,7 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-x-0 -bottom-px z-20 block h-[34px] w-full sm:h-[52px] lg:h-[74px]"
           >
-            <path d="M0,84 L1440,84 L1440,82 Q720,0 0,82 Z" fill="#F7F4EF" />
+            <path d="M0,84 L1440,84 L1440,82 Q720,0 0,82 Z" fill="#FAF8F5" />
           </svg>
         </div>
       </motion.div>

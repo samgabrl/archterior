@@ -5,12 +5,12 @@
   --font-serif: var(--font-dm-serif), "DM Serif Text", Georgia, serif;
   --font-sans: var(--font-jost), "Jost", system-ui, -apple-system, sans-serif;
 
-  --color-espresso: #4A3A34;
-  --color-mocha: #77574A;
-  --color-terracotta: #A8836C;
-  --color-sand: #D0AE92;
-  --color-cream: #EBD7BE;
-  --color-alabaster: #F9F2E4;
+  --color-alabaster: #FAF8F5;
+  --color-stone: #F2EFEA;
+  --color-charcoal: #1A1816;
+  --color-graphite: #635F5A;
+  --color-muted: #85807A;
+  --color-hairline: #E5E1DA;
 }
 
 @layer base {

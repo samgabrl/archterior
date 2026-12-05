@@ -75,7 +75,7 @@ export default function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#1B1815] text-[#FFFFFF]">
+    <footer className="bg-[#1A1816] text-[#FFFFFF]">
       <div className="mx-auto max-w-[1440px] px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pb-14 lg:pt-24">
         {/* Zona Atas: Headline Saja di Sisi Kiri (Sisi Kanan Dikosongkan) */}
         <div className="pb-12 sm:pb-14 lg:pb-16">
@@ -204,7 +204,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="submit"
                   aria-label="Daftar newsletter"
-                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#FFFFFF] text-[#1B1815] transition-transform duration-200 hover:scale-[1.04] hover:bg-[#F2EDE4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1B1815]"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#FFFFFF] text-[#1A1816] transition-transform duration-200 hover:scale-[1.04] hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1816]"
                 >
                   <ArrowRight className="h-4 w-4 stroke-[2]" />
                 </button>
@@ -235,7 +235,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 onNavigate('home');
               }}
               aria-label="Archterior — Kembali ke Beranda"
-              className="block w-full max-w-[780px] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1B1815]"
+              className="block w-full max-w-[780px] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1A1816]"
             >
               <ArchteriorLogo variant="light" size="fluid" />
             </a>

@@ -92,7 +92,7 @@ export default function HomeAboutIntroSection({
   return (
     <section
       id="about-intro"
-      className="relative overflow-hidden border-b border-[#231F1D]/[0.07] bg-[#F7F4EF] px-6 py-24 sm:py-32 lg:py-44"
+      className="relative overflow-hidden border-b border-[#E5E1DA] bg-[#FAF8F5] px-6 py-24 sm:py-32 lg:py-44"
     >
       <div className="relative mx-auto max-w-[1400px]">
         {/* Desktop Floating Editorial Collage Photos (Left & Right Margins) */}
@@ -111,7 +111,7 @@ export default function HomeAboutIntroSection({
                 delay: photo.delay,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`absolute overflow-hidden rounded-xl bg-[#E7DFD3] ${photo.positionClass} ${photo.blurClass}`}
+              className={`absolute overflow-hidden rounded-xl bg-[#F2EFEA] ${photo.positionClass} ${photo.blurClass}`}
             >
               <Image
                 src={photo.src}
@@ -133,19 +133,19 @@ export default function HomeAboutIntroSection({
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 mx-auto flex max-w-xl flex-col items-center text-center lg:max-w-[560px] xl:max-w-2xl"
         >
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#6E655E]">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#85807A]">
             <span aria-hidden="true" className="mr-1.5">
               •
             </span>
             ABOUT US
           </p>
 
-          <h2 className="mt-4 font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#231F1D] text-balance sm:text-[42px] lg:text-[48px]">
+          <h2 className="mt-4 font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[48px]">
             <span className="block">Menghubungkan Visi Ruang</span>
             <span className="block italic">dengan Desainer Pilihan</span>
           </h2>
 
-          <p className="mt-6 max-w-2xl font-sans text-[15px] font-normal leading-[1.8] text-[#5C524B] sm:text-[16px]">
+          <p className="mt-6 max-w-2xl font-sans text-[15px] font-normal leading-[1.8] text-[#635F5A] sm:text-[16px]">
             Archterior merupakan platform layanan yang memudahkan Anda mencari
             dan memilih jasa desainer interior. Kami membantu menghubungkan Anda
             dengan desainer yang tepat, sehingga proses mewujudkan ruang impian
@@ -156,7 +156,7 @@ export default function HomeAboutIntroSection({
           <button
             type="button"
             onClick={onMoreAboutUs}
-            className="group mt-9 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap border-b border-[#231F1D]/45 pb-1 font-sans text-[14.5px] font-medium tracking-[0.02em] text-[#231F1D] transition-colors duration-200 hover:border-[#231F1D] hover:text-[#4A3A34] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#231F1D] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F7F4EF]"
+            className="group mt-9 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap border-b border-[#1A1816]/45 pb-1 font-sans text-[14.5px] font-medium tracking-[0.02em] text-[#1A1816] transition-colors duration-200 hover:border-[#1A1816] hover:text-[#635F5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F5]"
           >
             <span>More About Us</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -174,7 +174,7 @@ export default function HomeAboutIntroSection({
           {MOBILE_COLLAGE_PHOTOS.map((photo) => (
             <div
               key={photo.id}
-              className={`relative aspect-[4/5] overflow-hidden rounded-xl bg-[#E7DFD3] shadow-[0_10px_24px_rgba(35,31,29,0.08)] ${photo.offsetClass}`}
+              className={`relative aspect-[4/5] overflow-hidden rounded-xl bg-[#F2EFEA] shadow-[0_10px_24px_rgba(26,24,22,0.08)] ${photo.offsetClass}`}
             >
               <Image
                 src={photo.src}

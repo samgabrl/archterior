@@ -100,7 +100,7 @@ export default function ArchteriorExperience() {
   return (
     <div
       className={`min-h-screen w-full overflow-x-clip ${
-        isLightHeader ? 'bg-[#F7F4EF]' : 'bg-[#4A3A34]'
+        isLightHeader ? 'bg-[#FAF8F5]' : 'bg-[#1A1816]'
       }`}
     >
       <Header

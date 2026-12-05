@@ -34,7 +34,7 @@ export default function DesignerCard({
         type="button"
         onClick={() => onSelect(designer)}
         aria-label={`Lihat profil dan portofolio ${designer.name} dari ${designer.studio}`}
-        className={`group relative block w-full ${sizeClass} cursor-pointer overflow-hidden rounded-[20px] bg-[#4A3A34] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A8836C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F9F2E4]`}
+        className={`group relative block w-full ${sizeClass} cursor-pointer overflow-hidden rounded-[20px] bg-[#1A1816] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]`}
       >
         <DesignerPortfolioImage
           src={coverImage}
@@ -45,10 +45,10 @@ export default function DesignerCard({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2C211D]/95 via-[#4A3A34]/45 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1816]/95 via-[#1A1816]/45 to-transparent"
         />
 
-        <span className="absolute left-3.5 top-3.5 z-10 rounded-full border border-[#EBD7BE]/25 bg-[#4A3A34]/85 px-3 py-1 font-sans text-[11px] font-medium tracking-wide text-[#F9F2E4] backdrop-blur-md tabular-nums">
+        <span className="absolute left-3.5 top-3.5 z-10 rounded-full border border-white/20 bg-[#1A1816]/80 px-3 py-1 font-sans text-[11px] font-medium tracking-wide text-[#FFFFFF] backdrop-blur-md tabular-nums">
           {designer.projectBudget}
         </span>
 
@@ -59,18 +59,18 @@ export default function DesignerCard({
               name={designer.name}
               sizeClass="h-12 w-12"
               textSizeClass="text-[15px]"
-              borderClass="border border-[#F9F2E4]/85 shadow-md"
-              fallbackBgClass="bg-[#3A2D27] text-[#F5F0EC]"
+              borderClass="border border-[#FFFFFF]/85 shadow-md"
+              fallbackBgClass="bg-[#2A2724] text-[#FFFFFF]"
             />
 
             <div className="min-w-0">
-              <p className="truncate font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#EBD7BE]">
+              <p className="truncate font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#D4D0CA]">
                 {designer.styles[0]}
               </p>
-              <h3 className="mt-0.5 truncate font-serif text-[18px] leading-tight text-[#F9F2E4] md:text-[20px]">
+              <h3 className="mt-0.5 truncate font-serif text-[18px] leading-tight text-[#FFFFFF] md:text-[20px]">
                 {designer.name}
               </h3>
-              <p className="truncate font-sans text-[12px] text-[#EBD7BE]/90">
+              <p className="truncate font-sans text-[12px] text-[#D4D0CA]/90">
                 {designer.studio}
               </p>
             </div>
@@ -78,7 +78,7 @@ export default function DesignerCard({
 
           <span
             aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F9F2E4] text-[#4A3A34] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#D0AE92]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1A1816] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#EAE6DF]"
           >
             <ArrowUpRight className="h-4 w-4 stroke-[1.8]" />
           </span>
@@ -96,20 +96,20 @@ export default function DesignerCard({
   };
 
   return (
-    <article className="flex flex-row items-stretch gap-4 rounded-2xl border border-[#E6DFD5] bg-[#FAF8F5] p-3.5 shadow-[0_2px_12px_rgba(36,27,23,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(36,27,23,0.09)] sm:p-4">
+    <article className="flex flex-row items-stretch gap-4 rounded-2xl border border-[#E6E2DC] bg-[#FFFFFF] p-3.5 shadow-[0_2px_12px_rgba(26,24,22,0.04)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(26,24,22,0.08)] sm:p-4">
       {/* Left Column (~38%): Polaroid Portrait with Masking Tape + Left-Aligned Typography */}
       <button
         type="button"
         onClick={() => onSelect(designer)}
         aria-label={`Lihat profil lengkap ${designer.name} — ${designer.studio}`}
-        className="group/profile flex w-[38%] shrink-0 cursor-pointer flex-col justify-between text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A8836C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] rounded-lg"
+        className="group/profile flex w-[38%] shrink-0 cursor-pointer flex-col justify-between rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
       >
         {/* Realistic White Polaroid Frame with Paper Masking Tape */}
-        <div className="relative mt-2 border border-stone-200/80 bg-white p-2 pb-5 shadow-[0_4px_14px_rgba(0,0,0,0.10)] transition-transform duration-300 group-hover/profile:-rotate-[0.6deg]">
+        <div className="relative mt-2 border border-[#E6E2DC] bg-[#FFFFFF] p-2 pb-5 shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-transform duration-300 group-hover/profile:-rotate-[0.6deg]">
           {/* Semi-transparent Paper Masking Tape Strip */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-14 -translate-x-1/2 border-x border-white/70 bg-[#EAE5DC]/90 shadow-xs backdrop-blur-[1px]"
+            className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-14 -translate-x-1/2 border-x border-white/70 bg-[#EAE6DF]/90 shadow-xs backdrop-blur-[1px]"
           />
 
           <DesignerPolaroidPortrait src={designer.avatar} name={designer.name} />
@@ -117,13 +117,13 @@ export default function DesignerCard({
 
         {/* Designer Identity Stack Below Polaroid */}
         <div className="mt-3 min-w-0">
-          <p className="font-sans text-[10px] font-semibold uppercase leading-tight tracking-wider text-[#75655A]">
+          <p className="font-sans text-[10px] font-semibold uppercase leading-tight tracking-wider text-[#85807A]">
             {designer.styles[0]} &bull; {designer.city}
           </p>
-          <h3 className="mt-0.5 font-serif text-base font-bold leading-snug text-[#241B17] transition-colors group-hover/profile:text-[#77574A] sm:text-lg">
+          <h3 className="mt-0.5 font-serif text-base font-bold leading-snug text-[#1A1816] transition-colors group-hover/profile:text-[#635F5A] sm:text-lg">
             {designer.name}
           </h3>
-          <p className="mt-0.5 font-sans text-xs leading-tight text-[#5C4D44] sm:text-sm">
+          <p className="mt-0.5 font-sans text-xs leading-tight text-[#635F5A] sm:text-sm">
             {designer.studio}
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function DesignerCard({
           }
         }}
         aria-label={`Buka galeri portofolio ${designer.name} (${designer.portfolioProjects.length} foto)`}
-        className="group/photo relative w-[62%] min-h-[220px] cursor-pointer overflow-hidden rounded-xl bg-[#241B17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A8836C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] sm:min-h-[250px]"
+        className="group/photo relative min-h-[220px] w-[62%] cursor-pointer overflow-hidden rounded-xl bg-[#1A1816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] sm:min-h-[250px]"
       >
         <DesignerPortfolioImage
           src={coverImage}
@@ -151,21 +151,21 @@ export default function DesignerCard({
               : `Portofolio interior ${designer.name} — ${designer.studio}`
           }
           sizes={imageSizes}
-          className="h-full w-full min-h-[220px] object-cover transition-transform duration-500 ease-out group-hover/photo:scale-105 sm:min-h-[250px]"
+          className="h-full min-h-[220px] w-full object-cover transition-transform duration-500 ease-out group-hover/photo:scale-105 sm:min-h-[250px]"
         />
 
         {/* Subtle Top/Bottom Vignettes for Crisp Contrast */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#241B17]/30 via-transparent to-[#241B17]/40"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1A1816]/30 via-transparent to-[#1A1816]/45"
         />
 
         {/* Top-Left Translucent Budget Pill */}
-        <span className="absolute left-3 top-3 z-10 rounded-full border border-white/10 bg-[#241B17]/80 px-3 py-1 font-sans text-[11px] font-medium text-[#F7F4EF] backdrop-blur-md tabular-nums">
+        <span className="absolute left-3 top-3 z-10 rounded-full border border-white/15 bg-[#1A1816]/80 px-3 py-1 font-sans text-[11px] font-medium text-[#FFFFFF] backdrop-blur-md tabular-nums">
           {designer.projectBudget}
         </span>
 
-        {/* Bottom-Right Dark Espresso Circular Action Button */}
+        {/* Bottom-Right Matte Charcoal Circular Action Button */}
         <button
           type="button"
           onClick={(e) => {
@@ -173,7 +173,7 @@ export default function DesignerCard({
             handleGalleryOpen();
           }}
           aria-label={`Lihat galeri karya ${designer.name}`}
-          className="absolute bottom-3 right-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#3A2D27]/95 text-[#F7F4EF] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#241B17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F4EF]"
+          className="absolute bottom-3 right-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#1A1816]/90 text-[#FFFFFF] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
         >
           <ArrowUpRight className="h-[18px] w-[18px] stroke-[1.9]" />
         </button>

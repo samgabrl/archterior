@@ -9,7 +9,7 @@ import {
 } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, ArrowRight, MapPin, UserRound, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, UserRound, X } from 'lucide-react';
 import { DesignerPortfolioImage } from '@/components/DesignerMedia';
 import type { Designer } from '@/src/data/designers';
 
@@ -174,12 +174,9 @@ function PortfolioGalleryContent({
         {/* ================================================================
             MODAL HEADER
         ================================================================ */}
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.12] pb-4">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.12] pb-4">
           <div className="min-w-0">
-            <p className="font-sans text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#A6A19C]">
-              {designer.styles[0]} &bull; {designer.city}
-            </p>
-            <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
               <h2 className="font-serif text-xl leading-tight text-[#FFFFFF] sm:text-2xl">
                 {designer.name}
               </h2>
@@ -279,23 +276,9 @@ function PortfolioGalleryContent({
           {/* Subtle Bottom Caption Bar */}
           {activeProject && (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#141210]/95 via-[#141210]/65 to-transparent px-4 pb-4 pt-12 sm:px-6 sm:pb-5">
-              <div className="flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <p className="font-serif text-lg leading-snug text-[#FFFFFF] sm:text-xl">
-                    {activeProject.projectName}
-                  </p>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-xs text-[#D4D0CA]">
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-[#A6A19C]" />
-                      {activeProject.location}
-                    </span>
-                    <span aria-hidden="true" className="text-[#A6A19C]/70">
-                      &bull;
-                    </span>
-                    <span>{activeProject.roomType}</span>
-                  </div>
-                </div>
-              </div>
+              <p className="font-serif text-lg leading-snug text-[#FFFFFF] sm:text-xl">
+                {activeProject.projectName}
+              </p>
             </div>
           )}
         </div>
@@ -377,7 +360,7 @@ function PortfolioGalleryContent({
                 className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 px-4 py-2 font-sans text-xs font-medium text-[#FFFFFF] transition-colors hover:border-[#FFFFFF] hover:bg-white/10"
               >
                 <UserRound className="h-3.5 w-3.5" />
-                <span>Profil &amp; Estimasi Fee</span>
+                <span>Profil &amp; Estimasi</span>
               </button>
 
               <button

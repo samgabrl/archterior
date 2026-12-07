@@ -117,10 +117,7 @@ export default function DesignerCard({
 
         {/* Designer Identity Stack Below Polaroid */}
         <div className="mt-3 min-w-0">
-          <p className="font-sans text-[10px] font-semibold uppercase leading-tight tracking-wider text-[#85807A]">
-            {designer.styles[0]} &bull; {designer.city}
-          </p>
-          <h3 className="mt-0.5 font-serif text-base font-bold leading-snug text-[#1A1816] transition-colors group-hover/profile:text-[#635F5A] sm:text-lg">
+          <h3 className="font-serif text-base font-bold leading-snug text-[#1A1816] transition-colors group-hover/profile:text-[#635F5A] sm:text-lg">
             {designer.name}
           </h3>
           <p className="mt-0.5 font-sans text-xs leading-tight text-[#635F5A] sm:text-sm">
@@ -154,16 +151,11 @@ export default function DesignerCard({
           className="h-full min-h-[220px] w-full object-cover transition-transform duration-500 ease-out group-hover/photo:scale-105 sm:min-h-[250px]"
         />
 
-        {/* Subtle Top/Bottom Vignettes for Crisp Contrast */}
+        {/* Subtle Bottom Vignette for Crisp Contrast */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1A1816]/30 via-transparent to-[#1A1816]/45"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1816]/40 via-transparent to-transparent"
         />
-
-        {/* Top-Left Translucent Budget Pill */}
-        <span className="absolute left-3 top-3 z-10 rounded-full border border-white/15 bg-[#1A1816]/80 px-3 py-1 font-sans text-[11px] font-medium text-[#FFFFFF] backdrop-blur-md tabular-nums">
-          {designer.projectBudget}
-        </span>
 
         {/* Bottom-Right Matte Charcoal Circular Action Button */}
         <button

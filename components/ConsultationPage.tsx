@@ -36,6 +36,39 @@ interface BriefFormData {
   notes: string;
 }
 
+const ARCHTERIOR_WHATSAPP_NUMBER = '6285713647127';
+const ARCHTERIOR_WHATSAPP_BASE_URL = `https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}`;
+
+function buildWhatsAppBriefUrl(
+  data: BriefFormData,
+  matchedDesigner: Designer | null
+): string {
+  const designerLabel = matchedDesigner
+    ? `${matchedDesigner.name} — ${matchedDesigner.studio}`
+    : data.selectedArchitect !== DEFAULT_ARCHITECT_OPTION
+      ? data.selectedArchitect
+      : '-';
+
+  const messageLines = [
+    'Halo tim Archterior, saya ingin mengirimkan brief dan mengajukan pencocokan desainer interior dengan detail berikut:',
+    '',
+    `• Nama: ${data.fullName.trim()}`,
+    `• Kontak / WhatsApp: ${data.whatsapp.trim()}`,
+    `• Jenis Ruang / Properti: ${data.propertyType}`,
+    `• Lokasi Proyek: ${data.city.trim()}`,
+    `• Kisaran Anggaran: ${data.projectBudget}`,
+    `• Desainer Interior Pilihan (Opsional): ${designerLabel}`,
+    '• Detail Kebutuhan:',
+    data.notes.trim() || '-',
+    '',
+    'Terima kasih.',
+  ];
+
+  return `${ARCHTERIOR_WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+    messageLines.join('\n')
+  )}`;
+}
+
 export default function ConsultationPage({
   preselectedDesignerId,
   onClearPreselectedDesigner,
@@ -61,6 +94,7 @@ export default function ConsultationPage({
   const [submittedBrief, setSubmittedBrief] = useState<BriefFormData | null>(
     null
   );
+  const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState('');
 
   const matchedDesigner: Designer | null =
     DESIGNERS.find((d) => d.name === formData.selectedArchitect) ?? null;
@@ -77,13 +111,28 @@ export default function ConsultationPage({
       );
       return;
     }
+
+    const whatsappUrl = buildWhatsAppBriefUrl(formData, matchedDesigner);
     setErrorMessage('');
     setSubmittedBrief({ ...formData });
+    setSubmittedWhatsappUrl(whatsappUrl);
+
+    if (typeof document !== 'undefined') {
+      const anchor = document.createElement('a');
+      anchor.href = whatsappUrl;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleResetForm = () => {
     setSubmittedBrief(null);
+    setSubmittedWhatsappUrl('');
     setErrorMessage('');
     onClearPreselectedDesigner();
     setFormData({
@@ -228,13 +277,23 @@ export default function ConsultationPage({
                 </div>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
+                  {submittedWhatsappUrl && (
+                    <a
+                      href={submittedWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1A1816] px-6 py-3 font-sans text-[14px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
+                    >
+                      <span>Lanjutkan ke WhatsApp</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => onNavigate('designer')}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1A1816] px-6 py-3 font-sans text-[14px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-3 font-sans text-[14px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF]"
                   >
-                    <span>Kembali ke Designer</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <span>Kembali ke Designer Pilihan</span>
                   </button>
                   <button
                     type="button"
@@ -555,10 +614,12 @@ export default function ConsultationPage({
                 <li className="flex items-center gap-3">
                   <Phone className="h-4 w-4 shrink-0 text-[#A6A19C]" />
                   <a
-                    href="tel:+6281234567890"
+                    href={ARCHTERIOR_WHATSAPP_BASE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="tabular-nums transition-colors hover:text-[#FFFFFF]"
                   >
-                    +62 812-3456-7890
+                    +62 857-1364-7127
                   </a>
                 </li>
               </ul>

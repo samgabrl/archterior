@@ -97,8 +97,8 @@ export const DIRECTORY_HERO_BG =
 export const HEADER_NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About Us', href: '#about' },
-  { id: 'designer', label: 'Designer', href: '#designer' },
-  { id: 'services', label: 'Service', href: '#service' },
+  { id: 'designer', label: 'Designer Pilihan', href: '#designer' },
+  { id: 'services', label: 'Our Service', href: '#service' },
   { id: 'contact', label: 'Contact Us', href: '#contact' },
 ] as const;
 

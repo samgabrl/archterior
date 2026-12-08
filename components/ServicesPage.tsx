@@ -109,7 +109,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             <span aria-hidden="true" className="text-[#A6A19C]/60">
               /
             </span>
-            <span className="text-[#FFFFFF]">Cara Kerja</span>
+            <span className="text-[#FFFFFF]">OUR SERVICE</span>
           </nav>
 
           <motion.div
@@ -118,11 +118,10 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="mb-3 mt-6 font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#A6A19C]">
-              ALUR PENCOCOKAN INDEPENDEN
+              LAYANAN KURASI &amp; PENCOCOKAN
             </p>
             <h1 className="max-w-3xl font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[48px] lg:text-[54px]">
-              Bagaimana Archterior Mempertemukan Anda dengan Prinsipal yang
-              Tepat
+              Our Service
             </h1>
             <p className="mt-5 max-w-2xl font-sans text-[15.5px] font-light leading-relaxed text-[#D4D0CA] sm:text-[16px]">
               Proses pencocokan terkurasi yang dirancang untuk memangkas waktu

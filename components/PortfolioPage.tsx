@@ -77,7 +77,7 @@ export default function PortfolioPage({
             <span aria-hidden="true" className="text-[#A6A19C]/60">
               /
             </span>
-            <span className="text-[#FFFFFF]">Designer</span>
+            <span className="text-[#FFFFFF]">DESIGNER PILIHAN</span>
           </nav>
 
           <motion.div

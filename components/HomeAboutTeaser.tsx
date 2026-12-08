@@ -71,10 +71,6 @@ export default function HomeAboutTeaser({
           transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7"
         >
-          <p className="mb-3 font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#85807A]">
-            03. KURATOR INDEPENDEN
-          </p>
-
           <h2 className="mb-6 font-serif text-[34px] leading-[1.15] text-[#1A1816] text-balance sm:text-[40px] lg:text-[44px]">
             Mengapa Memilih Arsitek Interior Melalui Penengah Independen?
           </h2>

@@ -78,28 +78,25 @@ export default function StudioSections({
           {/* Split Editorial Header */}
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="mb-2 font-sans text-[12px] font-medium uppercase tracking-[0.2em] text-[#85807A]">
-                01. PRINSIPAL DESAINER TERKURASI
-              </p>
               <h2 className="max-w-xl font-serif text-[36px] leading-[1.12] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
-                Prinsipal Desainer Terkurasi
+                Desainer Interior Pilihan
               </h2>
             </div>
 
-            <div className="flex max-w-sm flex-col items-start gap-4 md:items-end md:text-right">
+            <div className="flex max-w-md flex-col items-start gap-4 md:items-end md:text-right">
               <button
                 type="button"
                 onClick={onViewDirectory}
                 className="group inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-sm font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]"
               >
-                <span>View All (8)</span>
+                <span>View All</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
 
               <p className="font-sans text-[13.5px] leading-relaxed text-[#635F5A]">
-                Enam prinsipal pilihan dari direktori 8 desainer interior
-                terbaik Indonesia dengan transparansi karakter gaya dan rentang
-                anggaran proyek.
+                Temukan desainer interior pilihan dari berbagai studio terbaik
+                di Indonesia, dengan karakter desain dan kisaran anggaran yang
+                disesuaikan dengan kebutuhan proyek Anda.
               </p>
             </div>
           </div>
@@ -134,10 +131,7 @@ export default function StudioSections({
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="font-sans text-[12px] font-medium uppercase tracking-[0.2em] text-[#85807A]">
-                02. CARA KERJA ARCHTERIOR
-              </p>
-              <h2 className="mt-3 max-w-xl font-serif text-[32px] leading-[1.15] text-[#1A1816] text-balance sm:text-[42px]">
+              <h2 className="max-w-xl font-serif text-[32px] leading-[1.15] text-[#1A1816] text-balance sm:text-[42px]">
                 Empat Langkah Menuju Arsitek Interior yang Paling Tepat
               </h2>
             </div>
@@ -203,10 +197,7 @@ export default function StudioSections({
 
             <div className="relative z-10 flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
-                <p className="font-sans text-[12px] font-medium uppercase tracking-[0.2em] text-[#A6A19C]">
-                  04. MULAI PENCOCOKAN ANDA
-                </p>
-                <h2 className="mt-3 font-serif text-[34px] leading-[1.14] text-[#FFFFFF] text-balance sm:text-[42px] lg:text-[44px]">
+                <h2 className="font-serif text-[34px] leading-[1.14] text-[#FFFFFF] text-balance sm:text-[42px] lg:text-[44px]">
                   Bingung Memilih Arsitek yang Tepat?
                 </h2>
                 <p className="mt-4 max-w-2xl font-sans text-[15.5px] font-light leading-relaxed text-[#A6A19C]">

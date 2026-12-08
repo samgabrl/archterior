@@ -2,7 +2,6 @@
 
 import { ArrowUpRight } from 'lucide-react';
 import {
-  DesignerAvatar,
   DesignerPolaroidPortrait,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
@@ -43,46 +42,12 @@ export default function DesignerCard({
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
-        <div
+        <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1816]/95 via-[#1A1816]/45 to-transparent"
-        />
-
-        <span className="absolute left-3.5 top-3.5 z-10 rounded-full border border-white/20 bg-[#1A1816]/80 px-3 py-1 font-sans text-[11px] font-medium tracking-wide text-[#FFFFFF] backdrop-blur-md tabular-nums">
-          {designer.projectBudget}
+          className="absolute bottom-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1816]/10 bg-[#FFFFFF] text-[#1A1816] shadow-[0_4px_14px_rgba(26,24,22,0.18)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#EAE6DF] md:bottom-5 md:right-5"
+        >
+          <ArrowUpRight className="h-4 w-4 stroke-[1.8]" />
         </span>
-
-        <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 p-4 md:p-5">
-          <div className="flex min-w-0 items-center gap-3">
-            <DesignerAvatar
-              src={designer.avatar}
-              name={designer.name}
-              sizeClass="h-12 w-12"
-              textSizeClass="text-[15px]"
-              borderClass="border border-[#FFFFFF]/85 shadow-md"
-              fallbackBgClass="bg-[#2A2724] text-[#FFFFFF]"
-            />
-
-            <div className="min-w-0">
-              <p className="truncate font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#D4D0CA]">
-                {designer.styles[0]}
-              </p>
-              <h3 className="mt-0.5 truncate font-serif text-[18px] leading-tight text-[#FFFFFF] md:text-[20px]">
-                {designer.name}
-              </h3>
-              <p className="truncate font-sans text-[12px] text-[#D4D0CA]/90">
-                {designer.studio}
-              </p>
-            </div>
-          </div>
-
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1A1816] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#EAE6DF]"
-          >
-            <ArrowUpRight className="h-4 w-4 stroke-[1.8]" />
-          </span>
-        </div>
       </button>
     );
   }

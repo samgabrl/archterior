@@ -334,34 +334,39 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     avatar: '/images/designers/santi-avatar.png',
     portfolioProjects: [
       {
-        imageUrl: '/images/designers/santi-1.jpg',
-        projectName: 'Seminyak Heritage Boutique Hotel',
-        location: 'Seminyak, Bali',
-        roomType: 'Cultural Salon',
+        imageUrl: '/assets/aistudio/compressed_1797256553605_3672abff.webp',
+        projectName: 'Main Coffee Bar & Counter',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Area Bar Kopi Melengkung dengan Ubin Terakota, Mesin Espresso & Lampu Gantung Bola Putih',
       },
       {
-        imageUrl: '/images/designers/santi-2.jpg',
-        projectName: 'Menteng Collector Residence',
-        location: 'Jakarta Pusat',
-        roomType: 'Living Salon',
+        imageUrl: '/assets/aistudio/compressed_1797256550130_90eb99ca.webp',
+        projectName: 'Indoor Dining Area',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Area Makan Indoor dengan Sofa Banquette Terakota, Meja Bundar & Lukisan Bingkai',
       },
       {
-        imageUrl: '/images/designers/santi-3.jpg',
-        projectName: 'Ubud Fine Dining Pavilion',
-        location: 'Ubud, Bali',
-        roomType: 'Dining Room',
+        imageUrl: '/assets/aistudio/compressed_1797256551219_3667aa7e.webp',
+        projectName: 'Sunlit Lounge & Reading Nook',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Sudut Baca dengan Rak Buku Kayu, Lampu Lantai Kuningan, Kursi Kulit & Kursi Boucle',
       },
       {
-        imageUrl: '/images/designers/santi-4.jpg',
-        projectName: 'Sanur Heritage Suite',
-        location: 'Sanur, Bali',
-        roomType: 'Boutique Suite',
+        imageUrl: '/assets/aistudio/compressed_1797256548903_0b6cf7e4.webp',
+        projectName: 'Communal Table & Feature Wall',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Meja Kayu Panjang Komunal dengan Dinding Aksen Ubin Hijau & Kotak Kayu 3D',
       },
       {
-        imageUrl: '/images/designers/santi-5.jpg',
-        projectName: 'Peranakan Courtyard House',
-        location: 'Jakarta Pusat',
-        roomType: 'Courtyard Terrace',
+        imageUrl: '/assets/aistudio/compressed_1797256552527_9736df31.webp',
+        projectName: 'Tropical Courtyard Seating',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Area Duduk Semi-Outdoor dengan Atap Pergola Kayu, Dinding Roster Terakota & Tanaman Tropis',
       },
     ],
   },

@@ -13,7 +13,6 @@ import {
 import { DesignerAvatar } from '@/components/DesignerMedia';
 import type { PageId } from '@/components/Header';
 import {
-  CONSULTATION_BUDGET_RANGES,
   DEFAULT_ARCHITECT_OPTION,
   DESIGNERS,
   PROPERTY_TYPES,
@@ -56,7 +55,7 @@ function buildWhatsAppBriefUrl(
     `• Kontak / WhatsApp: ${data.whatsapp.trim()}`,
     `• Jenis Ruang / Properti: ${data.propertyType}`,
     `• Lokasi Proyek: ${data.city.trim()}`,
-    `• Kisaran Anggaran: ${data.projectBudget}`,
+    `• Kisaran Anggaran: ${data.projectBudget.trim() || '-'}`,
     `• Desainer Interior Pilihan (Opsional): ${designerLabel}`,
     '• Detail Kebutuhan:',
     data.notes.trim() || '-',
@@ -86,7 +85,7 @@ export default function ConsultationPage({
     city: '',
     propertyType: PROPERTY_TYPES[0],
     selectedArchitect: resolveArchitectValue(preselectedDesignerId),
-    projectBudget: CONSULTATION_BUDGET_RANGES[1],
+    projectBudget: '',
     notes: '',
   });
 
@@ -141,7 +140,7 @@ export default function ConsultationPage({
       city: '',
       propertyType: PROPERTY_TYPES[0],
       selectedArchitect: DEFAULT_ARCHITECT_OPTION,
-      projectBudget: CONSULTATION_BUDGET_RANGES[1],
+      projectBudget: '',
       notes: '',
     });
   };
@@ -176,17 +175,14 @@ export default function ConsultationPage({
         </nav>
 
         <div className="mt-6 max-w-3xl">
-          <p className="mb-3 font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#85807A]">
-            FORMULIR PENCOCOKAN PRINSIPAL · GRATIS
-          </p>
           <h1 className="font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#1A1816] text-balance sm:text-[48px]">
-            Sampaikan Brief Ruang &amp; Estimasi Anggaran Proyek Anda
+            Ceritakan Kebutuhan Ruang dan Anggaran Proyek Anda
           </h1>
           <p className="mt-4 font-sans text-[15.5px] leading-relaxed text-[#635F5A] sm:text-[16px]">
-            Tim kurator independen Archterior akan meninjau kebutuhan ruang,
-            preferensi estetika, dan skala budget Anda untuk menyiapkan
-            rekomendasi prinsipal serta menjadwalkan sesi Discovery Call dalam
-            1×24 jam hari kerja.
+            Tim Archterior akan meninjau kebutuhan ruang, gaya desain yang Anda
+            sukai, dan anggaran yang disiapkan. Setelah itu, kami akan
+            memberikan rekomendasi desainer yang sesuai dan mengatur jadwal
+            konsultasi awal dalam waktu 1×24 jam pada hari kerja.
           </p>
         </div>
       </section>
@@ -244,7 +240,7 @@ export default function ConsultationPage({
                         Estimasi Total Budget
                       </dt>
                       <dd className="mt-0.5 font-sans text-[15px] font-semibold text-[#1A1816] tabular-nums">
-                        {submittedBrief.projectBudget}
+                        {submittedBrief.projectBudget.trim() || '-'}
                       </dd>
                     </div>
                     <div>
@@ -445,7 +441,7 @@ export default function ConsultationPage({
                     </select>
                   </div>
 
-                  {/* Row 4: Estimasi Total Budget Proyek */}
+                  {/* Row 4: Estimasi Total Budget Proyek (Custom Text Input) */}
                   <div>
                     <label
                       htmlFor="brief-budget"
@@ -453,8 +449,9 @@ export default function ConsultationPage({
                     >
                       Estimasi Total Budget Proyek
                     </label>
-                    <select
+                    <input
                       id="brief-budget"
+                      type="text"
                       value={formData.projectBudget}
                       onChange={(e) =>
                         setFormData((prev) => ({
@@ -462,14 +459,9 @@ export default function ConsultationPage({
                           projectBudget: e.target.value,
                         }))
                       }
-                      className="mt-2 w-full rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] tabular-nums focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
-                    >
-                      {CONSULTATION_BUDGET_RANGES.map((range) => (
-                        <option key={range} value={range}>
-                          {range}
-                        </option>
-                      ))}
-                    </select>
+                      placeholder="Contoh: Rp 500 juta atau Rp 1,2 M"
+                      className="mt-2 w-full rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] px-4 py-3 font-sans text-[14.5px] text-[#1A1816] placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
+                    />
                   </div>
 
                   {/* Row 5: Catatan Kebutuhan & Gaya Ruang */}
@@ -509,7 +501,7 @@ export default function ConsultationPage({
                       type="submit"
                       className="group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#1A1816] px-7 py-4 font-sans text-[15px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
                     >
-                      <span>Kirim Brief &amp; Ajukan Pencocokan Gratis</span>
+                      <span>Kirim Formulir Konsultasi</span>
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </button>
                   </div>
@@ -520,7 +512,7 @@ export default function ConsultationPage({
 
           {/* Right Column (5 cols): Selected Principal Preview + Platform Contact */}
           <aside className="space-y-6 lg:col-span-5">
-            {matchedDesigner ? (
+            {matchedDesigner && (
               <div className="rounded-[24px] border border-[#E6E2DC] bg-[#F2EFEA] p-6 sm:p-7">
                 <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#85807A]">
                   PRINSIPAL PILIHAN ANDA
@@ -570,21 +562,6 @@ export default function ConsultationPage({
                   dan menyiapkan sesi perkenalan langsung sesuai brief Anda.
                 </p>
               </div>
-            ) : (
-              <div className="rounded-[24px] border border-[#E6E2DC] bg-[#F2EFEA] p-6 sm:p-7">
-                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#85807A]">
-                  KURASI REKOMENDASI OBJEKTIF
-                </p>
-                <h3 className="mt-2 font-serif text-[24px] leading-snug text-[#1A1816]">
-                  Biar Kurator Kami Menyusun Shortlist Terbaik
-                </h3>
-                <p className="mt-2.5 font-sans text-[14px] leading-relaxed text-[#635F5A]">
-                  Dengan memilih rekomendasi otomatis, tim Archterior akan
-                  membandingkan 8 prinsipal terkurasi berdasarkan tipe properti,
-                  bahasa desain, dan rentang investasi Anda untuk menghadirkan
-                  2–3 kandidat paling cocok.
-                </p>
-              </div>
             )}
 
             {/* Platform Contact Card */}
@@ -605,10 +582,10 @@ export default function ConsultationPage({
                 <li className="flex items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-[#A6A19C]" />
                   <a
-                    href="mailto:hello@archterior.id"
+                    href="mailto:archterior.design@gmail.com"
                     className="transition-colors hover:text-[#FFFFFF]"
                   >
-                    hello@archterior.id
+                    archterior.design@gmail.com
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
@@ -619,7 +596,7 @@ export default function ConsultationPage({
                     rel="noopener noreferrer"
                     className="tabular-nums transition-colors hover:text-[#FFFFFF]"
                   >
-                    +62 857-1364-7127
+                    +62 857 1364 7127
                   </a>
                 </li>
               </ul>

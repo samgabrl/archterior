@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Circle } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import DesignerCard from '@/components/DesignerCard';
 import type { PageId } from '@/components/Header';
 import {
@@ -29,7 +29,7 @@ interface DesignStyleGroup {
   id: DesignStyleId;
   shortLabel: string;
   rowLabel: string;
-  title: string;
+  description: string;
   tags: readonly string[];
   leftImage: {
     src: string;
@@ -46,8 +46,8 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
   {
     id: 'neo-classic',
     shortLabel: 'Neo-Classic',
-    rowLabel: '01 — Neo-Classic · 3 Desainer',
-    title: 'Neo-Classic: Proporsi Simetris dan Kemewahan Klasik yang Abadi',
+    rowLabel: '01',
+    description: 'Perpaduan gaya klasik dan modern yang elegan dan mewah.',
     tags: ['Simetris', 'Moulding', 'Timeless', 'Elegan'],
     leftImage: {
       src: '/assets/aistudio/compressed_1797172806505_f51065fe.webp',
@@ -62,9 +62,9 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
   {
     id: 'tropical-minimalist',
     shortLabel: 'Tropical Minimalist',
-    rowLabel: '02 — Tropical Minimalist · 3 Desainer',
-    title:
-      'Tropical Minimalist: Garis Bersih dengan Material Alami dan Cahaya Tropis',
+    rowLabel: '02',
+    description:
+      'Desain sederhana dengan sentuhan alam yang segar dan nyaman.',
     tags: ['Tropis', 'Natural', 'Minimalis', 'Tenang'],
     leftImage: {
       src: '/assets/aistudio/compressed_1797172808864_fd0677e4.webp',
@@ -79,9 +79,9 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
   {
     id: 'mid-century-contemporary',
     shortLabel: 'Mid-Century & Contemporary',
-    rowLabel: '03 — Mid-Century & Contemporary · 2 Desainer',
-    title:
-      'Mid-Century & Contemporary: Hangatnya Garis Geometris dan Tekstur Modern',
+    rowLabel: '03',
+    description:
+      'Perpaduan desain modern, bentuk geometris, dan nuansa hangat.',
     tags: ['Geometris', 'Hangat', 'Eklektik', 'Modern'],
     leftImage: {
       src: '/assets/aistudio/compressed_1797172810412_7f189620.webp',
@@ -239,24 +239,13 @@ export default function PortfolioPage({
             >
               {/* Editorial Intro Header */}
               <div className="mx-auto max-w-7xl px-6 pb-10 pt-14 md:px-10">
-                <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-                  <div className="max-w-2xl">
-                    <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#85807A]">
-                      • PILIH ALIRAN DESAIN
-                    </p>
-                    <h2 className="mt-3 font-serif text-3xl leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance md:text-5xl">
-                      Ruang yang Dikurasi Berdasarkan Karakter Gaya dan
-                      Kebutuhan Anda.
-                    </h2>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleSelectCategory('all')}
-                    className="shrink-0 cursor-pointer rounded-full bg-[#1A1816] px-6 py-3 font-sans text-xs font-medium text-[#FFFFFF] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] md:mb-1 md:text-sm"
-                  >
-                    Lihat Semua Desainer
-                  </button>
+                <div className="max-w-2xl">
+                  <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#85807A]">
+                    • PILIH ALIRAN DESAIN
+                  </p>
+                  <h2 className="mt-3 font-serif text-3xl leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance md:text-5xl">
+                    Temukan Desain Interior yang Sesuai dengan Gaya Anda.
+                  </h2>
                 </div>
               </div>
 
@@ -278,41 +267,30 @@ export default function PortfolioPage({
                     className="group cursor-pointer border-t border-[#E5E1DA] py-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F5] md:py-14"
                   >
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
-                      {/* Left Column (Desktop): Single label at top-left, open editorial whitespace below */}
+                      {/* Left Column (Desktop): Single number label at top-left, open editorial whitespace below */}
                       <div className="hidden items-start pt-1.5 lg:col-span-4 lg:flex">
-                        <span className="inline-flex items-center gap-2 font-sans text-xs text-[#635F5A]">
-                          <Circle
-                            aria-hidden="true"
-                            className="h-2.5 w-2.5 shrink-0 stroke-[1.5] text-[#635F5A]"
-                          />
-                          <span>{group.rowLabel}</span>
+                        <span className="font-sans text-xs tracking-[0.06em] text-[#635F5A]">
+                          {group.rowLabel}
                         </span>
                       </div>
 
-                      {/* Right Column: Title, Link, 4 Keyword Pills, 2 Asymmetric Photos */}
+                      {/* Right Column: Title, Description, 4 Keyword Pills, 2 Asymmetric Photos, Bottom-Left CTA */}
                       <div className="lg:col-span-8">
-                        {/* Mobile Meta Row */}
-                        <div className="mb-3 flex items-center justify-between gap-4 lg:hidden">
-                          <span className="inline-flex items-center gap-2 font-sans text-xs text-[#635F5A]">
-                            <Circle
-                              aria-hidden="true"
-                              className="h-2.5 w-2.5 shrink-0 stroke-[1.5] text-[#635F5A]"
-                            />
-                            <span>{group.rowLabel}</span>
-                          </span>
-                          <span className="shrink-0 font-sans text-xs text-[#1A1816] underline underline-offset-4">
-                            Lihat Desainer
+                        {/* Mobile Number Row */}
+                        <div className="mb-3 lg:hidden">
+                          <span className="font-sans text-xs tracking-[0.06em] text-[#635F5A]">
+                            {group.rowLabel}
                           </span>
                         </div>
 
-                        {/* Title & Desktop Underlined Link */}
-                        <div className="flex items-start justify-between gap-6">
-                          <h3 className="max-w-lg font-serif text-xl leading-snug text-[#1A1816] transition-opacity duration-200 group-hover:opacity-80 md:text-[26px]">
-                            {group.title}
+                        {/* Style Name (Large Serif) & Description (Smaller Sans-Serif) */}
+                        <div>
+                          <h3 className="font-serif text-2xl font-normal leading-tight text-[#1A1816] transition-opacity duration-200 group-hover:opacity-80 sm:text-3xl md:text-4xl">
+                            {group.shortLabel}
                           </h3>
-                          <span className="hidden shrink-0 pt-1 font-sans text-xs text-[#1A1816] underline underline-offset-4 transition-opacity duration-200 group-hover:opacity-70 md:text-sm lg:inline-block">
-                            Lihat Desainer
-                          </span>
+                          <p className="mt-2.5 max-w-xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
+                            {group.description}
+                          </p>
                         </div>
 
                         {/* 4 Minimal Keyword Pill Tags */}
@@ -349,6 +327,13 @@ export default function PortfolioPage({
                               className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                             />
                           </div>
+                        </div>
+
+                        {/* Bottom-Left Black Pill Button */}
+                        <div className="mt-6 flex justify-start">
+                          <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-xs font-medium text-[#FFFFFF] transition hover:opacity-90 group-hover:opacity-90 md:text-sm">
+                            Lihat Desainer
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -407,16 +392,12 @@ export default function PortfolioPage({
               <div className="pb-10 pt-10">
                 {selectedStyleGroup ? (
                   <>
-                    <span className="inline-flex items-center gap-2 font-sans text-xs text-[#635F5A]">
-                      <Circle
-                        aria-hidden="true"
-                        className="h-2.5 w-2.5 shrink-0 stroke-[1.5] text-[#635F5A]"
-                      />
-                      <span>{selectedStyleGroup.rowLabel}</span>
-                    </span>
-                    <h2 className="mt-3 max-w-3xl font-serif text-2xl leading-[1.2] text-[#1A1816] text-balance sm:text-3xl md:text-4xl">
-                      {selectedStyleGroup.title}
+                    <h2 className="max-w-3xl font-serif text-2xl leading-[1.2] text-[#1A1816] text-balance sm:text-3xl md:text-4xl">
+                      {selectedStyleGroup.shortLabel}
                     </h2>
+                    <p className="mt-2 max-w-xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
+                      {selectedStyleGroup.description}
+                    </p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {selectedStyleGroup.tags.map((tag) => (
                         <span
@@ -430,17 +411,7 @@ export default function PortfolioPage({
                   </>
                 ) : (
                   <>
-                    <span className="inline-flex items-center gap-2 font-sans text-xs text-[#635F5A]">
-                      <Circle
-                        aria-hidden="true"
-                        className="h-2.5 w-2.5 shrink-0 stroke-[1.5] text-[#635F5A]"
-                      />
-                      <span>
-                        Semua Aliran Desain · {DESIGNERS.length} Desainer
-                        Interior
-                      </span>
-                    </span>
-                    <h2 className="mt-3 max-w-3xl font-serif text-2xl leading-[1.2] text-[#1A1816] text-balance sm:text-3xl md:text-4xl">
+                    <h2 className="max-w-3xl font-serif text-2xl leading-[1.2] text-[#1A1816] text-balance sm:text-3xl md:text-4xl">
                       Seluruh Desainer Interior Pilihan Archterior
                     </h2>
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -490,7 +461,7 @@ export default function PortfolioPage({
 
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <h2 className="max-w-xl font-serif text-[32px] leading-[1.15] text-[#FFFFFF] text-balance sm:text-[40px]">
-              Belum Yakin Prinsipal Mana yang Paling Tepat?
+              Belum Yakin Desainer Mana yang Paling Tepat?
             </h2>
 
             <button
@@ -498,7 +469,7 @@ export default function PortfolioPage({
               onClick={() => onNavigate('contact')}
               className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
             >
-              <span>Mulai Konsultasi Pencocokan</span>
+              <span>Mulai Konsultasi</span>
               <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>

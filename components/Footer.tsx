@@ -108,10 +108,10 @@ export default function Footer({ onNavigate }: FooterProps) {
                   aria-hidden="true"
                 />
                 <a
-                  href="mailto:halo@archterior.id"
+                  href="mailto:archterior.design@gmail.com"
                   className="transition-colors duration-200 hover:text-[#FFFFFF]"
                 >
-                  halo@archterior.id
+                  archterior.design@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -120,10 +120,12 @@ export default function Footer({ onNavigate }: FooterProps) {
                   aria-hidden="true"
                 />
                 <a
-                  href="tel:+6281234567890"
+                  href="https://wa.me/6285713647127"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="tabular-nums transition-colors duration-200 hover:text-[#FFFFFF]"
                 >
-                  +62 812-3456-7890
+                  +62 857 1364 7127
                 </a>
               </li>
             </ul>

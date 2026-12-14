@@ -390,40 +390,39 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     avatar: '/images/designers/denny-avatar.jpg',
     portfolioProjects: [
       {
-        imageUrl: '/images/designers/denny-1.jpg',
-        projectName: 'Canggu Concrete Pavilion',
-        location: 'Canggu, Bali',
-        roomType: 'Open Living Deck',
+        imageUrl: '/assets/aistudio/compressed_1797264045857_360ae876.webp',
+        projectName: 'Ruang Tamu Paviliun Terbuka',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Ruang Tamu Terbuka dengan Pintu Kaca Geser, Kursi Rotan & Taman Tropis',
       },
       {
-        imageUrl: '/images/designers/denny-2.jpg',
-        projectName: 'Uluwatu Lap Pool Villa',
-        location: 'Uluwatu, Bali',
-        roomType: 'Poolside Pavilion',
+        imageUrl: '/assets/aistudio/compressed_1797264048497_d5284534.webp',
+        projectName: 'Dapur & Ruang Makan Double-Height',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Ruang Makan & Dapur Double-Height dengan Plafon Kayu & Balkon Mezanin',
       },
       {
-        imageUrl: '/images/designers/denny-3.jpg',
-        projectName: 'BSD Tropical Modern House',
-        location: 'Tangerang',
-        roomType: 'Kitchen & Dining',
+        imageUrl: '/assets/aistudio/compressed_1797264047458_4897dc73.webp',
+        projectName: 'Sudut Santai & Galeri Seni',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Sudut Santai dengan Sofa Kulit Cokelat, Ambalan Keramik & Lukisan Abstrak',
       },
       {
-        imageUrl: '/images/designers/denny-4.jpg',
-        projectName: 'Pantai Indah Open Suite',
-        location: 'Jakarta Utara',
-        roomType: 'Tropical Bedroom',
+        imageUrl: '/assets/aistudio/compressed_1797264046661_6dbf0cc1.webp',
+        projectName: 'Kamar Tidur Utama',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Kamar Tidur dengan Headboard Kisi Kayu Vertikal, Lampu Rotan & Seprai Terakota',
       },
       {
-        imageUrl: '/images/designers/denny-5.jpg',
-        projectName: 'Jimbaran Monolith Spa',
-        location: 'Jimbaran, Bali',
-        roomType: 'Concrete Bath',
-      },
-      {
-        imageUrl: '/images/designers/denny-6.jpg',
-        projectName: 'Seminyak Teak Courtyard',
-        location: 'Seminyak, Bali',
-        roomType: 'Tropical Lounge',
+        imageUrl: '/assets/aistudio/compressed_1797264045055_33155fde.webp',
+        projectName: 'Kamar Mandi Spa Tropis',
+        location: 'Jakarta & Bali',
+        roomType:
+          'Kamar Mandi dengan Jendela Arch Besar, Bathtub Batu Alam & Cermin Rotan Bundar',
       },
     ],
   },

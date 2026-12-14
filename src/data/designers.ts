@@ -97,14 +97,14 @@ export const DIRECTORY_HERO_BG =
 export const HEADER_NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About Us', href: '#about' },
-  { id: 'designer', label: 'Designer Pilihan', href: '#designer' },
+  { id: 'designer', label: 'Gaya Desain', href: '#designer' },
   { id: 'services', label: 'Our Service', href: '#service' },
-  { id: 'contact', label: 'Contact Us', href: '#contact' },
+  { id: 'contact', label: 'Konsultasi Gratis', href: '#contact' },
 ] as const;
 
 export const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
-  { id: 'designer', label: 'Designer', href: '#designer' },
+  { id: 'designer', label: 'Gaya Desain', href: '#designer' },
   { id: 'services', label: 'Cara Kerja', href: '#cara-kerja' },
   { id: 'about', label: 'Tentang Kami', href: '#tentang-kami' },
 ] as const;
@@ -169,40 +169,34 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     avatar: '/images/designers/agatha-avatar.jpg',
     portfolioProjects: [
       {
-        imageUrl: '/images/designers/agatha-1.jpg',
-        projectName: 'Senopati Roastery & Social Bar',
+        imageUrl: '/assets/aistudio/compressed_1797253761700_663c8b9d.webp',
+        projectName: 'Ruang Tamu Utama',
         location: 'Jakarta Selatan',
-        roomType: 'Cafe & Hospitality',
+        roomType: 'Living Room',
       },
       {
-        imageUrl: '/images/designers/agatha-2.jpg',
-        projectName: 'Kemang Mid-Century Loft',
+        imageUrl: '/assets/aistudio/compressed_1797253762504_a483cc25.webp',
+        projectName: 'Ruang Makan & Dapur Kering',
         location: 'Jakarta Selatan',
-        roomType: 'Living Lounge',
+        roomType: 'Dining & Dry Kitchen',
       },
       {
-        imageUrl: '/images/designers/agatha-3.jpg',
-        projectName: 'Dharmawangsa Residence',
+        imageUrl: '/assets/aistudio/compressed_1797253763289_eba64e10.webp',
+        projectName: 'Sudut Baca & Koleksi Vinyl',
         location: 'Jakarta Selatan',
-        roomType: 'Dining & Pantry',
+        roomType: 'Reading Nook & Vinyl Lounge',
       },
       {
-        imageUrl: '/images/designers/agatha-4.jpg',
-        projectName: 'Kebayoran Creative Study',
+        imageUrl: '/assets/aistudio/compressed_1797253760820_cf847fe8.webp',
+        projectName: 'Ruang Santai Privat',
         location: 'Jakarta Selatan',
-        roomType: 'Reading Lounge',
+        roomType: 'Private Lounge',
       },
       {
-        imageUrl: '/images/designers/agatha-5.jpg',
-        projectName: 'Bitte Tactile Material Studio',
-        location: 'Jakarta Pusat',
-        roomType: 'Material Gallery',
-      },
-      {
-        imageUrl: '/images/designers/agatha-6.jpg',
-        projectName: 'Menteng Private Dining Salon',
-        location: 'Jakarta Pusat',
-        roomType: 'Bespoke Dining',
+        imageUrl: '/assets/aistudio/compressed_1797253759886_e7dc37a3.webp',
+        projectName: 'Kamar Tidur Utama',
+        location: 'Jakarta Selatan',
+        roomType: 'Master Bedroom',
       },
     ],
   },
@@ -700,7 +694,7 @@ export const MATCHMAKING_FAQS: FaqItem[] = [
     question:
       'Bagaimana jika saya belum yakin memilih satu arsitek tertentu?',
     answer:
-      'Anda cukup memilih opsi "Rekomendasikan Arsitek Paling Cocok untuk Saya" di formulir Konsultasi Brief. Tim kurator Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2–3 rekomendasi prinsipal terbaik.',
+      'Anda cukup memilih opsi "Rekomendasikan Arsitek Paling Cocok untuk Saya" di formulir Konsultasi Gratis. Tim kurator Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2–3 rekomendasi prinsipal terbaik.',
   },
 ];
 

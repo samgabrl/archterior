@@ -143,7 +143,7 @@ export default function Header({
             </a>
           </div>
 
-          {/* Right Column: Contact Us Pill Button */}
+          {/* Right Column: Konsultasi Gratis Pill Button */}
           <div className="flex items-center justify-end">
             <button
               type="button"
@@ -158,7 +158,7 @@ export default function Header({
                     : 'border border-white/25 bg-[#FFFFFF] text-[#1A1816] hover:bg-[#EAE6DF] focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
               }`}
             >
-              Contact Us
+              Konsultasi Gratis
             </button>
           </div>
         </div>
@@ -242,7 +242,7 @@ export default function Header({
                   onClick={() => handleLinkClick('contact')}
                   className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1A1816] px-5 py-3 font-sans text-[13.5px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
                 >
-                  <span>Contact Us</span>
+                  <span>Konsultasi Gratis</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>

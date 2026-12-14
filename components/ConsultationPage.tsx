@@ -171,12 +171,12 @@ export default function ConsultationPage({
           <span aria-hidden="true" className="text-[#85807A]/60">
             /
           </span>
-          <span className="text-[#1A1816]">Konsultasi Brief</span>
+          <span className="text-[#1A1816]">Konsultasi Gratis</span>
         </nav>
 
         <div className="mt-6 max-w-3xl">
           <h1 className="font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#1A1816] text-balance sm:text-[48px]">
-            Ceritakan Kebutuhan Ruang dan Anggaran Proyek Anda
+            Konsultasi Gratis
           </h1>
           <p className="mt-4 font-sans text-[15.5px] leading-relaxed text-[#635F5A] sm:text-[16px]">
             Tim Archterior akan meninjau kebutuhan ruang, gaya desain yang Anda
@@ -289,7 +289,7 @@ export default function ConsultationPage({
                     onClick={() => onNavigate('designer')}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-3 font-sans text-[14px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF]"
                   >
-                    <span>Kembali ke Designer Pilihan</span>
+                    <span>Kembali ke Gaya Desain</span>
                   </button>
                   <button
                     type="button"

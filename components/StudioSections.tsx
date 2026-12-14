@@ -79,7 +79,7 @@ export default function StudioSections({
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <h2 className="max-w-xl font-serif text-[36px] leading-[1.12] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
-                Desainer Interior Pilihan
+                Gaya Desain Interior
               </h2>
             </div>
 
@@ -185,7 +185,7 @@ export default function StudioSections({
       ==================================================================== */}
       <section id="cta-pencocokan" className="bg-[#F2EFEA] pb-20 sm:pb-24">
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
-          <div className="relative overflow-hidden rounded-3xl bg-[#1A1816] px-7 py-14 text-[#FFFFFF] sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="relative overflow-hidden rounded-3xl bg-[#1A1816] px-7 py-12 text-[#FAF8F5] sm:px-12 md:py-16 lg:px-16">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-15"
@@ -195,16 +195,11 @@ export default function StudioSections({
               }}
             />
 
-            <div className="relative z-10 flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+            <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-10">
               <div className="max-w-2xl">
-                <h2 className="font-serif text-[34px] leading-[1.14] text-[#FFFFFF] text-balance sm:text-[42px] lg:text-[44px]">
-                  Bingung Memilih Arsitek yang Tepat?
+                <h2 className="font-serif text-[34px] leading-[1.14] text-[#FAF8F5] text-balance sm:text-[42px] lg:text-[44px]">
+                  Bingung Mencari Designer yang Tepat?
                 </h2>
-                <p className="mt-4 max-w-2xl font-sans text-[15.5px] font-light leading-relaxed text-[#A6A19C]">
-                  Ceritakan karakter ruang, referensi gaya, serta estimasi
-                  budget proyek Anda—tim kurator Archterior akan merekomendasikan
-                  prinsipal terbaik secara gratis.
-                </p>
               </div>
 
               <button
@@ -212,7 +207,7 @@ export default function StudioSections({
                 onClick={onStartConsultation}
                 className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
               >
-                <span>Mulai Konsultasi Pencocokan</span>
+                <span>Konsultasi Gratis</span>
                 <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
               </button>
             </div>

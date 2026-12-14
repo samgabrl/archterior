@@ -21,10 +21,12 @@ const HASH_TO_PAGE: Record<string, PageId> = {
   '#tentang-kami': 'about',
   '#designer': 'designer',
   '#direktori': 'designer',
+  '#gaya-desain': 'designer',
   '#service': 'services',
   '#cara-kerja': 'services',
   '#contact': 'contact',
   '#konsultasi': 'contact',
+  '#konsultasi-gratis': 'contact',
 };
 
 const PAGE_TO_HASH: Record<PageId, string> = {

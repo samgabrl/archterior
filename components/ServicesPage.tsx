@@ -327,7 +327,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
           5. SEKSI 04: CTA BANNER
       ==================================================================== */}
       <section className="bg-[#FAF8F5] px-6 py-4 md:px-12">
-        <div className="relative mx-auto my-16 max-w-7xl overflow-hidden rounded-[32px] bg-[#1A1816] p-10 text-[#FFFFFF] md:p-16">
+        <div className="relative mx-auto my-16 max-w-7xl overflow-hidden rounded-[32px] bg-[#1A1816] px-7 py-12 text-[#FAF8F5] sm:px-12 md:py-16 lg:px-16">
           <div aria-hidden="true" className="absolute inset-0 z-0">
             <Image
               src={SERVICE_CTA_TEXTURE}
@@ -346,38 +346,21 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             />
           </div>
 
-          <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-            <div>
-              <p className="font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#A6A19C]">
-                04. MULAI PENCOCOKAN ANDA
-              </p>
-              <h2 className="mb-3 mt-2 font-serif text-[34px] leading-[1.14] text-[#FFFFFF] text-balance sm:text-[44px]">
-                Siap Mengirim Brief Proyek Anda?
+          <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-10">
+            <div className="max-w-2xl">
+              <h2 className="font-serif text-[34px] leading-[1.14] text-[#FAF8F5] text-balance sm:text-[42px] lg:text-[44px]">
+                Siap Memulai Proyek Interior Anda?
               </h2>
-              <p className="max-w-xl font-sans text-[15.5px] font-light leading-relaxed text-[#A6A19C] sm:text-[16px]">
-                Lengkapi kebutuhan ruang dan kisaran budget Anda dalam 3 menit—
-                tim kurator Archterior akan menyiapkan rekomendasi prinsipal
-                terbaik secara gratis.
-              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
-                className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
-              >
-                <span>Konsultasi Brief</span>
-                <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('designer')}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-white/25 px-6 py-4 font-sans text-[14.5px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-white/10"
-              >
-                <span>Lihat Designer</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+            >
+              <span>Konsultasi Gratis</span>
+              <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
+            </button>
           </div>
         </div>
       </section>

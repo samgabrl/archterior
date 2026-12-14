@@ -28,9 +28,9 @@ const FOOTER_SERVICES_LINKS: { label: string; target: PageId }[] = [
 const FOOTER_COMPANY_LINKS: { label: string; target: PageId; href: string }[] = [
   { label: 'Home', target: 'home', href: '#home' },
   { label: 'About Us', target: 'about', href: '#about' },
-  { label: 'Designer Pilihan', target: 'designer', href: '#designer' },
+  { label: 'Gaya Desain', target: 'designer', href: '#designer' },
   { label: 'Our Service', target: 'services', href: '#service' },
-  { label: 'Contact Us', target: 'contact', href: '#contact' },
+  { label: 'Konsultasi Gratis', target: 'contact', href: '#contact' },
 ];
 
 const SOCIAL_LINKS = [

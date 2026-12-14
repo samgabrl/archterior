@@ -206,7 +206,7 @@ export default function PortfolioPage({
             <span aria-hidden="true" className="text-[#A6A19C]/60">
               /
             </span>
-            <span className="text-[#FFFFFF]">DESIGNER PILIHAN</span>
+            <span className="text-[#FFFFFF]">GAYA DESAIN</span>
           </nav>
 
           <motion.div
@@ -215,7 +215,7 @@ export default function PortfolioPage({
             transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
           >
             <h1 className="mt-4 max-w-3xl font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[48px] lg:text-[54px]">
-              Designer Pilihan
+              Gaya Desain Interior
             </h1>
           </motion.div>
         </div>
@@ -246,6 +246,12 @@ export default function PortfolioPage({
                   <h2 className="mt-3 font-serif text-3xl leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance md:text-5xl">
                     Temukan Desain Interior yang Sesuai dengan Gaya Anda.
                   </h2>
+                  <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
+                    Jelajahi berbagai karakter dan aliran gaya desain interior
+                    pilihan yang dikurasi untuk membantu Anda menemukan estetika
+                    ruang paling tepat sebelum terhubung dengan desainer
+                    spesialis kami.
+                  </p>
                 </div>
               </div>
 
@@ -263,7 +269,7 @@ export default function PortfolioPage({
                         handleSelectCategory(group.id);
                       }
                     }}
-                    aria-label={`Lihat Desainer aliran ${group.shortLabel}`}
+                    aria-label={`Eksplorasi Gaya ${group.shortLabel}`}
                     className="group cursor-pointer border-t border-[#E5E1DA] py-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F5] md:py-14"
                   >
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
@@ -332,7 +338,7 @@ export default function PortfolioPage({
                         {/* Bottom-Left Black Pill Button */}
                         <div className="mt-6 flex justify-start">
                           <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-xs font-medium text-[#FFFFFF] transition hover:opacity-90 group-hover:opacity-90 md:text-sm">
-                            Lihat Desainer
+                            Eksplorasi Gaya
                           </span>
                         </div>
                       </div>
@@ -358,7 +364,7 @@ export default function PortfolioPage({
                   className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-2.5 font-sans text-xs font-medium text-[#1A1816] transition-colors duration-200 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] md:text-sm"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0" />
-                  <span>Kembali ke Aliran Desain</span>
+                  <span>Kembali ke Gaya Desain</span>
                 </button>
 
                 <div
@@ -469,7 +475,7 @@ export default function PortfolioPage({
               onClick={() => onNavigate('contact')}
               className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
             >
-              <span>Mulai Konsultasi</span>
+              <span>Konsultasi Gratis</span>
               <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>

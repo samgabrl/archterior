@@ -66,7 +66,7 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
           onClick={onExploreDirectory}
           className="mt-8 inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#FAF8F5] px-8 py-3.5 font-sans text-sm font-medium tracking-wide text-[#1A1816] shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF8F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1816] md:mt-10"
         >
-          Jelajahi Designer
+          Jelajahi Gaya Desain
         </button>
       </motion.div>
     </section>

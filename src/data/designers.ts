@@ -277,40 +277,39 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     avatar: '/images/designers/eko-avatar.jpg',
     portfolioProjects: [
       {
-        imageUrl: '/images/designers/eko-1.jpg',
-        projectName: 'Simprug Serene House',
-        location: 'Jakarta Selatan',
-        roomType: 'Main Living Room',
+        imageUrl: '/assets/aistudio/compressed_1797266602007_d98aa9be.webp',
+        projectName: 'Coffee Bar & Arched Entry',
+        location: 'Jakarta',
+        roomType:
+          'Bar Kopi Melengkung Berlapis Ubin Hijau Tua, Mesin Espresso Krem & Dinding Glass Block',
       },
       {
-        imageUrl: '/images/designers/eko-2.jpg',
-        projectName: 'Cilandak Courtyard Villa',
-        location: 'Jakarta Selatan',
-        roomType: 'Family Lounge',
+        imageUrl: '/assets/aistudio/compressed_1797266604346_83509d3e.webp',
+        projectName: 'Skylight & Glass-Block Dining Hall',
+        location: 'Jakarta',
+        roomType:
+          'Ruang Makan Berplafon Tinggi dengan Skylight, Dinding Glass Block & Planter Tropis',
       },
       {
-        imageUrl: '/images/designers/eko-3.jpg',
-        projectName: 'Bintaro Private Sanctuary',
-        location: 'Tangerang Selatan',
-        roomType: 'Master Bedroom',
+        imageUrl: '/assets/aistudio/compressed_1797266606622_ac005f87.webp',
+        projectName: 'Tropical Pergola Terrace',
+        location: 'Jakarta',
+        roomType:
+          'Teras Semi-Outdoor Beratap Pergola Bilah Kayu, Lampu Rotan & Sofa Banquette Hijau Zaitun',
       },
       {
-        imageUrl: '/images/designers/eko-4.jpg',
-        projectName: 'AEDI Show Unit Bath',
-        location: 'Jakarta Selatan',
-        roomType: 'Spa Bathroom',
+        imageUrl: '/assets/aistudio/compressed_1797266603234_1de06333.webp',
+        projectName: 'Concrete Garden Courtyard',
+        location: 'Jakarta',
+        roomType:
+          'Halaman Dalam Berdinding Beton dengan Balok Besi Hitam, Meja Kayu & Taman Kerikil',
       },
       {
-        imageUrl: '/images/designers/eko-5.jpg',
-        projectName: 'Kemang Double-Height Gallery',
-        location: 'Jakarta Selatan',
-        roomType: 'Double-Height Hall',
-      },
-      {
-        imageUrl: '/images/designers/eko-6.jpg',
-        projectName: 'Pondok Indah Warm Pavilion',
-        location: 'Jakarta Selatan',
-        roomType: 'Dining & Lounge',
+        imageUrl: '/assets/aistudio/compressed_1797266605665_25848cf5.webp',
+        projectName: 'Shaded Gravel Front Garden',
+        location: 'Jakarta',
+        roomType:
+          'Taman Depan Beralas Batu Kerikil di Bawah Pohon Rindang Menghadap Fasad Kafe',
       },
     ],
   },
@@ -446,40 +445,39 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     avatar: '/images/designers/revano-avatar.jpg',
     portfolioProjects: [
       {
-        imageUrl: '/images/designers/revano-1.jpg',
-        projectName: 'Candi Sculptural Residence',
-        location: 'Semarang',
-        roomType: 'Sculptural Atrium',
+        imageUrl: '/assets/aistudio/compressed_1797264977632_beed89aa.webp',
+        projectName: 'Lobi Utama & Kolam Refleksi',
+        location: 'Jakarta & Semarang',
+        roomType:
+          'Lobi Terbuka Berplafon Bilah Kayu dengan Meja Resepsionis Batu & Kolam Refleksi',
       },
       {
-        imageUrl: '/images/designers/revano-2.jpg',
-        projectName: 'Nusa Dua Architectural Pavilion',
-        location: 'Nusa Dua, Bali',
-        roomType: 'Reception Hall',
+        imageUrl: '/assets/aistudio/compressed_1797264978577_746cde6b.webp',
+        projectName: 'Sunken Courtyard Lounge',
+        location: 'Jakarta & Semarang',
+        roomType:
+          'Sunken Lounge dengan Sofa Krem, Meja Batu Gelap, Partisi Kisi Kayu & Kolam Refleksi',
       },
       {
-        imageUrl: '/images/designers/revano-3.jpg',
-        projectName: 'SCBD Sky Lounge & Bar',
-        location: 'Jakarta Selatan',
-        roomType: 'Hospitality Bar',
+        imageUrl: '/assets/aistudio/compressed_1797264979489_8c9b3005.webp',
+        projectName: 'Paviliun Restoran Tropis',
+        location: 'Jakarta & Semarang',
+        roomType:
+          'Paviliun Restoran Terbuka dengan Meja Kayu, Kursi Anyaman Rotan & Meja Bar Batu',
       },
       {
-        imageUrl: '/images/designers/revano-4.jpg',
-        projectName: 'Ungaran Hillside Terrace',
-        location: 'Semarang',
-        roomType: 'Dusk Terrace',
+        imageUrl: '/assets/aistudio/compressed_1797264980375_b37b4605.webp',
+        projectName: 'Wellness Spa & Water Courtyard',
+        location: 'Jakarta & Semarang',
+        roomType:
+          'Halaman Spa Terbuka dengan Kolam Batu Gelap, Kursi Santai & Gerbang Lengkung Batu Alam',
       },
       {
-        imageUrl: '/images/designers/revano-5.jpg',
-        projectName: 'Menteng Timber Gallery',
-        location: 'Jakarta Pusat',
-        roomType: 'Architectural Corridor',
-      },
-      {
-        imageUrl: '/images/designers/revano-6.jpg',
-        projectName: 'Pondok Indah Cantilever Villa',
-        location: 'Jakarta Selatan',
-        roomType: 'Sculptural Lounge',
+        imageUrl: '/assets/aistudio/compressed_1797264981281_a86a3422.webp',
+        projectName: 'Sanctuary Resort Suite',
+        location: 'Jakarta & Semarang',
+        roomType:
+          'Kamar Tidur Suite dengan Dinding Bilah Kayu, Beton Ekspos & Balkon Tropis',
       },
     ],
   },

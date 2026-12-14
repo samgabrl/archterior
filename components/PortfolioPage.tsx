@@ -1,10 +1,18 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import DesignerCard from '@/components/DesignerCard';
+import DesignerCompareModal from '@/components/DesignerCompareModal';
+import { DesignerAvatar } from '@/components/DesignerMedia';
 import type { PageId } from '@/components/Header';
 import {
   DESIGNERS,
@@ -105,13 +113,144 @@ const QUICK_SWITCHER_ITEMS: readonly {
   { id: 'all', label: 'Semua' },
 ];
 
+const COMPARE_STORAGE_KEY = 'archterior_compare_shortlist_v1';
+const COMPARE_CHANGE_EVENT = 'archterior-compare-shortlist-change';
+const MAX_COMPARE_DESIGNERS = 3;
+
+const STYLE_LABEL_BY_DESIGNER_ID: Record<string, string> =
+  DESIGN_STYLE_GROUPS.reduce<Record<string, string>>((acc, group) => {
+    group.designerIds.forEach((id) => {
+      acc[id] = group.shortLabel;
+    });
+    return acc;
+  }, {});
+
+function subscribeCompareStorage(callback: () => void) {
+  if (typeof window === 'undefined') return () => {};
+  const handleChange = () => callback();
+  window.addEventListener('storage', handleChange);
+  window.addEventListener(COMPARE_CHANGE_EVENT, handleChange);
+  return () => {
+    window.removeEventListener('storage', handleChange);
+    window.removeEventListener(COMPARE_CHANGE_EVENT, handleChange);
+  };
+}
+
+function getCompareStorageSnapshot(): string {
+  if (typeof window === 'undefined') return '[]';
+  try {
+    return window.localStorage.getItem(COMPARE_STORAGE_KEY) ?? '[]';
+  } catch {
+    return '[]';
+  }
+}
+
+function getCompareServerSnapshot(): string {
+  return '[]';
+}
+
+function writeCompareStorage(nextIds: string[]) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(nextIds));
+    window.dispatchEvent(new Event(COMPARE_CHANGE_EVENT));
+  } catch {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
 export default function PortfolioPage({
   onNavigate,
   onSelectDesigner,
   onOpenGallery,
 }: PortfolioPageProps) {
   const [activeCategory, setActiveCategory] = useState<ActiveCategory>(null);
+  const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+  const [limitNotice, setLimitNotice] = useState<string | null>(null);
   const directorySectionRef = useRef<HTMLElement | null>(null);
+  const limitTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const compareRawSnapshot = useSyncExternalStore(
+    subscribeCompareStorage,
+    getCompareStorageSnapshot,
+    getCompareServerSnapshot
+  );
+
+  const compareIds = useMemo(() => {
+    try {
+      const parsed: unknown = JSON.parse(compareRawSnapshot);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter(
+          (id): id is string =>
+            typeof id === 'string' &&
+            DESIGNERS.some((designer) => designer.id === id)
+        )
+        .slice(0, MAX_COMPARE_DESIGNERS);
+    } catch {
+      return [];
+    }
+  }, [compareRawSnapshot]);
+
+  useEffect(() => {
+    return () => {
+      if (limitTimeoutRef.current) {
+        clearTimeout(limitTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const showLimitNotice = () => {
+    setLimitNotice('Maksimal 3 desainer dapat dibandingkan.');
+    if (limitTimeoutRef.current) {
+      clearTimeout(limitTimeoutRef.current);
+    }
+    limitTimeoutRef.current = setTimeout(() => {
+      setLimitNotice(null);
+    }, 3200);
+  };
+
+  const handleToggleCompare = (designer: Designer) => {
+    if (compareIds.includes(designer.id)) {
+      const next = compareIds.filter((id) => id !== designer.id);
+      writeCompareStorage(next);
+      if (next.length < 2) {
+        setIsCompareModalOpen(false);
+      }
+      return;
+    }
+
+    if (compareIds.length >= MAX_COMPARE_DESIGNERS) {
+      showLimitNotice();
+      return;
+    }
+
+    const next = [...compareIds, designer.id];
+    writeCompareStorage(next);
+    setLimitNotice(null);
+  };
+
+  const handleRemoveCompare = (designerId: string) => {
+    const next = compareIds.filter((id) => id !== designerId);
+    writeCompareStorage(next);
+    if (next.length < 2) {
+      setIsCompareModalOpen(false);
+    }
+  };
+
+  const handleResetCompare = () => {
+    setIsCompareModalOpen(false);
+    setLimitNotice(null);
+    writeCompareStorage([]);
+  };
+
+  const comparedDesigners = useMemo(
+    () =>
+      compareIds
+        .map((id) => DESIGNERS.find((designer) => designer.id === id))
+        .filter((designer): designer is Designer => Boolean(designer)),
+    [compareIds]
+  );
 
   const selectedStyleGroup = useMemo(() => {
     if (!activeCategory || activeCategory === 'all') return null;
@@ -442,6 +581,8 @@ export default function PortfolioPage({
                     designer={designer}
                     onSelect={onSelectDesigner}
                     onOpenGallery={onOpenGallery}
+                    isCompared={compareIds.includes(designer.id)}
+                    onToggleCompare={handleToggleCompare}
                     variant="directory"
                   />
                 ))}
@@ -481,6 +622,122 @@ export default function PortfolioPage({
           </div>
         </div>
       </section>
+      {/* ====================================================================
+          4. SUBTLE LIMIT NOTIFICATION & FLOATING COMPARE BAR
+      ==================================================================== */}
+      <AnimatePresence>
+        {limitNotice && (
+          <motion.div
+            key="compare-limit-toast"
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-24 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-4 py-2 font-sans text-xs font-medium text-[#1A1816] shadow-lg sm:bottom-24 sm:text-[13px]"
+          >
+            {limitNotice}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {comparedDesigners.length > 0 && (
+          <motion.div
+            key="floating-compare-bar"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed bottom-5 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-white/15 bg-[#1A1816] px-4 py-3 text-[#FAF8F5] shadow-[0_18px_45px_rgba(26,24,22,0.38)] sm:rounded-full sm:px-5 sm:py-3"
+          >
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              {/* Left Side: Count Indicator + Selected Designer Chips */}
+              <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-x-auto pb-0.5 sm:pb-0">
+                <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-sans text-xs font-medium text-[#FAF8F5] tabular-nums">
+                  {comparedDesigners.length}/{MAX_COMPARE_DESIGNERS}
+                </span>
+
+                <div className="flex items-center gap-2">
+                  {comparedDesigners.map((designer) => (
+                    <div
+                      key={designer.id}
+                      className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pl-1.5 pr-2.5"
+                    >
+                      <DesignerAvatar
+                        src={designer.avatar}
+                        name={designer.name}
+                        sizeClass="h-6 w-6"
+                        textSizeClass="text-[10px]"
+                        borderClass="border border-white/20"
+                      />
+                      <span className="max-w-[115px] truncate font-sans text-xs font-medium text-[#FAF8F5] sm:max-w-[130px]">
+                        {designer.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveCompare(designer.id)}
+                        aria-label={`Hapus ${designer.name} dari perbandingan`}
+                        className="flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#D4D0CA] transition-colors hover:bg-white/15 hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Side: Reset + Compare CTA */}
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-2.5 sm:justify-end sm:border-t-0 sm:pt-0">
+                {comparedDesigners.length === 1 && (
+                  <span className="font-sans text-[11.5px] text-[#D4D0CA]">
+                    Pilih 1 lagi untuk membandingkan
+                  </span>
+                )}
+
+                <div className="ml-auto flex items-center gap-3 sm:ml-0">
+                  <button
+                    type="button"
+                    onClick={handleResetCompare}
+                    className="cursor-pointer font-sans text-xs font-medium text-[#D4D0CA] underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:underline focus-visible:outline-none focus-visible:underline"
+                  >
+                    Reset
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={comparedDesigners.length < 2}
+                    onClick={() => setIsCompareModalOpen(true)}
+                    className={`inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2 font-sans text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] sm:text-[13px] ${
+                      comparedDesigners.length >= 2
+                        ? 'cursor-pointer bg-[#FFFFFF] text-[#1A1816] hover:bg-[#EAE6DF]'
+                        : 'cursor-not-allowed bg-[#FFFFFF]/25 text-[#FAF8F5]/65'
+                    }`}
+                  >
+                    Bandingkan Sekarang ({comparedDesigners.length})
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ====================================================================
+          5. DESIGNER COMPARISON & SHORTLIST BRIEF MODAL
+      ==================================================================== */}
+      <DesignerCompareModal
+        isOpen={isCompareModalOpen}
+        designers={comparedDesigners}
+        styleLabelByDesignerId={STYLE_LABEL_BY_DESIGNER_ID}
+        onClose={() => setIsCompareModalOpen(false)}
+        onRemoveDesigner={handleRemoveCompare}
+        onOpenPortfolio={(designer) => {
+          setIsCompareModalOpen(false);
+          onOpenGallery(designer);
+        }}
+      />
     </motion.div>
   );
 }

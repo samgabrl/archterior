@@ -368,7 +368,7 @@ function PortfolioGalleryContent({
                 onClick={() => onRequestConsultation(designer)}
                 className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFFFFF] px-4 py-2 font-sans text-xs font-medium text-[#1A1816] transition-colors hover:bg-[#EAE6DF]"
               >
-                <span>Ajukan Konsultasi</span>
+                <span>Ajukan Brief</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>

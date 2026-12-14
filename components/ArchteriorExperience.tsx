@@ -11,6 +11,7 @@ import ServicesPage from '@/components/ServicesPage';
 import AboutUsPage from '@/components/AboutUsPage';
 import ConsultationPage from '@/components/ConsultationPage';
 import DesignerDetailModal from '@/components/DesignerDetailModal';
+import DesignerBriefModal from '@/components/DesignerBriefModal';
 import PortfolioGalleryModal from '@/components/PortfolioGalleryModal';
 import Footer from '@/components/Footer';
 import type { Designer } from '@/src/data/designers';
@@ -43,6 +44,7 @@ export default function ArchteriorExperience() {
     null
   );
   const [galleryDesigner, setGalleryDesigner] = useState<Designer | null>(null);
+  const [briefDesigner, setBriefDesigner] = useState<Designer | null>(null);
   const [preselectedDesignerId, setPreselectedDesignerId] = useState<
     string | null
   >(null);
@@ -64,6 +66,7 @@ export default function ArchteriorExperience() {
       if (e.key === 'Escape') {
         setSelectedDesigner(null);
         setGalleryDesigner(null);
+        setBriefDesigner(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -73,6 +76,7 @@ export default function ArchteriorExperience() {
   const handleNavigate = (page: PageId) => {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
+    setBriefDesigner(null);
     setCurrentPage(page);
     if (typeof window !== 'undefined') {
       const nextHash = PAGE_TO_HASH[page];
@@ -83,15 +87,10 @@ export default function ArchteriorExperience() {
     }
   };
 
-  const handleRequestDesignerConsultation = (designer: Designer) => {
+  const handleOpenDesignerBrief = (designer: Designer) => {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
-    setPreselectedDesignerId(designer.id);
-    setCurrentPage('contact');
-    if (typeof window !== 'undefined') {
-      window.history.replaceState(null, '', PAGE_TO_HASH.contact);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    setBriefDesigner(designer);
   };
 
   const isLightHeader =
@@ -164,7 +163,7 @@ export default function ArchteriorExperience() {
       <DesignerDetailModal
         designer={selectedDesigner}
         onClose={() => setSelectedDesigner(null)}
-        onRequestConsultation={handleRequestDesignerConsultation}
+        onRequestConsultation={handleOpenDesignerBrief}
       />
 
       <PortfolioGalleryModal
@@ -174,7 +173,16 @@ export default function ArchteriorExperience() {
           setGalleryDesigner(null);
           setSelectedDesigner(designer);
         }}
-        onRequestConsultation={handleRequestDesignerConsultation}
+        onRequestConsultation={handleOpenDesignerBrief}
+      />
+
+      <DesignerBriefModal
+        designer={briefDesigner}
+        onClose={() => setBriefDesigner(null)}
+        onBackToProfile={(designer) => {
+          setBriefDesigner(null);
+          setSelectedDesigner(designer);
+        }}
       />
     </div>
   );

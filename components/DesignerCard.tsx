@@ -11,6 +11,8 @@ interface DesignerCardProps {
   designer: Designer;
   onSelect: (designer: Designer) => void;
   onOpenGallery?: (designer: Designer) => void;
+  isCompared?: boolean;
+  onToggleCompare?: (designer: Designer) => void;
   variant?: 'directory' | 'bento';
   sizeClass?: string;
   imageSizes?: string;
@@ -20,6 +22,8 @@ export default function DesignerCard({
   designer,
   onSelect,
   onOpenGallery,
+  isCompared = false,
+  onToggleCompare,
   variant = 'directory',
   sizeClass = 'h-[360px]',
   imageSizes = '(max-width: 768px) 62vw, (max-width: 1280px) 58vw, 32vw',
@@ -121,6 +125,35 @@ export default function DesignerCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1816]/40 via-transparent to-transparent"
         />
+
+        {/* Top-Right Compare Pill Button */}
+        {onToggleCompare && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleCompare(designer);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.stopPropagation();
+              }
+            }}
+            aria-pressed={isCompared}
+            aria-label={
+              isCompared
+                ? `Hapus ${designer.name} dari perbandingan`
+                : `Bandingkan ${designer.name}`
+            }
+            className={`absolute right-3 top-3 z-10 inline-flex cursor-pointer items-center rounded-full border px-3 py-1 font-sans text-xs font-medium shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+              isCompared
+                ? 'border-[#1A1816] bg-[#1A1816] text-[#FAF8F5] hover:bg-[#33302D]'
+                : 'border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#1A1816]'
+            }`}
+          >
+            {isCompared ? '✓ Dipilih' : '+ Bandingkan'}
+          </button>
+        )}
 
         {/* Bottom-Right Matte Charcoal Circular Action Button */}
         <button

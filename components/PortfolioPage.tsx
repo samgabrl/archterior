@@ -36,7 +36,6 @@ type ActiveCategory = DesignStyleId | 'all' | null;
 interface DesignStyleGroup {
   id: DesignStyleId;
   shortLabel: string;
-  rowLabel: string;
   description: string;
   tags: readonly string[];
   leftImage: {
@@ -54,7 +53,6 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
   {
     id: 'neo-classic',
     shortLabel: 'Neo-Classic',
-    rowLabel: '01',
     description: 'Perpaduan gaya klasik dan modern yang elegan dan mewah.',
     tags: ['Simetris', 'Moulding', 'Timeless', 'Elegan'],
     leftImage: {
@@ -70,7 +68,6 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
   {
     id: 'tropical-minimalist',
     shortLabel: 'Tropical Minimalist',
-    rowLabel: '02',
     description:
       'Desain sederhana dengan sentuhan alam yang segar dan nyaman.',
     tags: ['Tropis', 'Natural', 'Minimalis', 'Tenang'],
@@ -87,7 +84,6 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
   {
     id: 'mid-century-contemporary',
     shortLabel: 'Mid-Century & Contemporary',
-    rowLabel: '03',
     description:
       'Perpaduan desain modern, bentuk geometris, dan nuansa hangat.',
     tags: ['Geometris', 'Hangat', 'Eklektik', 'Modern'],
@@ -377,7 +373,7 @@ export default function PortfolioPage({
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Editorial Intro Header */}
-              <div className="mx-auto max-w-7xl px-6 pb-10 pt-14 md:px-10">
+              <div className="mx-auto max-w-7xl px-6 pb-10 pt-14 md:px-12">
                 <div className="max-w-2xl">
                   <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#85807A]">
                     • PILIH ALIRAN DESAIN
@@ -394,8 +390,8 @@ export default function PortfolioPage({
                 </div>
               </div>
 
-              {/* 3 Editorial Horizontal Design-Style Rows */}
-              <div className="mx-auto max-w-7xl px-6 md:px-10">
+              {/* 3 Full-Width Centered Design-Style Blocks */}
+              <div className="mx-auto max-w-7xl px-6 md:px-12">
                 {DESIGN_STYLE_GROUPS.map((group) => (
                   <article
                     key={group.id}
@@ -409,78 +405,58 @@ export default function PortfolioPage({
                       }
                     }}
                     aria-label={`Eksplorasi Gaya ${group.shortLabel}`}
-                    className="group cursor-pointer border-t border-[#E5E1DA] py-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F5] md:py-14"
+                    className="group cursor-pointer border-t border-[#DFDBD4] py-10 outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F5] md:py-14"
                   >
-                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
-                      {/* Left Column (Desktop): Single number label at top-left, open editorial whitespace below */}
-                      <div className="hidden items-start pt-1.5 lg:col-span-4 lg:flex">
-                        <span className="font-sans text-xs tracking-[0.06em] text-[#635F5A]">
-                          {group.rowLabel}
+                    {/* Style Name (DM Serif Text), Description & 4 Keyword Pills */}
+                    <div>
+                      <h3 className="font-serif text-2xl font-normal leading-tight text-[#1A1816] transition-opacity duration-200 group-hover:opacity-80 sm:text-3xl md:text-4xl">
+                        {group.shortLabel}
+                      </h3>
+                      <p className="mt-2.5 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
+                        {group.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {group.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[#DFDBD4] bg-transparent px-3 py-1 font-sans text-[11px] text-[#635F5A]"
+                        >
+                          {tag}
                         </span>
+                      ))}
+                    </div>
+
+                    {/* 2 Balanced Interior Photos (Stacked on Mobile, 12-Col Grid on Desktop) */}
+                    <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
+                      <div className="relative h-60 overflow-hidden rounded-[2px] bg-[#F2EFEA] sm:h-72 md:col-span-8 md:h-[380px]">
+                        <Image
+                          src={group.leftImage.src}
+                          alt={group.leftImage.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 66vw"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        />
                       </div>
-
-                      {/* Right Column: Title, Description, 4 Keyword Pills, 2 Asymmetric Photos, Bottom-Left CTA */}
-                      <div className="lg:col-span-8">
-                        {/* Mobile Number Row */}
-                        <div className="mb-3 lg:hidden">
-                          <span className="font-sans text-xs tracking-[0.06em] text-[#635F5A]">
-                            {group.rowLabel}
-                          </span>
-                        </div>
-
-                        {/* Style Name (Large Serif) & Description (Smaller Sans-Serif) */}
-                        <div>
-                          <h3 className="font-serif text-2xl font-normal leading-tight text-[#1A1816] transition-opacity duration-200 group-hover:opacity-80 sm:text-3xl md:text-4xl">
-                            {group.shortLabel}
-                          </h3>
-                          <p className="mt-2.5 max-w-xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
-                            {group.description}
-                          </p>
-                        </div>
-
-                        {/* 4 Minimal Keyword Pill Tags */}
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {group.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-full border border-[#E5E1DA] bg-transparent px-3 py-1 font-sans text-[11px] text-[#635F5A]"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* 2 Asymmetric Equal-Height Interior Photos (col-span-8 + col-span-4) */}
-                        <div className="mt-6 grid grid-cols-12 gap-3 md:gap-4">
-                          <div className="relative col-span-8 h-44 overflow-hidden rounded-[2px] bg-[#F2EFEA] sm:h-64 md:h-[340px]">
-                            <Image
-                              src={group.leftImage.src}
-                              alt={group.leftImage.alt}
-                              fill
-                              sizes="(max-width: 1024px) 66vw, 44vw"
-                              referrerPolicy="no-referrer"
-                              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                            />
-                          </div>
-                          <div className="relative col-span-4 h-44 overflow-hidden rounded-[2px] bg-[#F2EFEA] sm:h-64 md:h-[340px]">
-                            <Image
-                              src={group.rightImage.src}
-                              alt={group.rightImage.alt}
-                              fill
-                              sizes="(max-width: 1024px) 33vw, 22vw"
-                              referrerPolicy="no-referrer"
-                              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                            />
-                          </div>
-                        </div>
-
-                        {/* Bottom-Left Black Pill Button */}
-                        <div className="mt-6 flex justify-start">
-                          <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-xs font-medium text-[#FFFFFF] transition hover:opacity-90 group-hover:opacity-90 md:text-sm">
-                            Eksplorasi Gaya
-                          </span>
-                        </div>
+                      <div className="relative h-60 overflow-hidden rounded-[2px] bg-[#F2EFEA] sm:h-72 md:col-span-4 md:h-[380px]">
+                        <Image
+                          src={group.rightImage.src}
+                          alt={group.rightImage.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        />
                       </div>
+                    </div>
+
+                    {/* Bottom-Left Black Pill Button */}
+                    <div className="mt-6 flex justify-start">
+                      <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-xs font-medium text-[#FFFFFF] transition hover:opacity-90 group-hover:opacity-90 md:text-sm">
+                        Eksplorasi Gaya
+                      </span>
                     </div>
                   </article>
                 ))}

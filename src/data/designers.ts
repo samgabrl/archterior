@@ -99,7 +99,7 @@ export const HEADER_NAV_LINKS = [
   { id: 'about', label: 'About Us', href: '#about' },
   { id: 'designer', label: 'Gaya Desain', href: '#designer' },
   { id: 'services', label: 'Our Service', href: '#service' },
-  { id: 'contact', label: 'Konsultasi Gratis', href: '#contact' },
+  { id: 'contact', label: 'Pengaduan & Saran', href: '#pengaduan' },
 ] as const;
 
 export const NAV_LINKS = [
@@ -113,7 +113,7 @@ export const FOOTER_MATCHMAKING_LINKS = [
   { label: 'Kurasi Gaya & Budget', target: 'services' },
   { label: 'Rekomendasi Prinsipal', target: 'designer' },
   { label: 'Sesi Discovery Call', target: 'services' },
-  { label: 'Pendampingan Brief', target: 'contact' },
+  { label: 'Pengaduan & Saran', target: 'contact' },
 ] as const;
 
 export const BUDGET_FILTER_OPTIONS: BudgetFilterOption[] = [
@@ -752,7 +752,7 @@ export const MATCHMAKING_FAQS: FaqItem[] = [
     question:
       'Bagaimana jika saya belum yakin memilih satu arsitek tertentu?',
     answer:
-      'Anda cukup memilih opsi "Rekomendasikan Arsitek Paling Cocok untuk Saya" di formulir Konsultasi Gratis. Tim kurator Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2–3 rekomendasi prinsipal terbaik.',
+      'Anda cukup membuka halaman Gaya Desain untuk membandingkan beberapa prinsipal sekaligus, lalu menekan tombol Ajukan Brief. Tim kurator Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2-3 rekomendasi prinsipal terbaik.',
   },
 ];
 

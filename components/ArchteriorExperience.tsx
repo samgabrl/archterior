@@ -28,6 +28,9 @@ const HASH_TO_PAGE: Record<string, PageId> = {
   '#contact': 'contact',
   '#konsultasi': 'contact',
   '#konsultasi-gratis': 'contact',
+  '#pengaduan': 'contact',
+  '#pengaduan-saran': 'contact',
+  '#customer-care': 'contact',
 };
 
 const PAGE_TO_HASH: Record<PageId, string> = {
@@ -35,7 +38,7 @@ const PAGE_TO_HASH: Record<PageId, string> = {
   about: '#about',
   designer: '#designer',
   services: '#service',
-  contact: '#contact',
+  contact: '#pengaduan',
 };
 
 export default function ArchteriorExperience() {
@@ -45,9 +48,6 @@ export default function ArchteriorExperience() {
   );
   const [galleryDesigner, setGalleryDesigner] = useState<Designer | null>(null);
   const [briefDesigner, setBriefDesigner] = useState<Designer | null>(null);
-  const [preselectedDesignerId, setPreselectedDesignerId] = useState<
-    string | null
-  >(null);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -125,9 +125,7 @@ export default function ArchteriorExperience() {
             <AboutUsPage key="tentang-kami-page" onNavigate={handleNavigate} />
           ) : currentPage === 'contact' ? (
             <ConsultationPage
-              key={`konsultasi-brief-${preselectedDesignerId ?? 'default'}`}
-              preselectedDesignerId={preselectedDesignerId}
-              onClearPreselectedDesigner={() => setPreselectedDesignerId(null)}
+              key="pengaduan-saran-page"
               onNavigate={handleNavigate}
             />
           ) : (

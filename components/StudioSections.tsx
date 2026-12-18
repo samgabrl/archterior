@@ -198,7 +198,7 @@ export default function StudioSections({
             <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-10">
               <div className="max-w-2xl">
                 <h2 className="font-serif text-[34px] leading-[1.14] text-[#FAF8F5] text-balance sm:text-[42px] lg:text-[44px]">
-                  Bingung Mencari Designer yang Tepat?
+                  Punya Kendala atau Saran Layanan?
                 </h2>
               </div>
 
@@ -207,7 +207,7 @@ export default function StudioSections({
                 onClick={onStartConsultation}
                 className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
               >
-                <span>Konsultasi Gratis</span>
+                <span>Pengaduan &amp; Saran</span>
                 <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
               </button>
             </div>

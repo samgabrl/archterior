@@ -552,7 +552,7 @@ export default function PortfolioPage({
 
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <h2 className="max-w-xl font-serif text-[32px] leading-[1.15] text-[#FFFFFF] text-balance sm:text-[40px]">
-              Belum Yakin Desainer Mana yang Paling Tepat?
+              Ada Kendala Layanan atau Saran untuk Archterior?
             </h2>
 
             <button
@@ -560,7 +560,7 @@ export default function PortfolioPage({
               onClick={() => onNavigate('contact')}
               className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
             >
-              <span>Konsultasi Gratis</span>
+              <span>Pengaduan &amp; Saran</span>
               <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>

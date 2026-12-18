@@ -22,7 +22,7 @@ const FOOTER_SERVICES_LINKS: { label: string; target: PageId }[] = [
   { label: 'Kurasi Gaya & Anggaran', target: 'services' },
   { label: 'Rekomendasi Prinsipal', target: 'designer' },
   { label: 'Sesi Discovery Call', target: 'services' },
-  { label: 'Pendampingan Brief', target: 'contact' },
+  { label: 'Pengaduan & Saran', target: 'contact' },
 ];
 
 const FOOTER_COMPANY_LINKS: { label: string; target: PageId; href: string }[] = [
@@ -30,7 +30,7 @@ const FOOTER_COMPANY_LINKS: { label: string; target: PageId; href: string }[] = 
   { label: 'About Us', target: 'about', href: '#about' },
   { label: 'Gaya Desain', target: 'designer', href: '#designer' },
   { label: 'Our Service', target: 'services', href: '#service' },
-  { label: 'Konsultasi Gratis', target: 'contact', href: '#contact' },
+  { label: 'Pengaduan & Saran', target: 'contact', href: '#pengaduan' },
 ];
 
 const SOCIAL_LINKS = [

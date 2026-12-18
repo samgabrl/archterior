@@ -143,7 +143,7 @@ export default function Header({
             </a>
           </div>
 
-          {/* Right Column: Konsultasi Gratis Pill Button */}
+          {/* Right Column: Pengaduan & Saran Pill Button */}
           <div className="flex items-center justify-end">
             <button
               type="button"
@@ -158,7 +158,7 @@ export default function Header({
                     : 'border border-white/25 bg-[#FFFFFF] text-[#1A1816] hover:bg-[#EAE6DF] focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
               }`}
             >
-              Konsultasi Gratis
+              Pengaduan &amp; Saran
             </button>
           </div>
         </div>
@@ -231,18 +231,18 @@ export default function Header({
 
               <div className="border-t border-[#E5E1DA] pt-5">
                 <p className="font-serif text-[19px] text-[#1A1816]">
-                  Mulai Proyek Ruang Anda
+                  Layanan Customer Care
                 </p>
                 <p className="mt-1 font-sans text-[13px] leading-relaxed text-[#635F5A]">
-                  Diskusikan kebutuhan desain dan anggaran bersama tim kurator
-                  Archterior.
+                  Sampaikan kendala layanan, evaluasi desain, atau saran untuk
+                  tim kurator Archterior.
                 </p>
                 <button
                   type="button"
                   onClick={() => handleLinkClick('contact')}
                   className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1A1816] px-5 py-3 font-sans text-[13.5px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
                 >
-                  <span>Konsultasi Gratis</span>
+                  <span>Pengaduan &amp; Saran</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>

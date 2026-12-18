@@ -1669,7 +1669,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               onClick={() => onNavigate('contact')}
               className="inline-flex min-h-[48px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-white/50 bg-transparent px-8 py-3 font-sans text-[14.5px] font-medium text-[#FFFFFF] transition-all duration-200 hover:border-white/80 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1816]"
             >
-              Konsultasi Gratis
+              Pengaduan &amp; Saran
             </button>
           </div>
         </div>

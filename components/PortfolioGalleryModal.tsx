@@ -9,7 +9,14 @@ import {
 } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, ArrowRight, UserRound, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Instagram,
+  Linkedin,
+  UserRound,
+  X,
+} from 'lucide-react';
 import { DesignerPortfolioImage } from '@/components/DesignerMedia';
 import type { Designer } from '@/src/data/designers';
 
@@ -183,6 +190,30 @@ function PortfolioGalleryContent({
               <span className="font-sans text-xs text-[#D4D0CA] sm:text-sm">
                 {designer.studio}
               </span>
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <a
+                href={designer.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DFDBD4] bg-[#FAF8F5] px-3 py-1 font-sans text-[11px] font-medium text-[#1A1816] transition-colors duration-200 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+              >
+                <Instagram className="h-3 w-3 shrink-0" />
+                <span>Instagram</span>
+              </a>
+
+              {designer.linkedinUrl && (
+                <a
+                  href={designer.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DFDBD4] bg-[#FAF8F5] px-3 py-1 font-sans text-[11px] font-medium text-[#1A1816] transition-colors duration-200 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+                >
+                  <Linkedin className="h-3 w-3 shrink-0" />
+                  <span>LinkedIn</span>
+                </a>
+              )}
             </div>
           </div>
 

@@ -1,75 +1,272 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Eye, Trash2, X } from 'lucide-react';
+import { ArrowLeft, Check, X } from 'lucide-react';
 import {
   DesignerAvatar,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
-import { PROPERTY_TYPES, type Designer } from '@/src/data/designers';
+import type { Designer } from '@/src/data/designers';
 
 interface DesignerCompareModalProps {
   isOpen: boolean;
   designers: Designer[];
+  totalDesignerCount: number;
   styleLabelByDesignerId: Record<string, string>;
   onClose: () => void;
   onRemoveDesigner: (designerId: string) => void;
+  onResetSelections: () => void;
   onOpenPortfolio: (designer: Designer) => void;
-}
-
-interface ShortlistBriefFormState {
-  fullName: string;
-  whatsapp: string;
-  city: string;
-  propertyType: string;
-  projectBudget: string;
-  notes: string;
 }
 
 const ARCHTERIOR_WHATSAPP_NUMBER = '6285713647127';
 
-function buildShortlistWhatsAppUrl(
-  designers: Designer[],
-  data: ShortlistBriefFormState
-): string {
-  const shortlistLines = designers.map(
-    (designer, index) => `  ${index + 1}. ${designer.name} (${designer.studio})`
-  );
+const ORDERED_STYLE_CATEGORIES = [
+  'Mid-Century & Contemporary',
+  'Neo-Classic',
+  'Tropical Minimalist',
+] as const;
 
-  const messageLines = [
-    'Halo Tim Archterior, saya ingin meminta bantuan kurator untuk mencocokkan shortlist desainer pilihan saya:',
-    '- Shortlist Desainer:',
-    ...shortlistLines,
-    `- Nama Lengkap: ${data.fullName.trim()}`,
-    `- Nomor WhatsApp: ${data.whatsapp.trim()}`,
-    `- Kota / Lokasi Proyek: ${data.city.trim()}`,
-    `- Tipe Properti: ${data.propertyType}`,
-    `- Estimasi Budget: ${data.projectBudget.trim() || '-'}`,
-    `- Catatan Kebutuhan: ${data.notes.trim() || '-'}`,
+const BRIEF_PROPERTY_TYPES = [
+  'Rumah Tinggal',
+  'Apartemen',
+  'Vila / Resort',
+  'Kafe / Restoran',
+  'Ruang Komersial / Kantor',
+] as const;
+
+const BUDGET_PRESETS = ['500 Jt', '1 M', '2,5 M', '5 M+'] as const;
+
+const FACILITY_PRESETS = [
+  'Kolam Renang',
+  'Taman / Inner Courtyard',
+  'Carport / Garasi',
+  'Smart Home',
+  'Dapur Bersih & Kotor',
+  'Ruang Kerja / Home Office',
+  'Walk-in Closet',
+  'Rooftop / Balkon',
+  'Area Bar / Lounge',
+  'Mushola',
+  'Kamar ART',
+] as const;
+
+interface BriefFormState {
+  fullName: string;
+  phone: string;
+  email: string;
+  city: string;
+  propertyType: (typeof BRIEF_PROPERTY_TYPES)[number];
+  budget: string;
+  landArea: string;
+  buildingArea: string;
+  facilities: string[];
+  customFacilities: string[];
+  notes: string;
+}
+
+interface BriefFormErrors {
+  fullName?: string;
+  phone?: string;
+  email?: string;
+  city?: string;
+  budget?: string;
+  landArea?: string;
+  buildingArea?: string;
+}
+
+interface ParsedBudgetBound {
+  valueInMillions: number;
+  hasPlus: boolean;
+}
+
+function parseBudgetToken(token: string): ParsedBudgetBound | null {
+  const match = token.trim().match(/(\d+(?:,\d+)?)\s*(Jt|M)(\+?)/i);
+  if (!match) return null;
+  const numericValue = parseFloat(match[1].replace(',', '.'));
+  if (Number.isNaN(numericValue)) return null;
+  const isBillion = match[2].toUpperCase() === 'M';
+  return {
+    valueInMillions: isBillion ? numericValue * 1000 : numericValue,
+    hasPlus: match[3] === '+',
+  };
+}
+
+function formatMillionAmount(
+  valueInMillions: number,
+  hasPlus = false
+): string {
+  const suffix = hasPlus ? '+' : '';
+  if (valueInMillions >= 1000) {
+    const billions = valueInMillions / 1000;
+    const formatted = Number.isInteger(billions)
+      ? String(billions)
+      : billions.toFixed(1).replace('.', ',');
+    return `Rp ${formatted} M${suffix}`;
+  }
+  const formatted = Number.isInteger(valueInMillions)
+    ? String(valueInMillions)
+    : valueInMillions.toFixed(0);
+  return `Rp ${formatted} Jt${suffix}`;
+}
+
+function getProjectBudgetRange(designers: Designer[]): string {
+  if (designers.length === 0) return '-';
+  if (designers.length === 1) return designers[0].projectBudget;
+
+  let minBound: number | null = null;
+  let maxBound: number | null = null;
+  let maxHasPlus = false;
+
+  designers.forEach((designer) => {
+    const parts = designer.projectBudget.split(/–|-/);
+    const lower = parts[0] ? parseBudgetToken(parts[0]) : null;
+    const upper = parts[1] ? parseBudgetToken(parts[1]) : lower;
+
+    if (lower && (minBound === null || lower.valueInMillions < minBound)) {
+      minBound = lower.valueInMillions;
+    }
+    if (upper) {
+      if (maxBound === null || upper.valueInMillions > maxBound) {
+        maxBound = upper.valueInMillions;
+        maxHasPlus = upper.hasPlus;
+      } else if (upper.valueInMillions === maxBound && upper.hasPlus) {
+        maxHasPlus = true;
+      }
+    }
+  });
+
+  if (minBound === null || maxBound === null) {
+    return designers[0].projectBudget;
+  }
+
+  return `${formatMillionAmount(minBound)} – ${formatMillionAmount(
+    maxBound,
+    maxHasPlus
+  )}`;
+}
+
+function formatBudgetInputValue(rawValue: string): string {
+  const trimmed = rawValue.trim();
+  if (!trimmed) return rawValue;
+
+  if (/^[0-9.]+$/.test(trimmed)) {
+    const digitsOnly = trimmed.replace(/\./g, '');
+    if (!digitsOnly) return '';
+    return digitsOnly.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  return rawValue;
+}
+
+function sanitizeNumericAreaInput(rawValue: string): string {
+  return rawValue.replace(/[^0-9.,]/g, '');
+}
+
+function hasPositiveNumericValue(rawValue: string): boolean {
+  const trimmed = rawValue.trim().replace(',', '.');
+  if (!trimmed) return false;
+  const parsed = Number(trimmed);
+  return Number.isFinite(parsed) && parsed > 0;
+}
+
+function isValidPhoneNumber(rawValue: string): boolean {
+  const digitsOnly = rawValue.replace(/\D/g, '');
+  return digitsOnly.length >= 9;
+}
+
+function isValidEmailAddress(rawValue: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawValue.trim());
+}
+
+function buildBriefWhatsAppUrl(
+  designers: Designer[],
+  styleLabelByDesignerId: Record<string, string>,
+  formData: BriefFormState
+): string {
+  const designerLines = designers.map((designer, index) => {
+    const category =
+      styleLabelByDesignerId[designer.id] ?? designer.styleCategory;
+    return [
+      `${index + 1}. ${designer.name} (${designer.studio})`,
+      `   - Aliran Gaya: ${category}`,
+      `   - Estimasi Total Proyek: ${designer.projectBudget}`,
+    ].join('\n');
+  });
+
+  const budgetText = formData.budget.trim();
+  const formattedBudget = /^rp\s/i.test(budgetText)
+    ? budgetText
+    : `Rp ${budgetText}`;
+
+  const allFacilities = [...formData.facilities, ...formData.customFacilities];
+  const facilitiesText =
+    allFacilities.length > 0 ? allFacilities.join(', ') : '-';
+
+  const lines = [
+    'Halo Tim Kurator Archterior,',
+    '',
+    'Saya ingin mengajukan brief proyek interior berdasarkan hasil perbandingan desainer di Archterior dengan rincian sebagai berikut:',
+    '',
+    'DATA PEMOHON & PROYEK',
+    `- Nama Lengkap: ${formData.fullName.trim()}`,
+    `- Nomor Telepon: ${formData.phone.trim()}`,
+    `- Email: ${formData.email.trim()}`,
+    `- Lokasi Proyek / Kota: ${formData.city.trim()}`,
+    `- Tipe Properti: ${formData.propertyType}`,
+    '',
+    'SPESIFIKASI PROPERTI & BUDGET',
+    `- Estimasi Budget Proyek: ${formattedBudget}`,
+    `- Luas Tanah: ${formData.landArea.trim()} m²`,
+    `- Luas Bangunan: ${formData.buildingArea.trim()} m²`,
+    `- Fasilitas yang Diinginkan: ${facilitiesText}`,
   ];
 
+  if (formData.notes.trim()) {
+    lines.push(`- Catatan Khusus Proyek: ${formData.notes.trim()}`);
+  }
+
+  lines.push(
+    '',
+    `DAFTAR DESAINER PILIHAN (${designers.length} Desainer)`,
+    ...designerLines,
+    '',
+    'Mohon bantuan kurator Archterior untuk mengecek ketersediaan jadwal konsultasi serta kesesuaian dengan estimasi proyek kami. Terima kasih.'
+  );
+
   return `https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    messageLines.join('\n')
+    lines.join('\n')
   )}`;
 }
 
 export default function DesignerCompareModal({
   isOpen,
   designers,
+  totalDesignerCount,
   styleLabelByDesignerId,
   onClose,
   onRemoveDesigner,
+  onResetSelections,
   onOpenPortfolio,
 }: DesignerCompareModalProps) {
   return (
     <AnimatePresence>
-      {isOpen && designers.length >= 2 && (
-        <DesignerCompareModalContent
+      {isOpen && (
+        <DesignerCompareOverlay
           designers={designers}
+          totalDesignerCount={totalDesignerCount}
           styleLabelByDesignerId={styleLabelByDesignerId}
           onClose={onClose}
           onRemoveDesigner={onRemoveDesigner}
+          onResetSelections={onResetSelections}
           onOpenPortfolio={onOpenPortfolio}
         />
       )}
@@ -77,57 +274,213 @@ export default function DesignerCompareModal({
   );
 }
 
-function DesignerCompareModalContent({
+function DesignerCompareOverlay({
   designers,
+  totalDesignerCount,
   styleLabelByDesignerId,
   onClose,
   onRemoveDesigner,
+  onResetSelections,
   onOpenPortfolio,
 }: Omit<DesignerCompareModalProps, 'isOpen'>) {
+  const overlayRef = useRef<HTMLDivElement | null>(null);
   const [view, setView] = useState<'compare' | 'brief'>('compare');
-  const [formData, setFormData] = useState<ShortlistBriefFormState>({
+  const [customFacilityInput, setCustomFacilityInput] = useState('');
+  const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState<
+    string | null
+  >(null);
+  const [errors, setErrors] = useState<BriefFormErrors>({});
+  const [formData, setFormData] = useState<BriefFormState>({
     fullName: '',
-    whatsapp: '',
+    phone: '',
+    email: '',
     city: '',
-    propertyType: PROPERTY_TYPES[0],
-    projectBudget: '',
+    propertyType: BRIEF_PROPERTY_TYPES[0],
+    budget: '',
+    landArea: '',
+    buildingArea: '',
+    facilities: [],
+    customFacilities: [],
     notes: '',
   });
-  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [onClose]);
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  const scrollToTop = () => {
+    overlayRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-    if (
-      !formData.fullName.trim() ||
-      !formData.whatsapp.trim() ||
-      !formData.city.trim()
-    ) {
-      setErrorMessage(
-        'Mohon lengkapi Nama Lengkap, Nomor WhatsApp, dan Kota / Lokasi Proyek Anda.'
-      );
+  const handleGoToBrief = () => {
+    setErrors({});
+    setSubmittedWhatsappUrl(null);
+    setView('brief');
+    scrollToTop();
+  };
+
+  const handleBackToCompare = () => {
+    setErrors({});
+    setSubmittedWhatsappUrl(null);
+    setView('compare');
+    scrollToTop();
+  };
+
+  const categoryBreakdown = useMemo(() => {
+    const counts = new Map<string, number>();
+
+    designers.forEach((designer) => {
+      const category =
+        styleLabelByDesignerId[designer.id] ?? designer.styleCategory;
+      counts.set(category, (counts.get(category) ?? 0) + 1);
+    });
+
+    const ordered: { category: string; count: number }[] = [];
+    ORDERED_STYLE_CATEGORIES.forEach((category) => {
+      const count = counts.get(category);
+      if (count) {
+        ordered.push({ category, count });
+        counts.delete(category);
+      }
+    });
+    counts.forEach((count, category) => {
+      ordered.push({ category, count });
+    });
+
+    return ordered;
+  }, [designers, styleLabelByDesignerId]);
+
+  const projectBudgetRange = useMemo(
+    () => getProjectBudgetRange(designers),
+    [designers]
+  );
+
+  const togglePresetFacility = (facility: string) => {
+    setFormData((prev) => {
+      const exists = prev.facilities.includes(facility);
+      return {
+        ...prev,
+        facilities: exists
+          ? prev.facilities.filter((item) => item !== facility)
+          : [...prev.facilities, facility],
+      };
+    });
+  };
+
+  const handleAddCustomFacility = () => {
+    const trimmed = customFacilityInput.trim();
+    if (!trimmed) return;
+
+    const normalized = trimmed.toLowerCase();
+    const matchedPreset = FACILITY_PRESETS.find(
+      (preset) => preset.toLowerCase() === normalized
+    );
+
+    if (matchedPreset) {
+      setFormData((prev) => ({
+        ...prev,
+        facilities: prev.facilities.includes(matchedPreset)
+          ? prev.facilities
+          : [...prev.facilities, matchedPreset],
+      }));
+      setCustomFacilityInput('');
       return;
     }
 
-    setErrorMessage('');
-    const whatsappUrl = buildShortlistWhatsAppUrl(designers, formData);
+    setFormData((prev) => {
+      const alreadyAdded = prev.customFacilities.some(
+        (item) => item.toLowerCase() === normalized
+      );
+      if (alreadyAdded) return prev;
+      return {
+        ...prev,
+        customFacilities: [...prev.customFacilities, trimmed],
+      };
+    });
+    setCustomFacilityInput('');
+  };
 
-    const openedWindow = window.open(
-      whatsappUrl,
-      '_blank',
-      'noopener,noreferrer'
+  const handleRemoveCustomFacility = (facilityToRemove: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      customFacilities: prev.customFacilities.filter(
+        (item) => item !== facilityToRemove
+      ),
+    }));
+  };
+
+  const handleCustomFacilityKeyDown = (
+    e: ReactKeyboardEvent<HTMLInputElement>
+  ) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleAddCustomFacility();
+    }
+  };
+
+  const handleSubmitBrief = (e: FormEvent) => {
+    e.preventDefault();
+
+    const nextErrors: BriefFormErrors = {};
+    if (!formData.fullName.trim()) {
+      nextErrors.fullName = 'Nama lengkap wajib diisi.';
+    }
+    if (!formData.phone.trim()) {
+      nextErrors.phone = 'Nomor telepon / WhatsApp wajib diisi.';
+    } else if (!isValidPhoneNumber(formData.phone)) {
+      nextErrors.phone =
+        'Masukkan nomor telepon yang valid (minimal 9 digit angka).';
+    }
+    if (!formData.email.trim()) {
+      nextErrors.email = 'Email klien wajib diisi.';
+    } else if (!isValidEmailAddress(formData.email)) {
+      nextErrors.email =
+        'Masukkan format email yang valid (contoh: nama@email.com).';
+    }
+    if (!formData.city.trim()) {
+      nextErrors.city = 'Lokasi proyek atau kota wajib diisi.';
+    }
+    if (!formData.budget.trim()) {
+      nextErrors.budget = 'Estimasi budget proyek wajib diisi.';
+    }
+    if (!formData.landArea.trim()) {
+      nextErrors.landArea = 'Luas tanah wajib diisi.';
+    } else if (!hasPositiveNumericValue(formData.landArea)) {
+      nextErrors.landArea = 'Masukkan angka luas tanah yang valid.';
+    }
+    if (!formData.buildingArea.trim()) {
+      nextErrors.buildingArea = 'Luas bangunan wajib diisi.';
+    } else if (!hasPositiveNumericValue(formData.buildingArea)) {
+      nextErrors.buildingArea = 'Masukkan angka luas bangunan yang valid.';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setSubmittedWhatsappUrl(null);
+      return;
+    }
+
+    setErrors({});
+    const whatsappUrl = buildBriefWhatsAppUrl(
+      designers,
+      styleLabelByDesignerId,
+      formData
     );
-    if (!openedWindow && typeof document !== 'undefined') {
+    setSubmittedWhatsappUrl(whatsappUrl);
+
+    if (typeof document !== 'undefined') {
       const anchor = document.createElement('a');
       anchor.href = whatsappUrl;
       anchor.target = '_blank';
@@ -138,433 +491,891 @@ function DesignerCompareModalContent({
     }
   };
 
-  const columnGridClass =
-    designers.length === 2
-      ? 'grid-flow-col auto-cols-[minmax(265px,82vw)] md:grid-flow-row md:grid-cols-2'
-      : 'grid-flow-col auto-cols-[minmax(265px,82vw)] lg:grid-flow-row lg:grid-cols-3';
-
   return (
-    <div
-      className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-6"
+    <motion.div
+      ref={overlayRef}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       role="dialog"
       aria-modal="true"
       aria-label={
         view === 'compare'
-          ? 'Perbandingan Desainer Pilihan'
-          : 'Ajukan Brief untuk Shortlist Anda'
+          ? 'Bandingkan Desainer Interior'
+          : 'Formulir Pengajuan Brief'
       }
+      className="fixed inset-0 z-[95] overflow-y-auto bg-[#FAF8F5] text-[#1A1816]"
     >
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
-        onClick={onClose}
-        className="fixed inset-0 bg-[#1A1816]/80 backdrop-blur-md"
-      />
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6 md:px-10 md:pt-7">
+        {/* Top Utility Navigation */}
+        <div className="flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={view === 'compare' ? onClose : handleBackToCompare}
+            className="inline-flex cursor-pointer items-center gap-2 font-sans text-xs font-medium text-[#1A1816] transition-colors hover:text-[#8C6244] focus-visible:outline-none focus-visible:underline sm:text-[13px]"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            <span>
+              {view === 'compare'
+                ? 'Kembali ke Daftar Desainer'
+                : 'Kembali ke Bandingkan'}
+            </span>
+          </button>
 
-      <motion.div
-        initial={{ opacity: 0, y: 18, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 12, scale: 0.98 }}
-        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-        onClick={(e) => e.stopPropagation()}
-        className={`relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-[24px] border border-[#DFDBD4] bg-[#FAF8F5] p-5 text-[#1A1816] shadow-2xl sm:p-7 ${
-          view === 'compare' ? 'max-w-5xl' : 'max-w-2xl'
-        }`}
-      >
-        {view === 'compare' ? (
-          <div>
-            {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#DFDBD4] pb-4">
-              <h2 className="font-serif text-[26px] leading-[1.18] text-[#1A1816] sm:text-[32px]">
-                Perbandingan Desainer Pilihan
-              </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={
+              view === 'compare'
+                ? 'Tutup halaman Bandingkan'
+                : 'Tutup Formulir Pengajuan Brief'
+            }
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Tutup modal perbandingan"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] transition-colors duration-200 hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+        {/* Centered Editorial Title */}
+        <div className="mt-4 border-b border-[#DFDBD4] pb-6 text-center">
+          <h2 className="font-serif text-[32px] font-normal leading-tight tracking-[0.02em] text-[#1A1816] sm:text-[40px]">
+            {view === 'compare' ? 'Bandingkan' : 'Formulir Pengajuan Brief'}
+          </h2>
+        </div>
 
-            {/* 2 to 3 Side-by-Side Designer Columns (Horizontally Scrollable on Mobile) */}
-            <div className="mt-6 overflow-x-auto pb-2">
-              <div className={`grid gap-4 sm:gap-5 ${columnGridClass}`}>
-                {designers.map((designer) => {
-                  const coverImage =
-                    designer.portfolioProjects[0]?.imageUrl ??
-                    designer.portfolioImages[0] ??
-                    '';
-                  const styleLabel =
-                    styleLabelByDesignerId[designer.id] ??
-                    designer.styleCategory;
+        {designers.length === 0 ? (
+          /* Empty State */
+          <div className="mx-auto mt-10 max-w-lg border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-12 text-center sm:px-10">
+            <p className="font-serif text-2xl text-[#1A1816]">
+              Belum ada desainer yang dipilih.
+            </p>
+            <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C5752]">
+              Pilih satu atau lebih desainer interior pada halaman Gaya Desain
+              untuk membandingkan karakter ruang, estimasi proyek, dan
+              mengajukan brief sekaligus.
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              className="mt-6 inline-flex cursor-pointer items-center justify-center bg-[#1A1816] px-7 py-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+            >
+              Pilih Desainer
+            </button>
+          </div>
+        ) : view === 'compare' ? (
+          /* ================================================================
+             VIEW 1: BANDINGKAN 2-COLUMN LAYOUT (~65% Left / ~35% Right)
+          ================================================================ */
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] lg:items-start lg:gap-8">
+            {/* Left Column: Vertical Stack of Horizontal Designer Cards */}
+            <div className="space-y-4">
+              {designers.map((designer) => {
+                const coverImage =
+                  designer.portfolioProjects[0]?.imageUrl ??
+                  designer.portfolioImages[0] ??
+                  '';
+                const styleLabel =
+                  styleLabelByDesignerId[designer.id] ??
+                  designer.styleCategory;
 
-                  return (
-                    <article
-                      key={designer.id}
-                      className="flex flex-col overflow-hidden rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF]"
-                    >
-                      {/* Cover Photo */}
-                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1A1816]">
-                        <DesignerPortfolioImage
-                          src={coverImage}
-                          alt={`Portofolio ${designer.name} — ${designer.studio}`}
-                          sizes="(max-width: 768px) 82vw, 33vw"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
+                return (
+                  <article
+                    key={designer.id}
+                    className="flex flex-col border border-[#DFDBD4] bg-[#FFFFFF] sm:flex-row"
+                  >
+                    {/* Left Photo */}
+                    <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#F2EFEA] sm:aspect-auto sm:w-44 md:w-52">
+                      <DesignerPortfolioImage
+                        src={coverImage}
+                        alt={`Karya ruang utama ${designer.name} — ${designer.studio}`}
+                        sizes="(max-width: 640px) 100vw, 208px"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
 
-                      {/* Designer Info & Comparison Rows */}
-                      <div className="flex flex-1 flex-col p-4 sm:p-5">
-                        <div>
-                          <h3 className="font-serif text-[21px] leading-snug text-[#1A1816]">
-                            {designer.name}
-                          </h3>
-                          <p className="mt-0.5 font-sans text-[13.5px] text-[#635F5A]">
-                            {designer.studio}
-                          </p>
-                        </div>
-
-                        <dl className="mt-4 flex-1 divide-y divide-[#EAE6DF] border-t border-[#EAE6DF] font-sans">
-                          <div className="py-3">
-                            <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#635F5A]">
-                              Aliran Gaya
-                            </dt>
-                            <dd className="mt-1 text-[14px] font-medium text-[#1A1816]">
-                              {styleLabel}
-                            </dd>
+                    {/* Right Info Area */}
+                    <div className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-5">
+                      <div>
+                        {/* Header + Top-Right Remove Icon */}
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <h3 className="font-serif text-[20px] font-bold leading-snug text-[#1A1816] sm:text-[22px]">
+                              {designer.name}
+                            </h3>
+                            <p className="mt-0.5 font-sans text-[13.5px] text-[#5C5752]">
+                              {designer.studio}
+                            </p>
                           </div>
-
-                          <div className="py-3">
-                            <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#635F5A]">
-                              Estimasi Total Proyek
-                            </dt>
-                            <dd className="mt-1 text-[14px] font-semibold text-[#1A1816] tabular-nums">
-                              {designer.projectBudget}
-                            </dd>
-                          </div>
-
-                          <div className="py-3">
-                            <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#635F5A]">
-                              Estimasi Jasa Desain
-                            </dt>
-                            <dd className="mt-1 text-[14px] font-medium text-[#1A1816] tabular-nums">
-                              {designer.designFee}
-                              <span className="ml-1.5 text-[12.5px] font-normal text-[#635F5A]">
-                                ({designer.feeNote})
-                              </span>
-                            </dd>
-                          </div>
-
-                          <div className="py-3">
-                            <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#635F5A]">
-                              Karakteristik / Tipe Ruang
-                            </dt>
-                            <dd className="mt-1 text-[13.5px] leading-relaxed text-[#1A1816]">
-                              {designer.specialty}
-                            </dd>
-                            <div className="mt-2 flex flex-wrap gap-1.5">
-                              {designer.styles.map((style) => (
-                                <span
-                                  key={style}
-                                  className="rounded-full border border-[#DFDBD4] bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] text-[#635F5A]"
-                                >
-                                  {style}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        </dl>
-
-                        {/* Column Footer Links */}
-                        <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#EAE6DF] pt-3.5">
-                          <button
-                            type="button"
-                            onClick={() => onOpenPortfolio(designer)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 font-sans text-[13px] font-medium text-[#1A1816] underline-offset-4 transition-colors hover:text-[#635F5A] hover:underline focus-visible:outline-none focus-visible:underline"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            <span>Lihat Portofolio</span>
-                          </button>
 
                           <button
                             type="button"
                             onClick={() => onRemoveDesigner(designer.id)}
-                            className="inline-flex cursor-pointer items-center gap-1 font-sans text-[13px] text-[#635F5A] transition-colors hover:text-[#1A1816] focus-visible:outline-none focus-visible:underline"
+                            aria-label={`Hapus ${designer.name} dari Bandingkan`}
+                            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center text-[#5C5752] transition-colors hover:bg-[#F2EFEA] hover:text-[#1A1816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
-                            <span>Hapus</span>
+                            <X className="h-4 w-4" />
                           </button>
                         </div>
+
+                        {/* 2-Column Specification Rows */}
+                        <dl className="mt-4 space-y-2 border-t border-[#DFDBD4]/70 pt-3.5 font-sans text-[13px]">
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                            <dt className="text-[#5C5752]">Aliran Gaya:</dt>
+                            <dd className="font-medium text-[#1A1816]">
+                              {styleLabel}
+                            </dd>
+                          </div>
+
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                            <dt className="text-[#5C5752]">
+                              Estimasi Total Proyek:
+                            </dt>
+                            <dd className="font-semibold text-[#1A1816] tabular-nums">
+                              {designer.projectBudget}
+                            </dd>
+                          </div>
+
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                            <dt className="text-[#5C5752]">
+                              Estimasi Jasa Desain:
+                            </dt>
+                            <dd className="text-[#1A1816] tabular-nums">
+                              {designer.designFee} ({designer.feeNote})
+                            </dd>
+                          </div>
+
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                            <dt className="text-[#5C5752]">Tipe Ruang:</dt>
+                            <dd className="text-[#1A1816]">
+                              {designer.specialty}
+                            </dd>
+                          </div>
+                        </dl>
                       </div>
-                    </article>
-                  );
-                })}
-              </div>
+
+                      {/* Bottom Row: Outline Portfolio Button + Compact Style Tags */}
+                      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#DFDBD4]/70 pt-3.5">
+                        <button
+                          type="button"
+                          onClick={() => onOpenPortfolio(designer)}
+                          className="shrink-0 cursor-pointer border border-[#DFDBD4] bg-[#FFFFFF] px-4 py-2 font-sans text-xs font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                        >
+                          Lihat Portofolio
+                        </button>
+
+                        {designer.styles.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-[#DFDBD4] bg-[#FAF8F5] px-2.5 py-1 font-sans text-[11px] text-[#5C5752]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
 
-            {/* Bottom Primary CTA */}
-            <div className="mt-6 flex justify-end border-t border-[#DFDBD4] pt-5">
-              <button
-                type="button"
-                onClick={() => {
-                  setErrorMessage('');
-                  setView('brief');
-                }}
-                className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1A1816] px-7 py-3.5 font-sans text-[14.5px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] sm:w-auto"
-              >
-                <span>Ajukan Brief untuk Desainer Terpilih</span>
-                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </button>
-            </div>
+            {/* Right Column: Sticky Summary & Consultation Flow Info */}
+            <aside className="space-y-4 lg:sticky lg:top-6">
+              {/* Box 1: Ringkasan Bandingkan */}
+              <div className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+                <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1816]">
+                  RINGKASAN BANDINGKAN
+                </h3>
+
+                {/* Breakdown by Selected Category */}
+                <div className="mt-4 space-y-2 font-sans text-[13.5px]">
+                  {categoryBreakdown.map(({ category, count }) => (
+                    <div
+                      key={category}
+                      className="flex items-center justify-between gap-3"
+                    >
+                      <span className="text-[#5C5752]">{category}</span>
+                      <span className="font-medium text-[#1A1816] tabular-nums">
+                        {count}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <hr className="my-4 border-t border-[#DFDBD4]" />
+
+                {/* Totals & Budget Span */}
+                <div className="space-y-2.5 font-sans text-[13.5px]">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="text-[#5C5752]">
+                      Total Desainer Dipilih
+                    </span>
+                    <span className="text-right font-semibold text-[#1A1816] tabular-nums">
+                      {designers.length} dari {totalDesignerCount} Desainer
+                    </span>
+                  </div>
+
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="text-[#5C5752]">
+                      Rentang Estimasi Proyek
+                    </span>
+                    <span className="text-right font-semibold text-[#1A1816] tabular-nums">
+                      {projectBudgetRange}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Full-Width Primary CTA Opening Formulir Pengajuan Brief */}
+                <button
+                  type="button"
+                  onClick={handleGoToBrief}
+                  className="mt-5 flex w-full cursor-pointer items-center justify-center bg-[#1A1816] px-5 py-3.5 font-sans text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
+                >
+                  AJUKAN BRIEF
+                </button>
+
+                <p className="mt-3 font-sans text-[12px] leading-relaxed text-[#5C5752]">
+                  Pengajuan brief gratis dan tidak mengikat. Kurator Archterior
+                  akan membantu mencocokkan kebutuhan ruang dan jadwal
+                  konsultasi dengan seluruh desainer pilihan Anda.
+                </p>
+
+                {/* Secondary Action Links */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#DFDBD4]/70 pt-3.5 font-sans text-[12.5px]">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="cursor-pointer font-medium text-[#1A1816] underline-offset-4 transition-colors hover:text-[#8C6244] hover:underline focus-visible:outline-none focus-visible:underline"
+                  >
+                    Tambah Desainer Lain
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onResetSelections}
+                    className="cursor-pointer text-[#5C5752] underline-offset-4 transition-colors hover:text-[#1A1816] hover:underline focus-visible:outline-none focus-visible:underline"
+                  >
+                    Reset Pilihan
+                  </button>
+                </div>
+              </div>
+
+              {/* Box 2: Alur Konsultasi Archterior */}
+              <div className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+                <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1816]">
+                  ALUR KONSULTASI ARCHTERIOR
+                </h3>
+
+                <ul className="mt-3.5 space-y-2.5 font-sans text-[12.5px] leading-relaxed text-[#5C5752]">
+                  <li className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#8C6244]"
+                    />
+                    <span>
+                      Daftar seluruh desainer pilihan dikirim sekaligus dalam
+                      satu pesan WhatsApp terstruktur.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#8C6244]"
+                    />
+                    <span>
+                      Kurator membantu menyaring ketersediaan jadwal dan
+                      kesesuaian budget proyek Anda.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#8C6244]"
+                    />
+                    <span>
+                      Anda bebas berdiskusi dengan beberapa desainer lintas gaya
+                      sebelum mengambil keputusan.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </aside>
           </div>
         ) : (
-          <div>
-            {/* Top Action Row: Back to Comparison & Close Button */}
-            <div className="flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setErrorMessage('');
-                  setView('compare');
-                }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-3.5 py-1.5 font-sans text-xs font-medium text-[#1A1816] transition-colors duration-200 hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Kembali ke Perbandingan</span>
-              </button>
+          /* ================================================================
+             VIEW 2: FORMULIR PENGAJUAN BRIEF (KONSEP SPESIFIKASI PROPERTI)
+          ================================================================ */
+          <div className="mx-auto mt-8 max-w-3xl space-y-6">
+            {/* Bagian Atas: Read-only Ringkasan Pilihan Desainer */}
+            <section className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFDBD4]/70 pb-3">
+                <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1816]">
+                  RINGKASAN PILIHAN DESAINER
+                </h3>
+                <span className="font-sans text-[13px] font-semibold text-[#1A1816] tabular-nums">
+                  {designers.length} Desainer Dipilih
+                </span>
+              </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Tutup formulir brief shortlist"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] transition-colors duration-200 hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Brief Heading (No eyebrow/badge above title) */}
-            <div className="mt-5">
-              <h2 className="font-serif text-[26px] leading-[1.18] text-[#1A1816] sm:text-[30px]">
-                Ajukan Brief untuk Shortlist Anda
-              </h2>
-            </div>
-
-            {/* Locked Selected Designers Strip */}
-            <div className="mt-4 rounded-2xl border border-[#DFDBD4] bg-[#F2EFEA] p-4">
-              <p className="font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]">
-                Desainer Pilihan ({designers.length})
-              </p>
-              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {designers.map((designer, idx) => (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {designers.map((designer) => (
                   <div
                     key={designer.id}
-                    className="flex items-center gap-3 rounded-xl border border-[#DFDBD4] bg-[#FFFFFF] px-3 py-2.5"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FAF8F5] py-1 pl-1.5 pr-3"
                   >
                     <DesignerAvatar
                       src={designer.avatar}
                       name={designer.name}
-                      sizeClass="h-9 w-9"
-                      textSizeClass="text-xs"
+                      sizeClass="h-6 w-6"
+                      textSizeClass="text-[10px]"
                       borderClass="border border-[#DFDBD4]"
                     />
-                    <div className="min-w-0">
-                      <p className="truncate font-serif text-[15px] leading-snug text-[#1A1816]">
-                        {idx + 1}. {designer.name}
-                      </p>
-                      <p className="truncate font-sans text-[12px] text-[#635F5A]">
-                        {designer.studio}
-                      </p>
-                    </div>
+                    <span className="font-sans text-xs font-medium text-[#1A1816]">
+                      {designer.name}
+                    </span>
+                    <span className="font-sans text-[11px] text-[#5C5752]">
+                      · {designer.studio}
+                    </span>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
 
-            {/* Brief Form */}
+            {/* Brief Submission Form */}
             <form
-              onSubmit={handleSubmit}
+              onSubmit={handleSubmitBrief}
               noValidate
-              className="mt-4 rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6"
+              className="space-y-6"
             >
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {/* Bagian 1: Informasi Pemohon & Proyek */}
+              <section className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+                <h3 className="font-serif text-[22px] leading-snug text-[#1A1816]">
+                  Informasi Pemohon &amp; Proyek
+                </h3>
+
+                <div className="mt-5 space-y-5 font-sans">
+                  {/* Nama Lengkap */}
                   <div>
                     <label
-                      htmlFor="shortlist-brief-fullname"
-                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
+                      htmlFor="brief-full-name"
+                      className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
                     >
-                      Nama Lengkap <span className="text-[#1A1816]">*</span>
+                      Nama Lengkap <span className="text-[#8C6244]">*</span>
                     </label>
                     <input
-                      id="shortlist-brief-fullname"
+                      id="brief-full-name"
                       type="text"
                       required
                       value={formData.fullName}
-                      onChange={(e) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          fullName: e.target.value,
-                        }))
-                      }
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setFormData((prev) => ({ ...prev, fullName: value }));
+                        if (errors.fullName && value.trim()) {
+                          setErrors((prev) => ({
+                            ...prev,
+                            fullName: undefined,
+                          }));
+                        }
+                      }}
                       placeholder="Contoh: Hendra Wijaya"
-                      className="mt-1.5 w-full rounded-xl border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 font-sans text-[14px] text-[#1A1816] placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
+                      className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
+                        errors.fullName
+                          ? 'border-[#B91C1C]'
+                          : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                      }`}
                     />
+                    {errors.fullName && (
+                      <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                        {errors.fullName}
+                      </p>
+                    )}
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="shortlist-brief-whatsapp"
-                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
-                    >
-                      Nomor WhatsApp <span className="text-[#1A1816]">*</span>
-                    </label>
-                    <input
-                      id="shortlist-brief-whatsapp"
-                      type="tel"
-                      required
-                      value={formData.whatsapp}
-                      onChange={(e) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          whatsapp: e.target.value,
-                        }))
-                      }
-                      placeholder="Contoh: 0812-3456-7890"
-                      className="mt-1.5 w-full rounded-xl border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 font-sans text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
-                    />
-                  </div>
-                </div>
+                  {/* Nomor Telepon / WhatsApp & Email Klien (2 Kolom di Desktop) */}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="brief-phone"
+                        className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
+                      >
+                        Nomor Telepon / WhatsApp{' '}
+                        <span className="text-[#8C6244]">*</span>
+                      </label>
+                      <input
+                        id="brief-phone"
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setFormData((prev) => ({ ...prev, phone: value }));
+                          if (errors.phone && isValidPhoneNumber(value)) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              phone: undefined,
+                            }));
+                          }
+                        }}
+                        placeholder="Contoh: 0812-3456-7890"
+                        className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
+                          errors.phone
+                            ? 'border-[#B91C1C]'
+                            : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                        }`}
+                      />
+                      {errors.phone && (
+                        <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                          {errors.phone}
+                        </p>
+                      )}
+                    </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="brief-email"
+                        className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
+                      >
+                        Email Klien <span className="text-[#8C6244]">*</span>
+                      </label>
+                      <input
+                        id="brief-email"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setFormData((prev) => ({ ...prev, email: value }));
+                          if (errors.email && isValidEmailAddress(value)) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              email: undefined,
+                            }));
+                          }
+                        }}
+                        placeholder="Contoh: nama@email.com"
+                        className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
+                          errors.email
+                            ? 'border-[#B91C1C]'
+                            : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                        }`}
+                      />
+                      {errors.email && (
+                        <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Lokasi Proyek / Kota */}
                   <div>
                     <label
-                      htmlFor="shortlist-brief-city"
-                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
+                      htmlFor="brief-city"
+                      className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
                     >
-                      Kota / Lokasi Proyek{' '}
-                      <span className="text-[#1A1816]">*</span>
+                      Lokasi Proyek / Kota{' '}
+                      <span className="text-[#8C6244]">*</span>
                     </label>
                     <input
-                      id="shortlist-brief-city"
+                      id="brief-city"
                       type="text"
                       required
                       value={formData.city}
-                      onChange={(e) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          city: e.target.value,
-                        }))
-                      }
-                      placeholder="Contoh: Jakarta Selatan / Bali"
-                      className="mt-1.5 w-full rounded-xl border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 font-sans text-[14px] text-[#1A1816] placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setFormData((prev) => ({ ...prev, city: value }));
+                        if (errors.city && value.trim()) {
+                          setErrors((prev) => ({ ...prev, city: undefined }));
+                        }
+                      }}
+                      placeholder="Surakarta, Jawa Tengah"
+                      className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
+                        errors.city
+                          ? 'border-[#B91C1C]'
+                          : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                      }`}
                     />
+                    {errors.city && (
+                      <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                        {errors.city}
+                      </p>
+                    )}
                   </div>
 
+                  {/* Tipe Properti */}
+                  <div>
+                    <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]">
+                      Tipe Properti
+                    </span>
+                    <div
+                      role="radiogroup"
+                      aria-label="Tipe Properti"
+                      className="mt-2 flex flex-wrap gap-2"
+                    >
+                      {BRIEF_PROPERTY_TYPES.map((type) => {
+                        const isSelected = formData.propertyType === type;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            onClick={() =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                propertyType: type,
+                              }))
+                            }
+                            className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+                              isSelected
+                                ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                                : 'border-[#DFDBD4] bg-[#FAF8F5] text-[#1A1816] hover:border-[#8C6244]'
+                            }`}
+                          >
+                            {type}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Bagian 2: Spesifikasi Properti & Budget */}
+              <section className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+                <h3 className="font-serif text-[22px] leading-snug text-[#1A1816]">
+                  Spesifikasi Properti &amp; Budget
+                </h3>
+
+                <div className="mt-5 space-y-5 font-sans">
+                  {/* Estimasi Budget Proyek */}
                   <div>
                     <label
-                      htmlFor="shortlist-brief-property-type"
-                      className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
+                      htmlFor="brief-budget"
+                      className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
                     >
-                      Tipe Properti
+                      Estimasi Budget Proyek{' '}
+                      <span className="text-[#8C6244]">*</span>
                     </label>
-                    <select
-                      id="shortlist-brief-property-type"
-                      value={formData.propertyType}
+                    <div
+                      className={`mt-1.5 flex items-stretch border bg-[#FAF8F5] focus-within:bg-[#FFFFFF] ${
+                        errors.budget
+                          ? 'border-[#B91C1C]'
+                          : 'border-[#DFDBD4] focus-within:border-[#1A1816]'
+                      }`}
+                    >
+                      <span className="flex shrink-0 items-center border-r border-[#DFDBD4] bg-[#F2EFEA] px-3.5 text-[14px] font-medium text-[#5C5752]">
+                        Rp
+                      </span>
+                      <input
+                        id="brief-budget"
+                        type="text"
+                        required
+                        value={formData.budget}
+                        onChange={(e) => {
+                          const formatted = formatBudgetInputValue(
+                            e.target.value
+                          );
+                          setFormData((prev) => ({
+                            ...prev,
+                            budget: formatted,
+                          }));
+                          if (errors.budget && formatted.trim()) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              budget: undefined,
+                            }));
+                          }
+                        }}
+                        placeholder="850.000.000 atau 750 Jt - 1,2 M"
+                        className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:outline-none"
+                      />
+                    </div>
+                    {errors.budget && (
+                      <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                        {errors.budget}
+                      </p>
+                    )}
+
+                    {/* Quick Budget Presets */}
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span className="text-[11.5px] text-[#5C5752]">
+                        Preset cepat:
+                      </span>
+                      {BUDGET_PRESETS.map((preset) => {
+                        const isActive = formData.budget.trim() === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => {
+                              setFormData((prev) => ({
+                                ...prev,
+                                budget: preset,
+                              }));
+                              if (errors.budget) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  budget: undefined,
+                                }));
+                              }
+                            }}
+                            className={`cursor-pointer rounded-full border px-3 py-1 text-[12px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+                              isActive
+                                ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                                : 'border-[#DFDBD4] bg-[#FAF8F5] text-[#5C5752] hover:border-[#1A1816] hover:text-[#1A1816]'
+                            }`}
+                          >
+                            {preset}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Luas Tanah & Luas Bangunan (2 Kolom di Desktop) */}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="brief-land-area"
+                        className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
+                      >
+                        Luas Tanah <span className="text-[#8C6244]">*</span>
+                      </label>
+                      <div
+                        className={`mt-1.5 flex items-stretch border bg-[#FAF8F5] focus-within:bg-[#FFFFFF] ${
+                          errors.landArea
+                            ? 'border-[#B91C1C]'
+                            : 'border-[#DFDBD4] focus-within:border-[#1A1816]'
+                        }`}
+                      >
+                        <input
+                          id="brief-land-area"
+                          type="text"
+                          inputMode="decimal"
+                          required
+                          value={formData.landArea}
+                          onChange={(e) => {
+                            const sanitized = sanitizeNumericAreaInput(
+                              e.target.value
+                            );
+                            setFormData((prev) => ({
+                              ...prev,
+                              landArea: sanitized,
+                            }));
+                            if (
+                              errors.landArea &&
+                              hasPositiveNumericValue(sanitized)
+                            ) {
+                              setErrors((prev) => ({
+                                ...prev,
+                                landArea: undefined,
+                              }));
+                            }
+                          }}
+                          placeholder="200"
+                          className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:outline-none"
+                        />
+                        <span className="flex shrink-0 items-center border-l border-[#DFDBD4] bg-[#F2EFEA] px-3.5 text-[13.5px] font-medium text-[#5C5752]">
+                          m²
+                        </span>
+                      </div>
+                      {errors.landArea && (
+                        <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                          {errors.landArea}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="brief-building-area"
+                        className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
+                      >
+                        Luas Bangunan <span className="text-[#8C6244]">*</span>
+                      </label>
+                      <div
+                        className={`mt-1.5 flex items-stretch border bg-[#FAF8F5] focus-within:bg-[#FFFFFF] ${
+                          errors.buildingArea
+                            ? 'border-[#B91C1C]'
+                            : 'border-[#DFDBD4] focus-within:border-[#1A1816]'
+                        }`}
+                      >
+                        <input
+                          id="brief-building-area"
+                          type="text"
+                          inputMode="decimal"
+                          required
+                          value={formData.buildingArea}
+                          onChange={(e) => {
+                            const sanitized = sanitizeNumericAreaInput(
+                              e.target.value
+                            );
+                            setFormData((prev) => ({
+                              ...prev,
+                              buildingArea: sanitized,
+                            }));
+                            if (
+                              errors.buildingArea &&
+                              hasPositiveNumericValue(sanitized)
+                            ) {
+                              setErrors((prev) => ({
+                                ...prev,
+                                buildingArea: undefined,
+                              }));
+                            }
+                          }}
+                          placeholder="180"
+                          className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:outline-none"
+                        />
+                        <span className="flex shrink-0 items-center border-l border-[#DFDBD4] bg-[#F2EFEA] px-3.5 text-[13.5px] font-medium text-[#5C5752]">
+                          m²
+                        </span>
+                      </div>
+                      {errors.buildingArea && (
+                        <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                          {errors.buildingArea}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Fasilitas yang Diinginkan */}
+                  <div>
+                    <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]">
+                      Fasilitas yang Diinginkan
+                    </span>
+
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {FACILITY_PRESETS.map((facility) => {
+                        const isSelected =
+                          formData.facilities.includes(facility);
+                        return (
+                          <button
+                            key={facility}
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() => togglePresetFacility(facility)}
+                            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+                              isSelected
+                                ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                                : 'border-[#DFDBD4] bg-[#FAF8F5] text-[#1A1816] hover:border-[#8C6244]'
+                            }`}
+                          >
+                            {isSelected && (
+                              <Check className="h-3.5 w-3.5 shrink-0" />
+                            )}
+                            <span>{facility}</span>
+                          </button>
+                        );
+                      })}
+
+                      {/* Custom Added Facilities */}
+                      {formData.customFacilities.map((customFacility) => (
+                        <span
+                          key={customFacility}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#8C6244] bg-[#1A1816] py-1.5 pl-3.5 pr-2 text-[12.5px] font-medium text-[#FFFFFF]"
+                        >
+                          <span>{customFacility}</span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleRemoveCustomFacility(customFacility)
+                            }
+                            aria-label={`Hapus fasilitas ${customFacility}`}
+                            className="flex h-4 w-4 cursor-pointer items-center justify-center rounded-full text-[#FAF8F5]/80 transition-colors hover:bg-white/15 hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Input Tambah Fasilitas Custom */}
+                    <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                      <input
+                        type="text"
+                        aria-label="Tambah fasilitas lain"
+                        value={customFacilityInput}
+                        onChange={(e) => setCustomFacilityInput(e.target.value)}
+                        onKeyDown={handleCustomFacilityKeyDown}
+                        placeholder="Tambah fasilitas lain... (misal: Home Theater, Lift Pribadi)"
+                        className="min-w-0 flex-1 border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2 text-[13.5px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleAddCustomFacility}
+                        className="inline-flex shrink-0 cursor-pointer items-center justify-center border border-[#DFDBD4] bg-[#FFFFFF] px-4 py-2 text-[13px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                      >
+                        <span>+ Tambah</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Catatan Khusus Proyek */}
+                  <div>
+                    <label
+                      htmlFor="brief-notes"
+                      className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
+                    >
+                      Catatan Khusus Proyek{' '}
+                      <span className="font-normal normal-case tracking-normal text-[#5C5752]">
+                        (Opsional)
+                      </span>
+                    </label>
+                    <textarea
+                      id="brief-notes"
+                      rows={3}
+                      value={formData.notes}
                       onChange={(e) =>
                         setFormData((prev) => ({
                           ...prev,
-                          propertyType: e.target.value,
+                          notes: e.target.value,
                         }))
                       }
-                      className="mt-1.5 w-full rounded-xl border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 font-sans text-[14px] text-[#1A1816] focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
-                    >
-                      {PROPERTY_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </select>
+                      placeholder="Tuliskan detail tambahan seperti jumlah kamar tidur, gaya material favorit, atau target waktu pengerjaan..."
+                      className="mt-1.5 w-full resize-y border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
+                    />
                   </div>
                 </div>
+              </section>
 
-                <div>
-                  <label
-                    htmlFor="shortlist-brief-budget"
-                    className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
-                  >
-                    Estimasi Total Budget Proyek
-                  </label>
-                  <input
-                    id="shortlist-brief-budget"
-                    type="text"
-                    value={formData.projectBudget}
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        projectBudget: e.target.value,
-                      }))
-                    }
-                    placeholder="Contoh: Rp 500 juta atau Rp 1,2 M"
-                    className="mt-1.5 w-full rounded-xl border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 font-sans text-[14px] text-[#1A1816] placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
-                  />
-                </div>
+              {/* Bagian Bawah: Aksi & Validasi */}
+              <div className="space-y-3 border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+                <button
+                  type="submit"
+                  className="flex w-full cursor-pointer items-center justify-center bg-[#1A1816] px-6 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
+                >
+                  KIRIM BRIEF KE WHATSAPP
+                </button>
 
-                <div>
-                  <label
-                    htmlFor="shortlist-brief-notes"
-                    className="block font-sans text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#635F5A]"
-                  >
-                    Catatan Kebutuhan &amp; Gaya Ruang
-                  </label>
-                  <textarea
-                    id="shortlist-brief-notes"
-                    rows={3}
-                    value={formData.notes}
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        notes: e.target.value,
-                      }))
-                    }
-                    placeholder="Ceritakan perkiraan luas ruang (m²), referensi gaya desain, atau target jadwal proyek..."
-                    className="mt-1.5 w-full resize-none rounded-xl border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 font-sans text-[14px] text-[#1A1816] placeholder:text-[#85807A]/70 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
-                  />
-                </div>
+                <button
+                  type="button"
+                  onClick={handleBackToCompare}
+                  className="flex w-full cursor-pointer items-center justify-center border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[13px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                >
+                  Kembali ke Bandingkan
+                </button>
 
-                {errorMessage && (
-                  <p
-                    role="alert"
-                    className="rounded-xl border border-[#1A1816]/20 bg-[#F2EFEA] px-3.5 py-2.5 font-sans text-[13px] font-medium text-[#1A1816]"
-                  >
-                    {errorMessage}
+                {submittedWhatsappUrl && (
+                  <p className="pt-1 text-center font-sans text-[12.5px] text-[#5C5752]">
+                    Brief siap dikirim. Jika WhatsApp tidak terbuka otomatis,{' '}
+                    <a
+                      href={submittedWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#1A1816] underline underline-offset-4 hover:text-[#8C6244]"
+                    >
+                      klik di sini untuk membuka WhatsApp
+                    </a>
+                    .
                   </p>
                 )}
-
-                <div className="pt-1">
-                  <button
-                    type="submit"
-                    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1A1816] px-6 py-3.5 font-sans text-[14.5px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
-                  >
-                    <span>Kirim Brief via WhatsApp</span>
-                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </button>
-
-                  <p className="mt-2.5 text-center font-sans text-[12px] leading-relaxed text-[#635F5A]">
-                    Brief shortlist Anda akan otomatis dirangkum ke WhatsApp tim
-                    kurator Archterior.
-                  </p>
-                </div>
               </div>
             </form>
           </div>
         )}
-      </motion.div>
-    </div>
+      </div>
+    </motion.div>
   );
 }

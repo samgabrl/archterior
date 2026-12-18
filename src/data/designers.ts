@@ -201,6 +201,62 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     ],
   },
   {
+    id: 'alvin-tjitrowirjo',
+    prefix: 'alvin',
+    name: 'Alvin Tjitrowirjo',
+    studio: 'AlvinT',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 600 Jt – Rp 2 M',
+    designFee: 'Mulai Rp 550 rb / m²',
+    feeNote: '8% – 12% RAB',
+    budgetFilter: 'Rp 750 Jt – Rp 3 M',
+    styleCategory: 'Contemporary & Eclectic',
+    styles: [
+      'Panel Kayu Hangat',
+      'Kriya Lokal Modern',
+      'Beton Ekspos',
+      'Pencahayaan Intim',
+    ],
+    specialty: 'Hunian Privat, Apartemen & Ruang Komersial',
+    bio: 'Pendiri studio AlvinT yang memadukan estetika mid-century dan kontemporer dengan kejujuran material alami seperti kayu walnut, rotan, serta pencahayaan hangat untuk menciptakan ruang yang personal dan berkarakter.',
+    linkedinUrl: 'https://www.linkedin.com/company/alvint/',
+    instagramUrl: 'https://instagram.com/alvint_id',
+    avatar: '/assets/aistudio/compressed_1797592720090_71f5e165.webp',
+    portfolioProjects: [
+      {
+        imageUrl: '/assets/aistudio/compressed_1797591832932_1132e867.webp',
+        projectName: 'Ruang Makan & Dapur Terbuka',
+        location: 'Jakarta',
+        roomType: 'Dining & Open Kitchen',
+      },
+      {
+        imageUrl: '/assets/aistudio/compressed_1797591832261_0d856ad0.webp',
+        projectName: 'Foyer & Koridor Masuk',
+        location: 'Jakarta',
+        roomType: 'Foyer & Entry Corridor',
+      },
+      {
+        imageUrl: '/assets/aistudio/compressed_1797591833605_b905e51e.webp',
+        projectName: 'Ruang Tamu Utama',
+        location: 'Jakarta',
+        roomType: 'Main Living Room',
+      },
+      {
+        imageUrl: '/assets/aistudio/compressed_1797591834957_c3153567.webp',
+        projectName: 'Ruang Bar & Sudut Vinyl',
+        location: 'Jakarta',
+        roomType: 'Home Bar & Vinyl Corner',
+      },
+      {
+        imageUrl: '/assets/aistudio/compressed_1797591834271_354c9996.webp',
+        projectName: 'Kamar Tidur Utama',
+        location: 'Jakarta',
+        roomType: 'Master Bedroom',
+      },
+    ],
+  },
+  {
     id: 'roland-adam',
     prefix: 'roland',
     name: 'Roland Adam',
@@ -625,7 +681,7 @@ export const MATCHMAKING_STEPS: MatchmakingStep[] = [
     shortDescription:
       'Tim Archterior mencocokkan kebutuhan Anda dengan 2–3 prinsipal desainer yang paling selaras secara gaya dan kapasitas anggaran.',
     detailedDescription:
-      'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 8 prinsipal terkurasi berdasarkan spesialisasi tipologi ruang, bahasa desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
+      'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 9 prinsipal terkurasi berdasarkan spesialisasi tipologi ruang, bahasa desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
     deliverable: 'Shortlist 2–3 Prinsipal Beserta Perbandingan Estimasi Fee',
   },
   {

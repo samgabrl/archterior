@@ -11,7 +11,7 @@ interface HomeAboutTeaserProps {
 
 const PLATFORM_HIGHLIGHTS = [
   {
-    value: '8',
+    value: '9',
     label: 'Prinsipal Terkurasi',
     subtext: 'Seleksi ketat berdasarkan karya terbangun & karakter gaya',
   },

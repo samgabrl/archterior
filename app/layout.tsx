@@ -20,18 +20,18 @@ const jost = Jost({
 export const metadata: Metadata = {
   title: 'ARCHTERIOR — Curated Interior Architect Matchmaking Indonesia',
   description:
-    'Platform kurasi independen yang mempertemukan klien dengan 8 prinsipal desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
+    'Platform kurasi independen yang mempertemukan klien dengan 9 prinsipal desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
   openGraph: {
     title: 'ARCHTERIOR — Curated Interior Architect Matchmaking Indonesia',
     description:
-      'Platform kurasi independen yang mempertemukan klien dengan 8 prinsipal desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
+      'Platform kurasi independen yang mempertemukan klien dengan 9 prinsipal desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ARCHTERIOR — Curated Interior Architect Matchmaking Indonesia',
     description:
-      'Platform kurasi independen yang mempertemukan klien dengan 8 prinsipal desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
+      'Platform kurasi independen yang mempertemukan klien dengan 9 prinsipal desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
   },
 };
 

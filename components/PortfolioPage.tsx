@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -95,7 +94,7 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
       src: '/assets/aistudio/compressed_1797172807359_97636420.webp',
       alt: 'Detail ruang Mid-Century & Contemporary dengan dinding kisi kayu vertikal, sofa hijau zaitun, dan lukisan geometris',
     },
-    designerIds: ['agatha-carolina', 'santi-alaysius'],
+    designerIds: ['agatha-carolina', 'alvin-tjitrowirjo', 'santi-alaysius'],
   },
 ];
 
@@ -111,7 +110,7 @@ const QUICK_SWITCHER_ITEMS: readonly {
 
 const COMPARE_STORAGE_KEY = 'archterior_compare_shortlist_v1';
 const COMPARE_CHANGE_EVENT = 'archterior-compare-shortlist-change';
-const MAX_COMPARE_DESIGNERS = 3;
+const TOTAL_DESIGNERS = DESIGNERS.length;
 
 const STYLE_LABEL_BY_DESIGNER_ID: Record<string, string> =
   DESIGN_STYLE_GROUPS.reduce<Record<string, string>>((acc, group) => {
@@ -162,9 +161,7 @@ export default function PortfolioPage({
 }: PortfolioPageProps) {
   const [activeCategory, setActiveCategory] = useState<ActiveCategory>(null);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
-  const [limitNotice, setLimitNotice] = useState<string | null>(null);
   const directorySectionRef = useRef<HTMLElement | null>(null);
-  const limitTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const compareRawSnapshot = useSyncExternalStore(
     subscribeCompareStorage,
@@ -176,67 +173,38 @@ export default function PortfolioPage({
     try {
       const parsed: unknown = JSON.parse(compareRawSnapshot);
       if (!Array.isArray(parsed)) return [];
-      return parsed
-        .filter(
-          (id): id is string =>
-            typeof id === 'string' &&
-            DESIGNERS.some((designer) => designer.id === id)
-        )
-        .slice(0, MAX_COMPARE_DESIGNERS);
+      return parsed.filter(
+        (id): id is string =>
+          typeof id === 'string' &&
+          DESIGNERS.some((designer) => designer.id === id)
+      );
     } catch {
       return [];
     }
   }, [compareRawSnapshot]);
 
-  useEffect(() => {
-    return () => {
-      if (limitTimeoutRef.current) {
-        clearTimeout(limitTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const showLimitNotice = () => {
-    setLimitNotice('Maksimal 3 desainer dapat dibandingkan.');
-    if (limitTimeoutRef.current) {
-      clearTimeout(limitTimeoutRef.current);
-    }
-    limitTimeoutRef.current = setTimeout(() => {
-      setLimitNotice(null);
-    }, 3200);
-  };
-
   const handleToggleCompare = (designer: Designer) => {
     if (compareIds.includes(designer.id)) {
       const next = compareIds.filter((id) => id !== designer.id);
       writeCompareStorage(next);
-      if (next.length < 2) {
-        setIsCompareModalOpen(false);
-      }
-      return;
-    }
-
-    if (compareIds.length >= MAX_COMPARE_DESIGNERS) {
-      showLimitNotice();
       return;
     }
 
     const next = [...compareIds, designer.id];
     writeCompareStorage(next);
-    setLimitNotice(null);
   };
 
   const handleRemoveCompare = (designerId: string) => {
     const next = compareIds.filter((id) => id !== designerId);
     writeCompareStorage(next);
-    if (next.length < 2) {
-      setIsCompareModalOpen(false);
-    }
+  };
+
+  const handleClearCompareSelections = () => {
+    writeCompareStorage([]);
   };
 
   const handleResetCompare = () => {
     setIsCompareModalOpen(false);
-    setLimitNotice(null);
     writeCompareStorage([]);
   };
 
@@ -599,25 +567,8 @@ export default function PortfolioPage({
         </div>
       </section>
       {/* ====================================================================
-          4. SUBTLE LIMIT NOTIFICATION & FLOATING COMPARE BAR
+          4. FLOATING COMPARE BAR (1 TO 9 DESIGNERS)
       ==================================================================== */}
-      <AnimatePresence>
-        {limitNotice && (
-          <motion.div
-            key="compare-limit-toast"
-            role="status"
-            aria-live="polite"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-24 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-4 py-2 font-sans text-xs font-medium text-[#1A1816] shadow-lg sm:bottom-24 sm:text-[13px]"
-          >
-            {limitNotice}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <AnimatePresence>
         {comparedDesigners.length > 0 && (
           <motion.div
@@ -626,16 +577,16 @@ export default function PortfolioPage({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-5 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-white/15 bg-[#1A1816] px-4 py-3 text-[#FAF8F5] shadow-[0_18px_45px_rgba(26,24,22,0.38)] sm:rounded-full sm:px-5 sm:py-3"
+            className="fixed bottom-5 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-white/15 bg-[#1A1816] px-4 py-3 text-[#FAF8F5] shadow-[0_18px_45px_rgba(26,24,22,0.38)] sm:rounded-full sm:px-5 sm:py-3"
           >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              {/* Left Side: Count Indicator + Selected Designer Chips */}
-              <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-x-auto pb-0.5 sm:pb-0">
+              {/* Left Side: Dynamic Count Indicator + Horizontally Scrollable Designer Chips */}
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
                 <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-sans text-xs font-medium text-[#FAF8F5] tabular-nums">
-                  {comparedDesigners.length}/{MAX_COMPARE_DESIGNERS}
+                  {comparedDesigners.length}/{TOTAL_DESIGNERS}
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
                   {comparedDesigners.map((designer) => (
                     <div
                       key={designer.id}
@@ -665,35 +616,22 @@ export default function PortfolioPage({
               </div>
 
               {/* Right Side: Reset + Compare CTA */}
-              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-2.5 sm:justify-end sm:border-t-0 sm:pt-0">
-                {comparedDesigners.length === 1 && (
-                  <span className="font-sans text-[11.5px] text-[#D4D0CA]">
-                    Pilih 1 lagi untuk membandingkan
-                  </span>
-                )}
+              <div className="flex shrink-0 items-center justify-end gap-3 border-t border-white/10 pt-2.5 sm:border-t-0 sm:pt-0">
+                <button
+                  type="button"
+                  onClick={handleResetCompare}
+                  className="cursor-pointer font-sans text-xs font-medium text-[#D4D0CA] underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:underline focus-visible:outline-none focus-visible:underline"
+                >
+                  Reset
+                </button>
 
-                <div className="ml-auto flex items-center gap-3 sm:ml-0">
-                  <button
-                    type="button"
-                    onClick={handleResetCompare}
-                    className="cursor-pointer font-sans text-xs font-medium text-[#D4D0CA] underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:underline focus-visible:outline-none focus-visible:underline"
-                  >
-                    Reset
-                  </button>
-
-                  <button
-                    type="button"
-                    disabled={comparedDesigners.length < 2}
-                    onClick={() => setIsCompareModalOpen(true)}
-                    className={`inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2 font-sans text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] sm:text-[13px] ${
-                      comparedDesigners.length >= 2
-                        ? 'cursor-pointer bg-[#FFFFFF] text-[#1A1816] hover:bg-[#EAE6DF]'
-                        : 'cursor-not-allowed bg-[#FFFFFF]/25 text-[#FAF8F5]/65'
-                    }`}
-                  >
-                    Bandingkan Sekarang ({comparedDesigners.length})
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsCompareModalOpen(true)}
+                  className="inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#FFFFFF] px-4 py-2 font-sans text-xs font-medium text-[#1A1816] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] sm:text-[13px]"
+                >
+                  Bandingkan Sekarang ({comparedDesigners.length})
+                </button>
               </div>
             </div>
           </motion.div>
@@ -701,14 +639,16 @@ export default function PortfolioPage({
       </AnimatePresence>
 
       {/* ====================================================================
-          5. DESIGNER COMPARISON & SHORTLIST BRIEF MODAL
+          5. BANDINGKAN 2-COLUMN COMPARISON VIEW
       ==================================================================== */}
       <DesignerCompareModal
         isOpen={isCompareModalOpen}
         designers={comparedDesigners}
+        totalDesignerCount={TOTAL_DESIGNERS}
         styleLabelByDesignerId={STYLE_LABEL_BY_DESIGNER_ID}
         onClose={() => setIsCompareModalOpen(false)}
         onRemoveDesigner={handleRemoveCompare}
+        onResetSelections={handleClearCompareSelections}
         onOpenPortfolio={(designer) => {
           setIsCompareModalOpen(false);
           onOpenGallery(designer);

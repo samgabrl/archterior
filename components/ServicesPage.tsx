@@ -23,7 +23,7 @@ const INTERMEDIARY_BENEFITS = [
     number: '01',
     title: 'Hemat Waktu Riset & Seleksi',
     description:
-      'Alih-alih menelusuri ratusan akun media sosial dan menghubungi studio satu per satu, Anda langsung mendapatkan akses ke 8 prinsipal terverifikasi dengan rekam jejak karya terbangun.',
+      'Alih-alih menelusuri ratusan akun media sosial dan menghubungi studio satu per satu, Anda langsung mendapatkan akses ke 9 prinsipal terverifikasi dengan rekam jejak karya terbangun.',
   },
   {
     number: '02',

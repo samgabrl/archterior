@@ -16,8 +16,8 @@ const ABOUT_IMAGES = {
   heroRightTop: '/images/designers/shirley-3.jpg',
   heroRightMid: '/images/designers/shirley-1.jpg',
   heroRightBottom: '/images/designers/vivian-2.webp',
-  backgroundPrimary: '/assets/about/about_philosophy_studio_1795234646166.jpg',
-  backgroundSecondary: '/images/designers/vivian-1.webp',
+  backgroundCutout:
+    '/assets/aistudio/Gemini_Generated_Image_6431485082941347__1__711f04cc.webp',
   curationMaterial: '/assets/services/service_material_curation_1795238362184.jpg',
   closingBanner: '/assets/services/service_journey_corridor_1795238360323.jpg',
 } as const;
@@ -1445,37 +1445,17 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               </div>
             </div>
 
-            {/* Kolom Kanan: Komposisi 2 Foto Asimetris Sejajar Grid */}
+            {/* Kolom Kanan: Ilustrasi Interior Transparan Tunggal */}
             <div className="lg:col-span-7">
-              <div className="grid grid-cols-1 items-end gap-5 sm:grid-cols-12 lg:gap-6">
-                {/* Foto Kecil Sejajar Bawah-Kiri (Desktop & Tablet) */}
-                <div className="hidden sm:col-span-5 sm:block">
-                  <div className="group relative aspect-[4/4.4] w-full overflow-hidden rounded-2xl bg-[#E5E1DA]">
-                    <Image
-                      src={ABOUT_IMAGES.backgroundSecondary}
-                      alt="Sudut ruang duduk kontemporer bernuansa batu alam dan kayu hangat"
-                      fill
-                      sizes="(max-width: 1024px) 40vw, 24vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-                    />
-                  </div>
-                </div>
-
-                {/* Foto Utama Vertikal Tinggi di Sisi Kanan */}
-                <div className="sm:col-span-7">
-                  <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#E5E1DA] lg:aspect-[3/4]">
-                    <Image
-                      src={ABOUT_IMAGES.backgroundPrimary}
-                      alt="Lorong hunian modern dengan pintu kayu beralur, dinding plaster hangat, dan lantai travertine"
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 58vw, 35vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-                    />
-                  </div>
-                </div>
-              </div>
+              <Image
+                src={ABOUT_IMAGES.backgroundCutout}
+                alt="Komposisi furnitur ruang tamu modern dengan sofa bouclé krem, kursi kulit cokelat, meja kopi kayu walnut, lampu lantai lengkung, cermin bulat, dan rak pajang hitam"
+                width={2304}
+                height={1728}
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                referrerPolicy="no-referrer"
+                className="h-auto w-full object-contain"
+              />
             </div>
           </div>
         </div>

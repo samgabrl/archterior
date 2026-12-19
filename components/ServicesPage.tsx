@@ -7,7 +7,6 @@ import { ArrowRight, Minus, Plus } from 'lucide-react';
 import type { PageId } from '@/components/Header';
 import {
   ABOUT_HERO_IMAGE,
-  ABOUT_PHILOSOPHY_IMAGE,
   MATCHMAKING_FAQS,
   MATCHMAKING_STEPS,
   SERVICE_CTA_TEXTURE,
@@ -245,12 +244,12 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] bg-[#E6E2DC]">
                 <Image
-                  src={ABOUT_PHILOSOPHY_IMAGE}
-                  alt="Detail interior kontemporer hangat dengan pencahayaan alami"
+                  src="/assets/aistudio/Gemini_Generated_Image_6e5656a8fbf3e4de_4b3b1e5d.webp"
+                  alt="Ilustrasi diskusi konsultasi desain interior di ruang keluarga bernuansa kayu hangat dan batu travertine"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   referrerPolicy="no-referrer"
-                  className="object-cover"
+                  className="object-cover object-bottom"
                 />
               </div>
             </div>

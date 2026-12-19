@@ -114,7 +114,7 @@ const COMPARE_STORAGE_KEY = 'archterior_compare_shortlist_v1';
 const COMPARE_CHANGE_EVENT = 'archterior-compare-shortlist-change';
 const TOTAL_DESIGNERS = DESIGNERS.length;
 
-const STYLE_LABEL_BY_DESIGNER_ID: Record<string, string> =
+export const STYLE_LABEL_BY_DESIGNER_ID: Record<string, string> =
   DESIGN_STYLE_GROUPS.reduce<Record<string, string>>((acc, group) => {
     group.designerIds.forEach((id) => {
       acc[id] = group.shortLabel;
@@ -285,7 +285,7 @@ export default function PortfolioPage({
         <div className="absolute inset-0 z-0">
           <Image
             src={DIRECTORY_HERO_BG}
-            alt="Direktori prinsipal desainer interior terkurasi ARCHTERIOR"
+            alt="Direktori interior desainer pilihan ARCHTERIOR"
             fill
             priority
             sizes="100vw"
@@ -367,7 +367,8 @@ export default function PortfolioPage({
                   </h2>
                   <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
                     Jelajahi berbagai karakter dan aliran gaya desain interior
-                    pilihan yang dikurasi untuk membantu Anda menemukan estetika
+                    pilihan yang diseleksi untuk membantu Anda menemukan
+                    estetika
                     ruang paling tepat sebelum terhubung dengan desainer
                     spesialis kami.
                   </p>

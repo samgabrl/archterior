@@ -164,7 +164,7 @@ function DesignerModalContent({
       className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label={`Profil Prinsipal ${designer.name}`}
+      aria-label={`Profil Desainer ${designer.name}`}
     >
       <motion.div
         initial={{ opacity: 0 }}
@@ -225,7 +225,7 @@ function DesignerModalContent({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup profil prinsipal"
+            aria-label="Tutup profil desainer"
             className="absolute right-4 top-4 z-30 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#1A1816]/75 text-[#FFFFFF] backdrop-blur-sm transition-colors duration-200 hover:bg-[#1A1816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
           >
             <X className="h-4 w-4" />
@@ -307,13 +307,10 @@ function DesignerModalContent({
             />
 
             <div className="min-w-0">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#85807A]">
-                PRINSIPAL TERKURASI · {designer.city}
-              </p>
-              <h3 className="mt-0.5 font-serif text-[26px] leading-tight text-[#1A1816] sm:text-[30px]">
+              <h3 className="font-serif text-[26px] leading-tight text-[#1A1816] sm:text-[30px]">
                 {designer.name}
               </h3>
-              <p className="mt-0.5 font-sans text-[13.5px] leading-snug text-[#635F5A]">
+              <p className="mt-1 font-sans text-[13.5px] leading-snug text-[#635F5A]">
                 {designer.studio} — {designer.specialty}
               </p>
             </div>
@@ -325,11 +322,8 @@ function DesignerModalContent({
               <p className="font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#85807A]">
                 ESTIMASI TOTAL PROYEK
               </p>
-              <p className="mt-1 font-sans text-sm font-semibold text-[#1A1816] tabular-nums sm:text-base">
+              <p className="mt-1.5 font-sans text-sm font-semibold text-[#1A1816] tabular-nums sm:text-base">
                 {designer.projectBudget}
-              </p>
-              <p className="mt-0.5 font-sans text-[11.5px] text-[#635F5A]">
-                Konstruksi &amp; Furnitur
               </p>
             </div>
 
@@ -337,21 +331,13 @@ function DesignerModalContent({
               <p className="font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#85807A]">
                 ESTIMASI JASA DESAIN
               </p>
-              <p className="mt-1 font-sans text-sm font-semibold text-[#1A1816] tabular-nums sm:text-base">
+              <p className="mt-1.5 font-sans text-sm font-semibold text-[#1A1816] tabular-nums sm:text-base">
                 {designer.designFee}
-              </p>
-              <p className="mt-0.5 font-sans text-[11.5px] text-[#635F5A] tabular-nums">
-                {designer.feeNote}
               </p>
             </div>
           </div>
 
-          <p className="-mt-2.5 mb-5 font-sans text-[11px] italic leading-relaxed text-[#85807A]">
-            *Estimasi kuratorial Archterior berdasarkan skala proyek rata-rata
-            studio; penawaran resmi ditentukan setelah survei &amp; brief.
-          </p>
-
-          {/* 4. SIGNATURE STYLE TAGS & CURATORIAL BIO */}
+          {/* 4. SIGNATURE STYLE TAGS & DESIGNER BIO */}
           <div className="flex flex-wrap gap-2">
             {designer.styles.map((style) => (
               <span

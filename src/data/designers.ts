@@ -110,9 +110,9 @@ export const NAV_LINKS = [
 ] as const;
 
 export const FOOTER_MATCHMAKING_LINKS = [
-  { label: 'Kurasi Gaya & Budget', target: 'services' },
-  { label: 'Rekomendasi Prinsipal', target: 'designer' },
-  { label: 'Sesi Discovery Call', target: 'services' },
+  { label: 'Pemilihan Desainer Sesuai Gaya dan Anggaran', target: 'services' },
+  { label: 'Rekomendasi Desainer', target: 'designer' },
+  { label: 'Konsultasi Awal', target: 'services' },
   { label: 'Support & Feedback', target: 'contact' },
 ] as const;
 
@@ -276,40 +276,39 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     avatar: '/images/designers/roland-avatar.jpg',
     portfolioProjects: [
       {
-        imageUrl: '/images/designers/roland-1.png',
-        projectName: 'Menteng Heritage Penthouse',
-        location: 'Jakarta Pusat',
-        roomType: 'Grand Living Salon',
+        imageUrl: '/assets/aistudio/compressed_1797665713932_4e2688b4.webp',
+        projectName: 'Grand Monochrome Living Salon',
+        location: 'Jakarta',
+        roomType:
+          'Ruang Tamu Utama dengan Dua Sofa Krem, Meja Kopi Hitam Krom, Perapian Batu Kapur, Lemari Buku Hitam & Lampu Gantung Kristal',
       },
       {
-        imageUrl: '/images/designers/roland-2.png',
-        projectName: 'Senayan Private Suite',
-        location: 'Jakarta Selatan',
-        roomType: 'Master Suite',
+        imageUrl: '/assets/aistudio/compressed_1797665713206_b3308bd0.webp',
+        projectName: 'Formal Dining & Show Kitchen',
+        location: 'Jakarta',
+        roomType:
+          'Ruang Makan Formal dengan Meja Gelap, Kursi X-Back Hitam, Karpet Berbingkai Hitam & Pintu Lebar ke Show Kitchen',
       },
       {
-        imageUrl: '/images/designers/roland-3.jpg',
-        projectName: 'Pacific Flagship Lounge',
-        location: 'Jakarta Selatan',
-        roomType: 'Lobby & Reception',
+        imageUrl: '/assets/aistudio/compressed_1797665711169_5f7a877a.webp',
+        projectName: 'Coffered Fireplace Lounge',
+        location: 'Jakarta',
+        roomType:
+          'Ruang Santai Berplafon Kotak-Kotak dengan Lis Hitam, Lukisan Abstrak Hitam-Putih di Atas Perapian & Ottoman Kancing',
       },
       {
-        imageUrl: '/images/designers/roland-4.png',
-        projectName: 'Pondok Indah Bespoke Residence',
-        location: 'Jakarta Selatan',
-        roomType: 'Dining & Kitchen',
+        imageUrl: '/assets/aistudio/compressed_1797665711925_f767be31.webp',
+        projectName: 'Executive Library & Study',
+        location: 'Jakarta',
+        roomType:
+          'Ruang Kerja dengan Rak Buku Hitam Penuh, Meja Kerja Marmer Hitam & Dua Kursi Tamu Bouclé Krem',
       },
       {
-        imageUrl: '/images/designers/roland-5.png',
-        projectName: 'Kuningan Penthouse Wardrobe',
-        location: 'Jakarta Selatan',
-        roomType: 'Dressing Gallery',
-      },
-      {
-        imageUrl: '/images/designers/roland-6.jpg',
-        projectName: 'Kemang Storytelling Residence',
-        location: 'Jakarta Selatan',
-        roomType: 'Private Library',
+        imageUrl: '/assets/aistudio/compressed_1797665712537_f9480f72.webp',
+        projectName: 'Monochrome Master Suite',
+        location: 'Jakarta',
+        roomType:
+          'Kamar Tidur Utama Monokrom dengan Kusen Pintu Hitam Tinggi, Dua Nakas Hitam, Kursi Bouclé & Lampu Gantung Kristal',
       },
     ],
   },
@@ -551,46 +550,45 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     styleCategory: 'Modern Classic & Luxury',
     styles: ['Refined Luxury', 'Material-Driven', 'Bespoke Residential'],
     specialty: 'Ultra-Luxury Residential, Penthouse & Furnitur Bespoke',
-    bio: 'Anggota senior ID12 yang dikenal akan kemewahan residensial berkelas tinggi melalui kurasi batu marmer alami, aksen logam hangat, furnitur bespoke, dan tata cahaya dramatis.',
+    bio: 'Anggota senior ID12 yang dikenal akan kemewahan residensial berkelas tinggi melalui seleksi batu marmer alami, aksen logam hangat, furnitur bespoke, dan tata cahaya dramatis.',
     linkedinUrl: null,
     instagramUrl: 'https://www.instagram.com/viviannefaye',
     avatar: '/images/designers/vivian-avatar.webp',
     portfolioProjects: [
       {
-        imageUrl: '/images/designers/vivian-1.webp',
-        projectName: 'Kebayoran Marble Penthouse',
-        location: 'Jakarta Selatan',
-        roomType: 'Grand Living Room',
+        imageUrl: '/assets/aistudio/126466_14d3f12d.jpg',
+        projectName: 'Ruang Tamu & Salon Utama',
+        location: 'Jakarta',
+        roomType:
+          'Ruang Tamu Neo-Classic dengan Sofa L Krem, Kursi Bouclé, Meja Samping Kuningan & Lampu Bola Kaca Susu',
       },
       {
-        imageUrl: '/images/designers/vivian-2.webp',
-        projectName: 'Dharmawangsa Formal Dining',
-        location: 'Jakarta Selatan',
-        roomType: 'Formal Dining',
+        imageUrl: '/assets/aistudio/126463_d5a7735f.jpg',
+        projectName: 'Dapur Terbuka & Kitchen Island',
+        location: 'Jakarta',
+        roomType:
+          'Dapur dengan Kitchen Island Kayu Walnut Beralur, Kursi Bar Bouclé, Backsplash Marmer & Lampu Kuningan',
       },
       {
-        imageUrl: '/images/designers/vivian-3.webp',
-        projectName: 'Senopati Ultra-Luxury Suite',
-        location: 'Jakarta Selatan',
-        roomType: 'Master Suite',
+        imageUrl: '/assets/aistudio/126464_223d22f7.jpg',
+        projectName: 'Ruang Makan Formal & Vitrin',
+        location: 'Jakarta',
+        roomType:
+          'Meja Makan Marmer Berkaki Silinder Beralur dengan 6 Kursi Krem & Dua Lemari Vitrin Menyala',
       },
       {
-        imageUrl: '/images/designers/vivian-4.webp',
-        projectName: 'Private Onyx Spa Suite',
-        location: 'Jakarta Selatan',
-        roomType: 'Private Spa Bath',
+        imageUrl: '/assets/aistudio/126465_da5c07c0.jpg',
+        projectName: 'Kamar Tidur Utama Simetris',
+        location: 'Jakarta',
+        roomType:
+          'Kamar Tidur Utama Simetris dengan Panel Kayu Walnut, Lampu Dinding Vertikal & Lampu Gantung Kristal',
       },
       {
-        imageUrl: '/images/designers/vivian-5.webp',
-        projectName: 'Pondok Indah Reflection Veranda',
-        location: 'Jakarta Selatan',
-        roomType: 'Veranda & Reflection Pond',
-      },
-      {
-        imageUrl: '/images/designers/vivian-6.webp',
-        projectName: 'Menteng Bespoke Salon',
-        location: 'Jakarta Pusat',
-        roomType: 'Private Salon',
+        imageUrl: '/assets/aistudio/126467_f15d514f.jpg',
+        projectName: 'Kamar Mandi Utama Marmer',
+        location: 'Jakarta',
+        roomType:
+          'Kamar Mandi Marmer dengan Bathtub Freestanding, Wastafel Ganda Kayu Beralur & Cermin Lengkung Kuningan',
       },
     ],
   },
@@ -672,26 +670,26 @@ export const MATCHMAKING_STEPS: MatchmakingStep[] = [
     shortDescription:
       'Sampaikan jenis properti, lokasi, gaya impian, serta kisaran anggaran proyek Anda.',
     detailedDescription:
-      'Anda mengisi formulir brief terstruktur mencakup tipe properti, lokasi, luas perkiraan, referensi karakter visual, dan rentang investasi proyek. Tim kurator kami memastikan informasi ini siap dievaluasi secara objektif.',
+      'Anda mengisi formulir brief terstruktur mencakup tipe properti, lokasi, luas perkiraan, referensi karakter visual, dan rentang investasi proyek. Tim Archterior memastikan informasi ini siap dievaluasi secara objektif.',
     deliverable: 'Ringkasan Project Brief & Parameter Anggaran',
   },
   {
     number: '02',
-    title: 'Kurasi & Pencocokan Tepat',
+    title: 'Pemilihan dan Rekomendasi Desainer',
     shortDescription:
-      'Tim Archterior mencocokkan kebutuhan Anda dengan 2–3 prinsipal desainer yang paling selaras secara gaya dan kapasitas anggaran.',
+      'Tim Archterior mencocokkan kebutuhan Anda dengan 2–3 interior desainer yang paling selaras secara gaya dan kapasitas anggaran.',
     detailedDescription:
-      'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 9 prinsipal terkurasi berdasarkan spesialisasi tipologi ruang, bahasa desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
-    deliverable: 'Shortlist 2–3 Prinsipal Beserta Perbandingan Estimasi Fee',
+      'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 9 interior desainer pilihan berdasarkan spesialisasi tipologi ruang, bahasa desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
+    deliverable: 'Shortlist 2–3 Desainer Beserta Perbandingan Estimasi Fee',
   },
   {
     number: '03',
-    title: 'Sesi Perkenalan (Discovery Call)',
+    title: 'Konsultasi Awal',
     shortDescription:
       'Kami memfasilitasi pertemuan awal yang terarah antara Anda dan arsitek pilihan tanpa komitmen mengikat.',
     detailedDescription:
-      'Archterior menjadwalkan sesi perkenalan langsung (daring maupun tatap muka) dengan agenda diskusi yang jelas—agar Anda dapat menilai kecocokan komunikasi, proses kerja, dan visi desain tiap prinsipal.',
-    deliverable: 'Sesi Discovery Call Terfasilitasi Tanpa Komitmen Awal',
+      'Archterior menjadwalkan sesi perkenalan langsung (daring maupun tatap muka) dengan agenda diskusi yang jelas—agar Anda dapat menilai kecocokan komunikasi, proses kerja, dan visi desain tiap desainer.',
+    deliverable: 'Konsultasi Awal Terfasilitasi Tanpa Komitmen',
   },
   {
     number: '04',
@@ -699,7 +697,7 @@ export const MATCHMAKING_STEPS: MatchmakingStep[] = [
     shortDescription:
       'Lanjutkan kontrak desain dan eksekusi langsung dengan studio terpilih secara aman dan terukur.',
     detailedDescription:
-      'Setelah menemukan prinsipal yang paling tepat, Anda melanjutkan proposal resmi, survei lokasi, dan perjanjian kerja secara langsung bersama studio terpilih dengan struktur biaya yang terbuka sejak awal.',
+      'Setelah menemukan desainer yang paling tepat, Anda melanjutkan proposal resmi, survei lokasi, dan perjanjian kerja secara langsung bersama studio terpilih dengan struktur biaya yang terbuka sejak awal.',
     deliverable: 'Transisi Resmi ke Proposal & Kontrak Studio Terpilih',
   },
 ];
@@ -709,13 +707,13 @@ export const CURATION_PILLARS: CurationPillar[] = [
     code: '01',
     title: 'Rekam Jejak Terbangun',
     description:
-      'Setiap prinsipal dalam direktori Archterior dipilih berdasarkan portofolio karya terbangun nyata—bukan sekadar konsep visual—dengan standar eksekusi detail yang telah teruji di proyek residensial, komersial, maupun hospitality.',
+      'Setiap interior desainer dalam direktori Archterior dipilih berdasarkan portofolio karya terbangun nyata—bukan sekadar konsep visual—dengan standar eksekusi detail yang telah teruji di proyek residensial, komersial, maupun hospitality.',
   },
   {
     code: '02',
     title: 'Kejujuran Karakter Gaya',
     description:
-      'Kami memetakan identitas desain masing-masing prinsipal secara jernih—mulai dari Contemporary & Eclectic, Tropical & Warm Modern, hingga Modern Classic & Luxury—sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
+      'Kami memetakan identitas desain masing-masing desainer secara jernih—mulai dari Contemporary & Eclectic, Tropical & Warm Modern, hingga Modern Classic & Luxury—sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
   },
   {
     code: '03',
@@ -729,30 +727,30 @@ export const MATCHMAKING_FAQS: FaqItem[] = [
   {
     id: 'faq-biaya-awal',
     question:
-      'Apakah layanan konsultasi brief dan pencocokan awal di Archterior berbayar?',
+      'Apakah layanan konsultasi brief dan rekomendasi awal di Archterior berbayar?',
     answer:
-      'Tidak. Pengisian brief, kurasi shortlist prinsipal, hingga fasilitasi sesi perkenalan awal (Discovery Call) disediakan secara gratis untuk klien tanpa komitmen kontrak mengikat.',
+      'Tidak. Pengisian brief, pemilihan shortlist desainer, hingga fasilitasi Konsultasi Awal disediakan secara gratis untuk klien tanpa komitmen kontrak mengikat.',
   },
   {
     id: 'faq-transparansi-kontrak',
     question:
-      'Bagaimana sistem kontrak dan transparansi biaya jasa desain dengan prinsipal?',
+      'Bagaimana sistem kontrak dan transparansi biaya jasa desain dengan desainer?',
     answer:
-      'Archterior bertindak sebagai penengah independen. Setelah Anda memilih prinsipal yang cocok, kontrak perancangan, jadwal pembayaran, dan penawaran resmi disepakati langsung antara Anda dan studio arsitek pilihan tanpa mark-up tersembunyi.',
+      'Archterior bertindak sebagai penengah independen. Setelah Anda memilih desainer yang cocok, kontrak perancangan, jadwal pembayaran, dan penawaran resmi disepakati langsung antara Anda dan studio arsitek pilihan tanpa mark-up tersembunyi.',
   },
   {
     id: 'faq-jangkauan-kota',
     question:
       'Apakah proyek di luar Jakarta dan Bali dapat difasilitasi oleh Archterior?',
     answer:
-      'Ya. Meskipun mayoritas studio berbasis di Jakarta, Bali, dan Semarang, seluruh prinsipal terkurasi kami menangani proyek hunian maupun komersial di berbagai kota besar Indonesia seperti Surabaya, Bandung, Surakarta, Yogyakarta, Medan, hingga proyek luar negeri.',
+      'Ya. Meskipun mayoritas studio berbasis di Jakarta, Bali, dan Semarang, seluruh interior desainer pilihan kami menangani proyek hunian maupun komersial di berbagai kota besar Indonesia seperti Surabaya, Bandung, Surakarta, Yogyakarta, Medan, hingga proyek luar negeri.',
   },
   {
     id: 'faq-belum-yakin-gaya',
     question:
       'Bagaimana jika saya belum yakin memilih satu arsitek tertentu?',
     answer:
-      'Anda cukup membuka halaman Gaya Desain untuk membandingkan beberapa prinsipal sekaligus, lalu menekan tombol Ajukan Brief. Tim kurator Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2-3 rekomendasi prinsipal terbaik.',
+      'Anda cukup membuka halaman Gaya Desain untuk membandingkan beberapa desainer sekaligus, lalu menekan tombol Ajukan Brief. Tim Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2-3 rekomendasi desainer terbaik.',
   },
 ];
 
@@ -760,14 +758,14 @@ export const CURATORIAL_TEAM: CuratorMember[] = [
   {
     id: 'samuel-gabriel',
     name: 'Samuel Gabriel',
-    role: 'FOUNDER & HEAD OF CURATION',
-    bio: 'Memimpin standar seleksi prinsipal, audit rekam jejak karya terbangun, dan keselarasan brief strategis proyek.',
+    role: 'FOUNDER & HEAD OF SELECTION',
+    bio: 'Memimpin standar seleksi desainer, audit rekam jejak karya terbangun, dan keselarasan brief strategis proyek.',
     image: '/assets/about/team_samuel_gabriel_1795234648644.jpg',
   },
   {
     id: 'nadia-larasati',
     name: 'Nadia Larasati',
-    role: 'ARCHITECTURAL STYLE CURATOR',
+    role: 'ARCHITECTURAL STYLE ADVISOR',
     bio: 'Memetakan karakter estetika, bahasa material, dan kesesuaian gaya desain antara referensi klien dan portofolio studio.',
     image: '/assets/about/team_nadia_larasati_1795234648578.jpg',
   },
@@ -775,7 +773,7 @@ export const CURATORIAL_TEAM: CuratorMember[] = [
     id: 'raka-pratama',
     name: 'Raka Pratama',
     role: 'CLIENT MATCHMAKING ADVISOR',
-    bio: 'Mendampingi klien menyusun estimasi anggaran proyek, menjadwalkan Discovery Call, dan memastikan transisi brief berjalan mulus.',
+    bio: 'Mendampingi klien menyusun estimasi anggaran proyek, menjadwalkan Konsultasi Awal, dan memastikan transisi brief berjalan mulus.',
     image: '/assets/about/team_raka_pratama_1795234649067.jpg',
   },
 ];

@@ -25,6 +25,9 @@ interface DesignerCompareModalProps {
   onRemoveDesigner: (designerId: string) => void;
   onResetSelections: () => void;
   onOpenPortfolio: (designer: Designer) => void;
+  initialView?: 'compare' | 'brief';
+  briefBackLabel?: string;
+  onBriefBack?: () => void;
 }
 
 const ARCHTERIOR_WHATSAPP_NUMBER = '6285713647127';
@@ -190,7 +193,8 @@ function isValidEmailAddress(rawValue: string): boolean {
 function buildBriefWhatsAppUrl(
   designers: Designer[],
   styleLabelByDesignerId: Record<string, string>,
-  formData: BriefFormState
+  formData: BriefFormState,
+  isDirectSingleBrief = false
 ): string {
   const designerLines = designers.map((designer, index) => {
     const category =
@@ -212,9 +216,11 @@ function buildBriefWhatsAppUrl(
     allFacilities.length > 0 ? allFacilities.join(', ') : '-';
 
   const lines = [
-    'Halo Tim Kurator Archterior,',
+    'Halo Tim Archterior,',
     '',
-    'Saya ingin mengajukan brief proyek interior berdasarkan hasil perbandingan desainer di Archterior dengan rincian sebagai berikut:',
+    isDirectSingleBrief
+      ? 'Saya ingin mengajukan brief proyek interior untuk desainer pilihan di Archterior dengan rincian sebagai berikut:'
+      : 'Saya ingin mengajukan brief proyek interior berdasarkan hasil perbandingan desainer di Archterior dengan rincian sebagai berikut:',
     '',
     'DATA PEMOHON & PROYEK',
     `- Nama Lengkap: ${formData.fullName.trim()}`,
@@ -239,7 +245,7 @@ function buildBriefWhatsAppUrl(
     `DAFTAR DESAINER PILIHAN (${designers.length} Desainer)`,
     ...designerLines,
     '',
-    'Mohon bantuan kurator Archterior untuk mengecek ketersediaan jadwal konsultasi serta kesesuaian dengan estimasi proyek kami. Terima kasih.'
+    'Mohon bantuan Tim Archterior untuk mengecek ketersediaan jadwal konsultasi serta kesesuaian dengan estimasi proyek kami. Terima kasih.'
   );
 
   return `https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -256,11 +262,20 @@ export default function DesignerCompareModal({
   onRemoveDesigner,
   onResetSelections,
   onOpenPortfolio,
+  initialView = 'compare',
+  briefBackLabel = 'Kembali ke Bandingkan',
+  onBriefBack,
 }: DesignerCompareModalProps) {
+  const overlayKey =
+    initialView === 'brief' && designers.length === 1
+      ? `brief-${designers[0].id}`
+      : 'compare';
+
   return (
     <AnimatePresence>
       {isOpen && (
         <DesignerCompareOverlay
+          key={overlayKey}
           designers={designers}
           totalDesignerCount={totalDesignerCount}
           styleLabelByDesignerId={styleLabelByDesignerId}
@@ -268,6 +283,9 @@ export default function DesignerCompareModal({
           onRemoveDesigner={onRemoveDesigner}
           onResetSelections={onResetSelections}
           onOpenPortfolio={onOpenPortfolio}
+          initialView={initialView}
+          briefBackLabel={briefBackLabel}
+          onBriefBack={onBriefBack}
         />
       )}
     </AnimatePresence>
@@ -282,9 +300,12 @@ function DesignerCompareOverlay({
   onRemoveDesigner,
   onResetSelections,
   onOpenPortfolio,
+  initialView = 'compare',
+  briefBackLabel = 'Kembali ke Bandingkan',
+  onBriefBack,
 }: Omit<DesignerCompareModalProps, 'isOpen'>) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
-  const [view, setView] = useState<'compare' | 'brief'>('compare');
+  const [view, setView] = useState<'compare' | 'brief'>(initialView);
   const [customFacilityInput, setCustomFacilityInput] = useState('');
   const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState<
     string | null
@@ -476,7 +497,8 @@ function DesignerCompareOverlay({
     const whatsappUrl = buildBriefWhatsAppUrl(
       designers,
       styleLabelByDesignerId,
-      formData
+      formData,
+      initialView === 'brief' && designers.length === 1
     );
     setSubmittedWhatsappUrl(whatsappUrl);
 
@@ -512,14 +534,18 @@ function DesignerCompareOverlay({
         <div className="flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={view === 'compare' ? onClose : handleBackToCompare}
+            onClick={
+              view === 'compare'
+                ? onClose
+                : (onBriefBack ?? handleBackToCompare)
+            }
             className="inline-flex cursor-pointer items-center gap-2 font-sans text-xs font-medium text-[#1A1816] transition-colors hover:text-[#8C6244] focus-visible:outline-none focus-visible:underline sm:text-[13px]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
             <span>
               {view === 'compare'
                 ? 'Kembali ke Daftar Desainer'
-                : 'Kembali ke Bandingkan'}
+                : briefBackLabel}
             </span>
           </button>
 
@@ -641,7 +667,7 @@ function DesignerCompareOverlay({
                               Estimasi Jasa Desain:
                             </dt>
                             <dd className="text-[#1A1816] tabular-nums">
-                              {designer.designFee} ({designer.feeNote})
+                              {designer.designFee}
                             </dd>
                           </div>
 
@@ -735,7 +761,7 @@ function DesignerCompareOverlay({
                 </button>
 
                 <p className="mt-3 font-sans text-[12px] leading-relaxed text-[#5C5752]">
-                  Pengajuan brief gratis dan tidak mengikat. Kurator Archterior
+                  Pengajuan brief gratis dan tidak mengikat. Tim Archterior
                   akan membantu mencocokkan kebutuhan ruang dan jadwal
                   konsultasi dengan seluruh desainer pilihan Anda.
                 </p>
@@ -783,7 +809,7 @@ function DesignerCompareOverlay({
                       className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#8C6244]"
                     />
                     <span>
-                      Kurator membantu menyaring ketersediaan jadwal dan
+                      Tim Archterior membantu menyaring ketersediaan jadwal dan
                       kesesuaian budget proyek Anda.
                     </span>
                   </li>
@@ -1351,10 +1377,10 @@ function DesignerCompareOverlay({
 
                 <button
                   type="button"
-                  onClick={handleBackToCompare}
+                  onClick={onBriefBack ?? handleBackToCompare}
                   className="flex w-full cursor-pointer items-center justify-center border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[13px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
                 >
-                  Kembali ke Bandingkan
+                  {briefBackLabel}
                 </button>
 
                 {submittedWhatsappUrl && (

@@ -23,7 +23,7 @@ const INTERMEDIARY_BENEFITS = [
     number: '01',
     title: 'Hemat Waktu Riset & Seleksi',
     description:
-      'Alih-alih menelusuri ratusan akun media sosial dan menghubungi studio satu per satu, Anda langsung mendapatkan akses ke 9 prinsipal terverifikasi dengan rekam jejak karya terbangun.',
+      'Alih-alih menelusuri ratusan akun media sosial dan menghubungi studio satu per satu, Anda langsung mendapatkan akses ke 9 interior desainer pilihan dengan rekam jejak karya terbangun.',
   },
   {
     number: '02',
@@ -39,9 +39,9 @@ const INTERMEDIARY_BENEFITS = [
   },
   {
     number: '04',
-    title: 'Brief Terstruktur Sebelum Discovery Call',
+    title: 'Brief Terstruktur Sebelum Konsultasi Awal',
     description:
-      'Tim kami membantu merapikan kebutuhan properti, preferensi gaya, dan target timeline Anda menjadi ringkasan brief yang jelas agar pertemuan perdana dengan prinsipal jauh lebih produktif.',
+      'Tim kami membantu merapikan kebutuhan properti, preferensi gaya, dan target timeline Anda menjadi ringkasan brief yang jelas agar pertemuan perdana dengan desainer jauh lebih produktif.',
   },
 ] as const;
 
@@ -67,7 +67,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="absolute inset-0 z-0">
           <Image
             src={ABOUT_HERO_IMAGE}
-            alt="Diskusi kuratorial dan pencocokan arsitek interior ARCHTERIOR"
+            alt="Diskusi pemilihan dan rekomendasi desainer interior ARCHTERIOR"
             fill
             priority
             sizes="100vw"
@@ -118,13 +118,13 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="mb-3 mt-6 font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#A6A19C]">
-              LAYANAN KURASI &amp; PENCOCOKAN
+              LAYANAN REKOMENDASI DESAINER
             </p>
             <h1 className="max-w-3xl font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[48px] lg:text-[54px]">
               Our Service
             </h1>
             <p className="mt-5 max-w-2xl font-sans text-[15.5px] font-light leading-relaxed text-[#D4D0CA] sm:text-[16px]">
-              Proses pencocokan terkurasi yang dirancang untuk memangkas waktu
+              Proses pemilihan desainer yang dirancang untuk memangkas waktu
               riset, menjaga transparansi anggaran, dan memastikan kecocokan
               estetika sebelum Anda menandatangani kontrak desain.
             </p>
@@ -133,7 +133,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* ====================================================================
-          2. SEKSI 01: MENGAPA MENGGUNAKAN KURATOR INDEPENDEN
+          2. SEKSI 01: MENGAPA MENGGUNAKAN REKOMENDASI INDEPENDEN
       ==================================================================== */}
       <section className="bg-[#FAF8F5] py-20 text-[#1A1816] md:py-24">
         <div className="mx-auto max-w-7xl px-6 md:px-12">
@@ -143,7 +143,8 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
                 01. PERAN PENENGAH INDEPENDEN
               </p>
               <h2 className="mt-2 font-serif text-[34px] leading-[1.14] text-[#1A1816] text-balance sm:text-[42px]">
-                Mengapa Kurasi Pihak Ketiga Menghemat Waktu &amp; Anggaran Anda
+                Mengapa Rekomendasi Pihak Ketiga Menghemat Waktu &amp; Anggaran
+                Anda
               </h2>
             </div>
             <div className="lg:col-span-7">
@@ -151,7 +152,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
                 Memilih arsitek interior terbaik bukan sekadar melihat foto
                 portofolio yang indah, melainkan mencocokkan bahasa desain,
                 skala tim, metode kerja, dan realitas anggaran. Archterior hadir
-                di sisi klien sebagai kurator independen agar setiap keputusan
+                di sisi klien sebagai penengah independen agar setiap keputusan
                 dimulai dengan informasi yang jernih.
               </p>
             </div>
@@ -179,7 +180,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* ====================================================================
-          3. SEKSI 02: 4 TAHAPAN PENCOCOKAN (Atmospheric Matte Charcoal Band)
+          3. SEKSI 02: 4 TAHAPAN REKOMENDASI (Atmospheric Matte Charcoal Band)
       ==================================================================== */}
       <section className="relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden bg-[#1A1816] py-20 text-[#FFFFFF]">
         <div className="absolute inset-0 z-0">
@@ -203,7 +204,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-12">
           <p className="font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#A6A19C]">
-            02. EMPAT TAHAP PENCOCOKAN
+            02. EMPAT TAHAP REKOMENDASI
           </p>
           <h2 className="mt-2 max-w-2xl font-serif text-[34px] leading-[1.14] text-[#FFFFFF] text-balance sm:text-[44px]">
             Dari Brief Ruang Hingga Kesepakatan Studio Terpilih

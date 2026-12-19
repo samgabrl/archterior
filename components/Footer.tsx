@@ -19,9 +19,9 @@ interface FooterProps {
 }
 
 const FOOTER_SERVICES_LINKS: { label: string; target: PageId }[] = [
-  { label: 'Kurasi Gaya & Anggaran', target: 'services' },
-  { label: 'Rekomendasi Prinsipal', target: 'designer' },
-  { label: 'Sesi Discovery Call', target: 'services' },
+  { label: 'Pemilihan Desainer Sesuai Gaya dan Anggaran', target: 'services' },
+  { label: 'Rekomendasi Desainer', target: 'designer' },
+  { label: 'Konsultasi Awal', target: 'services' },
   { label: 'Support & Feedback', target: 'contact' },
 ];
 
@@ -99,7 +99,8 @@ export default function Footer({ onNavigate }: FooterProps) {
                   aria-hidden="true"
                 />
                 <span>
-                  Jl. Slamet Riyadi No. 348, Sriwedari, Laweyan, Surakarta
+                  Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta,
+                  Jawa Tengah
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
@@ -180,7 +181,8 @@ export default function Footer({ onNavigate }: FooterProps) {
               News Letter
             </h3>
             <p className="mt-5 font-sans text-[13.5px] leading-relaxed text-[#D4CFC7]">
-              Tetap terinspirasi dengan tren interior dan kurasi desain terbaru.
+              Tetap terinspirasi dengan tren interior dan pilihan desain
+              terbaru.
             </p>
 
             <form

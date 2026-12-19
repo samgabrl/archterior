@@ -42,7 +42,7 @@ const REPORT_TYPES: readonly ReportType[] = [
 
 const TOPIC_OPTIONS: Record<ReportType, readonly string[]> = {
   'Pengaduan Layanan': [
-    'Pelayanan Kurator / Admin',
+    'Pelayanan Tim Archterior / Admin',
     'Sikap & Komunikasi Arsitek',
     'Kualitas Blueprint / Gambar Kerja',
     'Ketepatan Waktu & Jadwal',
@@ -53,7 +53,7 @@ const TOPIC_OPTIONS: Record<ReportType, readonly string[]> = {
   'Saran & Masukan': [
     'Penambahan Gaya Desain / Arsitek',
     'Fitur & Kemudahan Website',
-    'Peningkatan Layanan Kurasi',
+    'Peningkatan Layanan Rekomendasi Desainer',
     'Lainnya',
   ],
 };
@@ -439,7 +439,7 @@ export default function ConsultationPage({
               <p className="mt-4 max-w-xl font-sans text-[15px] leading-relaxed text-[#5C5752] sm:text-[15.5px]">
                 Sampaikan kendala layanan, evaluasi kualitas desain maupun
                 blueprint, sikap arsitek, serta saran pengembangan untuk
-                membantu kami menjaga standar kurasi Archterior.
+                membantu kami menjaga standar pemilihan desainer Archterior.
               </p>
             </div>
 
@@ -1056,7 +1056,7 @@ export default function ConsultationPage({
                     className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C6244]"
                   />
                   <span>
-                    Tindak lanjut objektif bersama tim kurator dan prinsipal
+                    Tindak lanjut objektif bersama Tim Archterior dan desainer
                     terkait sesuai dokumentasi proyek.
                   </span>
                 </li>
@@ -1183,7 +1183,7 @@ export default function ConsultationPage({
           <div className="relative mt-8 h-[320px] w-full overflow-hidden rounded-2xl border border-[#DFDBD4] bg-[#F5EFE6] md:h-[420px]">
             <iframe
               title="Peta Lokasi Kantor Archterior Surakarta"
-              src="https://maps.google.com/maps?q=Jl.%20Slamet%20Riyadi%20No.%20248%2C%20Sriwedari%2C%20Laweyan%2C%20Surakarta&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Jl.%20Slamet%20Riyadi%20No.%20248%2C%20Sriwedari%2C%20Laweyan%2C%20Surakarta%2C%20Jawa%20Tengah&t=&z=16&ie=UTF8&iwloc=&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-full w-full border-0 [filter:grayscale(100%)_sepia(24%)_contrast(92%)_brightness(104%)_saturate(65%)]"

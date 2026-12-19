@@ -225,7 +225,7 @@ export default function Header({
                 </p>
                 <p className="mt-1 font-sans text-[13px] leading-relaxed text-[#635F5A]">
                   Sampaikan kendala layanan, evaluasi desain, atau saran untuk
-                  tim kurator Archterior.
+                  Tim Archterior.
                 </p>
                 <button
                   type="button"

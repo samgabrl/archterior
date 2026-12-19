@@ -21,9 +21,9 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
   {
     id: 'tahap-1',
     badge: 'Tahap 1',
-    title: 'Bandingkan Gaya & Prinsipal',
+    title: 'Bandingkan Gaya & Desainer',
     description:
-      'Jelajahi 9 prinsipal dari gaya Mid-Century, Neo-Classic, dan Tropical Minimalist. Masukkan pilihan Anda ke daftar Bandingkan untuk melihat estimasi proyek dan fee desainnya sekaligus.',
+      'Jelajahi 9 interior desainer dari gaya Mid-Century, Neo-Classic, dan Tropical Minimalist. Masukkan pilihan Anda ke daftar Bandingkan untuk melihat estimasi proyek dan fee desainnya sekaligus.',
     image: '/assets/aistudio/image_9345ed63.png',
     alt: 'Ilustrasi klien di depan laptop membandingkan tiga denah ruang',
   },
@@ -32,7 +32,7 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
     badge: 'Tahap 2',
     title: 'Isi Brief Properti & Budget',
     description:
-      'Lengkapi luas tanah, luas bangunan, fasilitas yang dibutuhkan, serta kisaran anggaran Anda. Satu formulir brief langsung dikirim ke kurator Archterior lewat WhatsApp.',
+      'Lengkapi luas tanah, luas bangunan, fasilitas yang dibutuhkan, serta kisaran anggaran Anda. Satu formulir brief langsung dikirim ke Tim Archterior lewat WhatsApp.',
     image: '/assets/aistudio/image_9fa753c8.png',
     alt: 'Ilustrasi klien mengisi lembar checklist brief dan denah rumah dengan pena',
   },
@@ -41,7 +41,7 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
     badge: 'Tahap 3',
     title: 'Sesi Perkenalan dengan Studio',
     description:
-      'Kurator kami mengecek ketersediaan jadwal dan ruang lingkup proyek, lalu menjadwalkan pertemuan awal langsung dengan prinsipal pilihan Anda tanpa biaya pencocokan.',
+      'Tim Archterior mengecek ketersediaan jadwal dan ruang lingkup proyek, lalu menjadwalkan pertemuan awal langsung dengan desainer pilihan Anda tanpa biaya rekomendasi.',
     image: '/assets/aistudio/image_d2cbc8d8.png',
     alt: 'Ilustrasi arsitek dan klien berdiskusi melihat buku portofolio dan denah ruang',
   },
@@ -131,7 +131,7 @@ export default function StudioSections({
   return (
     <>
       {/* ====================================================================
-          SEKSI 01: PRINSIPAL DESAINER TERKURASI (6-Card Staggered Bento Grid)
+          SEKSI 01: INTERIOR DESAINER PILIHAN (6-Card Staggered Bento Grid)
       ==================================================================== */}
       <section
         id="featured-designers"
@@ -293,7 +293,7 @@ export default function StudioSections({
       </section>
 
       {/* ====================================================================
-          SEKSI 03: KURATOR INDEPENDEN (Home About Teaser)
+          SEKSI 03: PLATFORM REKOMENDASI INDEPENDEN (Home About Teaser)
       ==================================================================== */}
       <HomeAboutTeaser onLearnMore={onViewAbout} />
     </>

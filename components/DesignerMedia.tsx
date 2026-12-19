@@ -15,7 +15,7 @@ interface DesignerAvatarProps {
 }
 
 /**
- * Circular portrait avatar for curated principals.
+ * Circular portrait avatar for selected designers.
  * Falls back gracefully to a single clean monogram inside the circle
  * whenever the local portrait asset has not been uploaded yet.
  */

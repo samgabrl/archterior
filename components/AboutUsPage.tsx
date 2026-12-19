@@ -1562,7 +1562,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
       </section>
 
       {/* ====================================================================
-          SECTION 4: STANDAR KURASI (Hairline-Divided Highlights)
+          SECTION 4: STANDAR PEMILIHAN DESAINER (Hairline-Divided Highlights)
       ==================================================================== */}
       <section className="w-full border-t border-[#E5E1DA] bg-[#F2EFEA] py-20 sm:py-24 lg:py-32">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">

@@ -12,13 +12,13 @@ interface HomeAboutTeaserProps {
 const PLATFORM_HIGHLIGHTS = [
   {
     value: '9',
-    label: 'Prinsipal Terkurasi',
+    label: 'Interior Desainer Pilihan',
     subtext: 'Seleksi ketat berdasarkan karya terbangun & karakter gaya',
   },
   {
     value: '0%',
-    label: 'Biaya Pencocokan Awal',
-    subtext: 'Kurasi brief & sesi Discovery Call gratis bagi klien',
+    label: 'Biaya Rekomendasi Awal',
+    subtext: 'Seleksi brief & sesi Konsultasi Awal gratis bagi klien',
   },
   {
     value: '100%',
@@ -78,8 +78,9 @@ export default function HomeAboutTeaser({
           <p className="mb-10 max-w-2xl font-sans text-[16px] leading-relaxed text-[#635F5A]">
             Mencari desainer interior yang tepat sering kali memakan waktu
             berbulan-bulan dan berisiko tidak cocok secara estetika maupun
-            skala biaya. Sebagai platform kurasi pihak ketiga yang netral,
-            Archterior memetakan kekuatan spesifik tiap prinsipal sehingga Anda
+            skala biaya. Sebagai platform pencarian dan rekomendasi desainer
+            interior yang netral,
+            Archterior memetakan kekuatan spesifik tiap desainer sehingga Anda
             langsung terhubung dengan studio yang benar-benar selaras dengan
             visi ruang dan anggaran proyek Anda.
           </p>

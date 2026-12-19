@@ -3,6 +3,7 @@
 import { ArrowRight } from 'lucide-react';
 import DesignerCard from '@/components/DesignerCard';
 import HomeAboutTeaser from '@/components/HomeAboutTeaser';
+import type { DesignStyleId } from '@/components/PortfolioPage';
 import {
   DESIGNERS,
   MATCHMAKING_STEPS,
@@ -10,11 +11,10 @@ import {
 } from '@/src/data/designers';
 
 interface StudioSectionsProps {
-  onSelectDesigner: (designer: Designer) => void;
+  onSelectStyleCategory: (styleId: DesignStyleId) => void;
   onViewDirectory: () => void;
   onViewHowItWorks: () => void;
   onViewAbout: () => void;
-  onStartConsultation: () => void;
 }
 
 const findDesigner = (prefix: string): Designer =>
@@ -24,46 +24,61 @@ const findDesigner = (prefix: string): Designer =>
  * 3 staggered columns of 6 featured principals (Agatha, Roland, Eko, Santi, Denny, Shirley).
  * Alternating short (260px) and tall (400px) cards keep all 3 columns flush top and bottom.
  */
-const FEATURED_BENTO_COLUMNS: { designer: Designer; heightClass: string }[][] =
+const FEATURED_BENTO_COLUMNS: {
+  designer: Designer;
+  heightClass: string;
+  styleId: DesignStyleId;
+  styleLabel: string;
+}[][] = [
   [
-    [
-      {
-        designer: findDesigner('agatha'),
-        heightClass: 'h-[260px]',
-      },
-      {
-        designer: findDesigner('santi'),
-        heightClass: 'h-[400px]',
-      },
-    ],
-    [
-      {
-        designer: findDesigner('roland'),
-        heightClass: 'h-[400px]',
-      },
-      {
-        designer: findDesigner('denny'),
-        heightClass: 'h-[260px]',
-      },
-    ],
-    [
-      {
-        designer: findDesigner('eko'),
-        heightClass: 'h-[260px]',
-      },
-      {
-        designer: findDesigner('shirley'),
-        heightClass: 'h-[400px]',
-      },
-    ],
-  ];
+    {
+      designer: findDesigner('agatha'),
+      heightClass: 'h-[260px]',
+      styleId: 'mid-century-contemporary',
+      styleLabel: 'Mid-Century & Contemporary',
+    },
+    {
+      designer: findDesigner('santi'),
+      heightClass: 'h-[400px]',
+      styleId: 'mid-century-contemporary',
+      styleLabel: 'Mid-Century & Contemporary',
+    },
+  ],
+  [
+    {
+      designer: findDesigner('roland'),
+      heightClass: 'h-[400px]',
+      styleId: 'neo-classic',
+      styleLabel: 'Neo-Classic',
+    },
+    {
+      designer: findDesigner('denny'),
+      heightClass: 'h-[260px]',
+      styleId: 'tropical-minimalist',
+      styleLabel: 'Tropical Minimalist',
+    },
+  ],
+  [
+    {
+      designer: findDesigner('eko'),
+      heightClass: 'h-[260px]',
+      styleId: 'tropical-minimalist',
+      styleLabel: 'Tropical Minimalist',
+    },
+    {
+      designer: findDesigner('shirley'),
+      heightClass: 'h-[400px]',
+      styleId: 'neo-classic',
+      styleLabel: 'Neo-Classic',
+    },
+  ],
+];
 
 export default function StudioSections({
-  onSelectDesigner,
+  onSelectStyleCategory,
   onViewDirectory,
   onViewHowItWorks,
   onViewAbout,
-  onStartConsultation,
 }: StudioSectionsProps) {
   return (
     <>
@@ -105,11 +120,13 @@ export default function StudioSections({
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {FEATURED_BENTO_COLUMNS.map((column, colIdx) => (
               <div key={colIdx} className="flex flex-col gap-5">
-                {column.map(({ designer, heightClass }) => (
+                {column.map(({ designer, heightClass, styleId, styleLabel }) => (
                   <DesignerCard
                     key={designer.id}
                     designer={designer}
-                    onSelect={onSelectDesigner}
+                    onSelect={() => onSelectStyleCategory(styleId)}
+                    onClickAction={() => onSelectStyleCategory(styleId)}
+                    styleLabel={styleLabel}
                     variant="bento"
                     sizeClass={heightClass}
                     imageSizes="(max-width: 768px) 100vw, 33vw"
@@ -179,41 +196,6 @@ export default function StudioSections({
           SEKSI 03: KURATOR INDEPENDEN (Home About Teaser)
       ==================================================================== */}
       <HomeAboutTeaser onLearnMore={onViewAbout} />
-
-      {/* ====================================================================
-          SEKSI 04: BOTTOM CTA BANNER (Matte Charcoal Rounded Card)
-      ==================================================================== */}
-      <section id="cta-pencocokan" className="bg-[#F2EFEA] pb-20 sm:pb-24">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
-          <div className="relative overflow-hidden rounded-3xl bg-[#1A1816] px-7 py-12 text-[#FAF8F5] sm:px-12 md:py-16 lg:px-16">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-15"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%)',
-              }}
-            />
-
-            <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-10">
-              <div className="max-w-2xl">
-                <h2 className="font-serif text-[34px] leading-[1.14] text-[#FAF8F5] text-balance sm:text-[42px] lg:text-[44px]">
-                  Punya Kendala atau Saran Layanan?
-                </h2>
-              </div>
-
-              <button
-                type="button"
-                onClick={onStartConsultation}
-                className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
-              >
-                <span>Pengaduan &amp; Saran</span>
-                <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

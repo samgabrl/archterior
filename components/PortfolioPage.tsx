@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -23,9 +24,10 @@ interface PortfolioPageProps {
   onNavigate: (page: PageId) => void;
   onSelectDesigner: (designer: Designer) => void;
   onOpenGallery: (designer: Designer) => void;
+  initialCategory?: DesignStyleId | 'all' | null;
 }
 
-type DesignStyleId =
+export type DesignStyleId =
   | 'neo-classic'
   | 'tropical-minimalist'
   | 'mid-century-contemporary';
@@ -158,10 +160,24 @@ export default function PortfolioPage({
   onNavigate,
   onSelectDesigner,
   onOpenGallery,
+  initialCategory = null,
 }: PortfolioPageProps) {
-  const [activeCategory, setActiveCategory] = useState<ActiveCategory>(null);
+  const [activeCategory, setActiveCategory] = useState<ActiveCategory>(
+    initialCategory ?? null
+  );
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
   const directorySectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!initialCategory) return;
+    const timer = window.setTimeout(() => {
+      directorySectionRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }, 340);
+    return () => window.clearTimeout(timer);
+  }, [initialCategory]);
 
   const compareRawSnapshot = useSyncExternalStore(
     subscribeCompareStorage,

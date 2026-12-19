@@ -6,7 +6,7 @@ import Header, { type PageId } from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import HomeAboutIntroSection from '@/components/HomeAboutIntroSection';
 import StudioSections from '@/components/StudioSections';
-import PortfolioPage from '@/components/PortfolioPage';
+import PortfolioPage, { type DesignStyleId } from '@/components/PortfolioPage';
 import ServicesPage from '@/components/ServicesPage';
 import AboutUsPage from '@/components/AboutUsPage';
 import ConsultationPage from '@/components/ConsultationPage';
@@ -48,6 +48,8 @@ export default function ArchteriorExperience() {
   );
   const [galleryDesigner, setGalleryDesigner] = useState<Designer | null>(null);
   const [briefDesigner, setBriefDesigner] = useState<Designer | null>(null);
+  const [initialStyleCategory, setInitialStyleCategory] =
+    useState<DesignStyleId | null>(null);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -77,6 +79,7 @@ export default function ArchteriorExperience() {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
     setBriefDesigner(null);
+    setInitialStyleCategory(null);
     setCurrentPage(page);
     if (typeof window !== 'undefined') {
       const nextHash = PAGE_TO_HASH[page];
@@ -87,6 +90,20 @@ export default function ArchteriorExperience() {
     }
   };
 
+  const handleSelectStyleCategory = (styleId: DesignStyleId) => {
+    setSelectedDesigner(null);
+    setGalleryDesigner(null);
+    setBriefDesigner(null);
+    setInitialStyleCategory(styleId);
+    setCurrentPage('designer');
+    if (typeof window !== 'undefined') {
+      const nextHash = PAGE_TO_HASH.designer;
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, '', nextHash);
+      }
+    }
+  };
+
   const handleOpenDesignerBrief = (designer: Designer) => {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
@@ -94,9 +111,7 @@ export default function ArchteriorExperience() {
   };
 
   const isLightHeader =
-    currentPage === 'home' ||
-    currentPage === 'about' ||
-    currentPage === 'contact';
+    currentPage === 'about' || currentPage === 'contact';
 
   return (
     <div
@@ -114,7 +129,8 @@ export default function ArchteriorExperience() {
         <AnimatePresence mode="wait">
           {currentPage === 'designer' ? (
             <PortfolioPage
-              key="designer-page"
+              key={`designer-page-${initialStyleCategory ?? 'overview'}`}
+              initialCategory={initialStyleCategory}
               onNavigate={handleNavigate}
               onSelectDesigner={(designer) => setSelectedDesigner(designer)}
               onOpenGallery={(designer) => setGalleryDesigner(designer)}
@@ -145,11 +161,10 @@ export default function ArchteriorExperience() {
               />
 
               <StudioSections
-                onSelectDesigner={(designer) => setSelectedDesigner(designer)}
+                onSelectStyleCategory={handleSelectStyleCategory}
                 onViewDirectory={() => handleNavigate('designer')}
                 onViewHowItWorks={() => handleNavigate('services')}
                 onViewAbout={() => handleNavigate('about')}
-                onStartConsultation={() => handleNavigate('contact')}
               />
             </motion.div>
           )}

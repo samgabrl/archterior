@@ -92,10 +92,10 @@ export default function Footer({ onNavigate }: FooterProps) {
             <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
               Contact
             </h3>
-            <ul className="mt-5 space-y-3.5 font-sans text-[13.5px] font-normal leading-relaxed text-[#A6A19C]">
+            <ul className="mt-5 space-y-3.5 font-sans text-[13.5px] font-normal leading-relaxed text-[#E8E3DC]">
               <li className="flex items-start gap-2.5">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#A6A19C]"
+                  className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#D6B499]"
                   aria-hidden="true"
                 />
                 <span>
@@ -104,7 +104,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail
-                  className="h-4 w-4 shrink-0 stroke-[1.5] text-[#A6A19C]"
+                  className="h-4 w-4 shrink-0 stroke-[1.5] text-[#D6B499]"
                   aria-hidden="true"
                 />
                 <a
@@ -116,7 +116,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone
-                  className="h-4 w-4 shrink-0 stroke-[1.5] text-[#A6A19C]"
+                  className="h-4 w-4 shrink-0 stroke-[1.5] text-[#D6B499]"
                   aria-hidden="true"
                 />
                 <a
@@ -142,7 +142,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(item.target)}
-                    className="cursor-pointer text-left text-[#A6A19C] transition-colors duration-200 hover:text-[#FFFFFF] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
+                    className="cursor-pointer text-left text-[#E8E3DC] transition-colors duration-200 hover:text-[#D6B499] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
                   >
                     {item.label}
                   </button>
@@ -165,7 +165,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault();
                       onNavigate(link.target);
                     }}
-                    className="text-[#A6A19C] transition-colors duration-200 hover:text-[#FFFFFF] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
+                    className="text-[#FAF8F5] transition-colors duration-200 hover:text-[#D6B499] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
                   >
                     {link.label}
                   </a>
@@ -179,7 +179,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
               News Letter
             </h3>
-            <p className="mt-5 font-sans text-[13.5px] leading-relaxed text-[#A6A19C]">
+            <p className="mt-5 font-sans text-[13.5px] leading-relaxed text-[#D4CFC7]">
               Tetap terinspirasi dengan tren interior dan kurasi desain terbaru.
             </p>
 
@@ -188,7 +188,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               noValidate
               className="mt-5"
             >
-              <div className="flex items-center rounded-full border border-white/20 bg-transparent p-1.5 pl-4 transition-colors focus-within:border-white/45">
+              <div className="flex items-center rounded-full border border-white/25 bg-transparent p-1.5 pl-4 transition-colors focus-within:border-white/60">
                 <label htmlFor="footer-newsletter-email" className="sr-only">
                   Email untuk newsletter Archterior
                 </label>
@@ -201,7 +201,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                     if (emailError) setEmailError(null);
                   }}
                   placeholder="Enter your email"
-                  className="min-w-0 flex-1 bg-transparent font-sans text-[13px] text-[#FFFFFF] placeholder:text-[#A6A19C] focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent font-sans text-[13px] text-[#FFFFFF] placeholder:text-[#C4BEB6] focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -265,7 +265,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div className="mt-6 border-t border-white/[0.12] pt-4">
-              <p className="font-sans text-[12.5px] text-[#A6A19C]">
+              <p className="font-sans text-[12.5px] text-[#D4CFC7]">
                 © 2026 Archterior. All Rights Reserved.
               </p>
             </div>

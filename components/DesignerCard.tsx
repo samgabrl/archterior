@@ -11,6 +11,8 @@ interface DesignerCardProps {
   designer: Designer;
   onSelect: (designer: Designer) => void;
   onOpenGallery?: (designer: Designer) => void;
+  onClickAction?: () => void;
+  styleLabel?: string;
   isCompared?: boolean;
   onToggleCompare?: (designer: Designer) => void;
   variant?: 'directory' | 'bento';
@@ -22,6 +24,8 @@ export default function DesignerCard({
   designer,
   onSelect,
   onOpenGallery,
+  onClickAction,
+  styleLabel,
   isCompared = false,
   onToggleCompare,
   variant = 'directory',
@@ -32,23 +36,55 @@ export default function DesignerCard({
   const coverImage = coverProject?.imageUrl ?? designer.portfolioImages[0] ?? '';
 
   if (variant === 'bento') {
+    const handleClick = onClickAction ?? (() => onSelect(designer));
+    const accessibleLabel = styleLabel
+      ? `Lihat desainer gaya ${styleLabel}`
+      : `Lihat profil dan portofolio ${designer.name} dari ${designer.studio}`;
+
     return (
       <button
         type="button"
-        onClick={() => onSelect(designer)}
-        aria-label={`Lihat profil dan portofolio ${designer.name} dari ${designer.studio}`}
+        onClick={handleClick}
+        aria-label={accessibleLabel}
         className={`group relative block w-full ${sizeClass} cursor-pointer overflow-hidden rounded-[20px] bg-[#1A1816] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]`}
       >
         <DesignerPortfolioImage
           src={coverImage}
-          alt={`Karya desain interior ${designer.name} — ${designer.studio}`}
+          alt={
+            styleLabel
+              ? `Inspirasi interior gaya ${styleLabel}`
+              : `Karya desain interior ${designer.name} — ${designer.studio}`
+          }
           sizes={imageSizes}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
+        {styleLabel && (
+          <>
+            {/* Mobile Compact Category Badge (No Hover Devices) */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#1A1816]/65 via-[#1A1816]/25 to-transparent p-4 pr-16 md:hidden">
+              <span className="inline-block rounded-full bg-[#1A1816]/75 px-3 py-1 font-sans text-[12px] font-medium leading-tight text-[#FAF8F5] backdrop-blur-[2px]">
+                {styleLabel}
+              </span>
+            </div>
+
+            {/* Desktop Hover Dark Bottom Gradient & Category Prompt */}
+            <div className="pointer-events-none absolute inset-0 z-10 hidden items-end bg-gradient-to-t from-[#1A1816]/80 via-[#1A1816]/30 to-transparent p-5 pr-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:flex">
+              <div className="translate-y-2 transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">
+                <p className="font-serif text-[20px] leading-snug text-[#FFFFFF]">
+                  {styleLabel}
+                </p>
+                <p className="mt-0.5 font-sans text-[12.5px] font-medium text-[#F2EFEA]/90">
+                  Lihat Desainer Gaya Ini
+                </p>
+              </div>
+            </div>
+          </>
+        )}
+
         <span
           aria-hidden="true"
-          className="absolute bottom-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1816]/10 bg-[#FFFFFF] text-[#1A1816] shadow-[0_4px_14px_rgba(26,24,22,0.18)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#EAE6DF] md:bottom-5 md:right-5"
+          className="absolute bottom-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1816]/10 bg-[#FFFFFF] text-[#1A1816] shadow-[0_4px_14px_rgba(26,24,22,0.18)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#EAE6DF] md:bottom-5 md:right-5"
         >
           <ArrowUpRight className="h-4 w-4 stroke-[1.8]" />
         </span>

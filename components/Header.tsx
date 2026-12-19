@@ -48,15 +48,13 @@ export default function Header({
     onNavigate(page);
   };
 
-  const headerBarClasses = isLight
-    ? isScrolled
-      ? 'bg-[#FAF8F5]/92 backdrop-blur-md border-b border-[#E5E1DA] py-3.5 shadow-[0_6px_24px_rgba(26,24,22,0.04)]'
-      : 'bg-transparent py-5 sm:py-6'
-    : isScrolled
-      ? 'bg-[#1A1816]/95 backdrop-blur-md border-b border-white/[0.12] py-3.5 shadow-[0_8px_28px_rgba(0,0,0,0.22)]'
-      : 'bg-transparent py-5 sm:py-6';
+  const useLightText = !isLight && !isScrolled;
 
-  const isContactActive = activeSection === 'contact';
+  const headerBarClasses = isScrolled
+    ? 'bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E5E1DA] py-3.5 shadow-[0_6px_24px_rgba(26,24,22,0.05)]'
+    : useLightText
+      ? 'bg-gradient-to-b from-black/55 via-black/25 to-transparent py-5 sm:py-6'
+      : 'bg-transparent py-5 sm:py-6';
 
   return (
     <>
@@ -72,9 +70,9 @@ export default function Header({
               aria-label="Buka menu navigasi"
               aria-expanded={mobileMenuOpen}
               className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 lg:hidden ${
-                isLight
-                  ? 'border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:ring-[#1A1816]'
-                  : 'border-white/25 bg-[#1A1816]/45 text-[#FFFFFF] hover:border-[#FFFFFF] hover:bg-white/10 focus-visible:ring-[#FFFFFF]'
+                useLightText
+                  ? 'border-white/35 bg-black/35 text-[#FFFFFF] backdrop-blur-xs hover:border-[#FFFFFF] hover:bg-white/15 focus-visible:ring-[#FFFFFF]'
+                  : 'border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:ring-[#1A1816]'
               }`}
             >
               <Menu className="h-[18px] w-[18px] stroke-[1.75]" />
@@ -95,13 +93,13 @@ export default function Header({
                       handleLinkClick(link.id);
                     }}
                     className={`relative shrink-0 whitespace-nowrap py-1 font-sans text-[13px] tracking-[0.015em] transition-colors duration-200 focus-visible:outline-none focus-visible:underline xl:text-[13.5px] ${
-                      isLight
+                      useLightText
                         ? isActive
-                          ? 'font-medium text-[#1A1816]'
-                          : 'text-[#635F5A] hover:text-[#1A1816]'
-                        : isActive
                           ? 'font-medium text-[#FFFFFF]'
-                          : 'text-[#D4D0CA] hover:text-[#FFFFFF]'
+                          : 'text-[#F2EFEA]/90 hover:text-[#FFFFFF]'
+                        : isActive
+                          ? 'font-medium text-[#1A1816]'
+                          : 'text-[#5C5752] hover:text-[#1A1816]'
                     }`}
                   >
                     {link.label}
@@ -114,7 +112,7 @@ export default function Header({
                           damping: 34,
                         }}
                         className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] ${
-                          isLight ? 'bg-[#1A1816]' : 'bg-[#FFFFFF]'
+                          useLightText ? 'bg-[#FFFFFF]' : 'bg-[#1A1816]'
                         }`}
                       />
                     )}
@@ -134,32 +132,24 @@ export default function Header({
               }}
               aria-label="Archterior — Kembali ke Beranda"
               className={`shrink-0 rounded-sm px-1 py-1 transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${
-                isLight
-                  ? 'focus-visible:ring-[#1A1816] focus-visible:ring-offset-[#FAF8F5]'
-                  : 'focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
+                useLightText
+                  ? 'focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
+                  : 'focus-visible:ring-[#1A1816] focus-visible:ring-offset-[#FAF8F5]'
               }`}
             >
-              <ArchteriorLogo variant={isLight ? 'dark' : 'light'} size="md" />
+              <ArchteriorLogo
+                variant={useLightText ? 'light' : 'dark'}
+                size="md"
+              />
             </a>
           </div>
 
-          {/* Right Column: Pengaduan & Saran Pill Button */}
+          {/* Right Column: Balanced Spacer to keep Archterior logo centered */}
           <div className="flex items-center justify-end">
-            <button
-              type="button"
-              onClick={() => handleLinkClick('contact')}
-              className={`inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 font-sans text-[12px] font-medium tracking-[0.015em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:px-5 sm:py-2.5 sm:text-[13px] ${
-                isLight
-                  ? isContactActive
-                    ? 'border border-[#1A1816] bg-[#1A1816] text-[#FFFFFF] focus-visible:ring-[#1A1816] focus-visible:ring-offset-[#FAF8F5]'
-                    : 'border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:ring-[#1A1816] focus-visible:ring-offset-[#FAF8F5]'
-                  : isContactActive
-                    ? 'border border-[#FFFFFF] bg-[#FFFFFF] text-[#1A1816] focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
-                    : 'border border-white/25 bg-[#FFFFFF] text-[#1A1816] hover:bg-[#EAE6DF] focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
-              }`}
-            >
-              Pengaduan &amp; Saran
-            </button>
+            <div
+              aria-hidden="true"
+              className="h-10 w-10 shrink-0 lg:h-auto lg:w-auto"
+            />
           </div>
         </div>
       </header>

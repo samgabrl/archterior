@@ -23,16 +23,16 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
     badge: 'Tahap 1',
     title: 'Bandingkan Gaya & Desainer',
     description:
-      'Jelajahi 9 interior desainer dari gaya Mid-Century, Neo-Classic, dan Tropical Minimalist. Masukkan pilihan Anda ke daftar Bandingkan untuk melihat estimasi proyek dan fee desainnya sekaligus.',
+      'Jelajahi 9 interior desainer dari gaya Mid-Century, Neo-Classic, dan Tropical Minimalist. Masukkan pilihan Anda ke daftar Bandingkan untuk melihat estimasi proyek dan biaya desainnya sekaligus.',
     image: '/assets/aistudio/image_9345ed63.png',
     alt: 'Ilustrasi klien di depan laptop membandingkan tiga denah ruang',
   },
   {
     id: 'tahap-2',
     badge: 'Tahap 2',
-    title: 'Isi Brief Properti & Budget',
+    title: 'Isi Rincian Properti & Anggaran',
     description:
-      'Lengkapi luas tanah, luas bangunan, fasilitas yang dibutuhkan, serta kisaran anggaran Anda. Satu formulir brief langsung dikirim ke Tim Archterior lewat WhatsApp.',
+      'Lengkapi luas tanah, luas bangunan, fasilitas yang dibutuhkan, serta kisaran anggaran Anda. Satu formulir rincian proyek langsung dikirim ke Tim Archterior lewat WhatsApp.',
     image: '/assets/aistudio/image_9fa753c8.png',
     alt: 'Ilustrasi klien mengisi lembar checklist brief dan denah rumah dengan pena',
   },
@@ -50,9 +50,9 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
     badge: 'Tahap 4',
     title: 'Lanjut ke Proposal & Kontrak',
     description:
-      'Setelah menemukan arsitek yang cocok, Anda langsung menerima penawaran resmi, gambar kerja blueprint, dan jadwal eksekusi dari studio terpilih.',
+      'Setelah menemukan arsitek yang cocok, Anda langsung menerima penawaran resmi, gambar kerja teknis, dan jadwal eksekusi dari studio terpilih.',
     image: '/assets/aistudio/image_8a4d7595.png',
-    alt: 'Ilustrasi arsitek membawa tabung blueprint dan klien memegang dokumen berjabat tangan',
+    alt: 'Ilustrasi arsitek membawa tabung gambar kerja dan klien memegang dokumen berjabat tangan',
   },
 ];
 
@@ -157,7 +157,7 @@ export default function StudioSections({
               onClick={onViewDirectory}
               className="group inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-sm font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]"
             >
-              <span>View All</span>
+              <span>Lihat Semua</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
           </div>

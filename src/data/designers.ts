@@ -666,12 +666,12 @@ export function getDesignerInitials(name: string): string {
 export const MATCHMAKING_STEPS: MatchmakingStep[] = [
   {
     number: '01',
-    title: 'Kirim Brief & Budget',
+    title: 'Kirim Rincian & Anggaran',
     shortDescription:
       'Sampaikan jenis properti, lokasi, gaya impian, serta kisaran anggaran proyek Anda.',
     detailedDescription:
-      'Anda mengisi formulir brief terstruktur mencakup tipe properti, lokasi, luas perkiraan, referensi karakter visual, dan rentang investasi proyek. Tim Archterior memastikan informasi ini siap dievaluasi secara objektif.',
-    deliverable: 'Ringkasan Project Brief & Parameter Anggaran',
+      'Anda mengisi formulir rincian proyek terstruktur mencakup tipe properti, lokasi, luas perkiraan, referensi karakter visual, dan rentang investasi proyek. Tim Archterior memastikan informasi ini siap dievaluasi secara objektif.',
+    deliverable: 'Ringkasan Kebutuhan Proyek & Batas Anggaran',
   },
   {
     number: '02',
@@ -680,7 +680,7 @@ export const MATCHMAKING_STEPS: MatchmakingStep[] = [
       'Tim Archterior mencocokkan kebutuhan Anda dengan 2–3 interior desainer yang paling selaras secara gaya dan kapasitas anggaran.',
     detailedDescription:
       'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 9 interior desainer pilihan berdasarkan spesialisasi tipologi ruang, gaya desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
-    deliverable: 'Shortlist 2–3 Desainer Beserta Perbandingan Estimasi Fee',
+    deliverable: 'Daftar 2-3 Desainer Pilihan Beserta Perbandingan Biaya Jasa',
   },
   {
     number: '03',
@@ -750,7 +750,7 @@ export const MATCHMAKING_FAQS: FaqItem[] = [
     question:
       'Bagaimana jika saya belum yakin memilih satu arsitek tertentu?',
     answer:
-      'Anda cukup membuka halaman Gaya Desain untuk membandingkan beberapa desainer sekaligus, lalu menekan tombol Ajukan Brief. Tim Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2-3 rekomendasi desainer terbaik.',
+      'Anda cukup membuka halaman Gaya Desain untuk membandingkan beberapa desainer sekaligus, lalu menekan tombol Ajukan Proyek. Tim Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2-3 rekomendasi desainer terbaik.',
   },
 ];
 

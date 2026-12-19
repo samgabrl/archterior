@@ -18,12 +18,12 @@ const PLATFORM_HIGHLIGHTS = [
   {
     value: '0%',
     label: 'Biaya Rekomendasi Awal',
-    subtext: 'Seleksi brief & sesi Konsultasi Awal gratis bagi klien',
+    subtext: 'Seleksi rincian proyek & sesi Konsultasi Awal gratis bagi klien',
   },
   {
     value: '100%',
     label: 'Transparansi Estimasi',
-    subtext: 'Skala budget proyek & fee studio terbuka sebelum kontak',
+    subtext: 'Kisaran anggaran proyek & biaya studio terbuka sebelum kontak',
   },
 ] as const;
 

@@ -158,7 +158,7 @@ export default function HomeAboutIntroSection({
             onClick={onMoreAboutUs}
             className="group mt-9 inline-flex cursor-pointer items-center gap-2 whitespace-nowrap border-b border-[#1A1816]/45 pb-1 font-sans text-[14.5px] font-medium tracking-[0.02em] text-[#1A1816] transition-colors duration-200 hover:border-[#1A1816] hover:text-[#635F5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF8F5]"
           >
-            <span>More About Us</span>
+            <span>Selengkapnya Tentang Kami</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </button>
         </motion.div>

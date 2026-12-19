@@ -44,7 +44,7 @@ const TOPIC_OPTIONS: Record<ReportType, readonly string[]> = {
   'Pengaduan Layanan': [
     'Pelayanan Tim Archterior / Admin',
     'Sikap & Komunikasi Arsitek',
-    'Kualitas Blueprint / Gambar Kerja',
+    'Kualitas Gambar Kerja Teknis',
     'Ketepatan Waktu & Jadwal',
     'Kesesuaian Estimasi Biaya',
     'Kendala Teknis Website',
@@ -438,7 +438,7 @@ export default function ConsultationPage({
               </h1>
               <p className="mt-4 max-w-xl font-sans text-[15px] leading-relaxed text-[#5C5752] sm:text-[15.5px]">
                 Sampaikan kendala layanan, evaluasi kualitas desain maupun
-                blueprint, sikap arsitek, serta saran pengembangan untuk
+                gambar kerja, sikap arsitek, serta saran pengembangan untuk
                 membantu kami menjaga standar pemilihan desainer Archterior.
               </p>
             </div>
@@ -488,8 +488,8 @@ export default function ConsultationPage({
                   </h2>
                   <p className="mt-3 font-sans text-[14.5px] leading-relaxed text-[#5C5752]">
                     Terima kasih, {submittedReport.fullName}. Laporan Anda telah
-                    kami rangkum dan siap diteruskan ke WhatsApp resmi Customer
-                    Care Archterior untuk tindak lanjut dalam 1x24 jam kerja.
+                    kami rangkum dan siap diteruskan ke WhatsApp resmi Layanan
+                    Pelanggan Archterior untuk tindak lanjut dalam 1x24 jam kerja.
                   </p>
 
                   {/* Summary Card */}
@@ -573,7 +573,7 @@ export default function ConsultationPage({
                       rel="noopener noreferrer"
                       className="inline-flex w-full items-center justify-center rounded-full bg-[#1A1816] px-6 py-4 text-center font-sans text-[13.5px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
                     >
-                      Kirim Salinan ke WhatsApp Customer Care
+                      Kirim Salinan ke WhatsApp Tim Archterior
                     </a>
 
                     <button

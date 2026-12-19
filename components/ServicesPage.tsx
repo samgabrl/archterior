@@ -27,9 +27,9 @@ const INTERMEDIARY_BENEFITS = [
   },
   {
     number: '02',
-    title: 'Hindari Ketidakcocokan Budget Sejak Awal',
+    title: 'Hindari Ketidakcocokan Anggaran Sejak Awal',
     description:
-      'Banyak proyek terhenti di tengah jalan karena ekspektasi anggaran tidak sejalan dengan skala kerja studio. Archterior menyelaraskan estimasi total proyek dan fee sejak langkah pertama.',
+      'Banyak proyek terhenti di tengah jalan karena ekspektasi anggaran tidak sejalan dengan skala kerja studio. Archterior menyelaraskan estimasi total proyek dan biaya jasa sejak langkah pertama.',
   },
   {
     number: '03',
@@ -39,9 +39,9 @@ const INTERMEDIARY_BENEFITS = [
   },
   {
     number: '04',
-    title: 'Brief Terstruktur Sebelum Konsultasi Awal',
+    title: 'Rincian Proyek Terstruktur Sebelum Konsultasi Awal',
     description:
-      'Tim kami membantu merapikan kebutuhan properti, preferensi gaya, dan target timeline Anda menjadi ringkasan brief yang jelas agar obrolan awal dengan desainer jadi lebih terarah.',
+      'Tim kami membantu merapikan kebutuhan properti, preferensi gaya, dan target jadwal Anda menjadi ringkasan kebutuhan proyek yang jelas agar obrolan awal dengan desainer jadi lebih terarah.',
   },
 ] as const;
 
@@ -109,7 +109,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             <span aria-hidden="true" className="text-[#A6A19C]/60">
               /
             </span>
-            <span className="text-[#FFFFFF]">OUR SERVICE</span>
+            <span className="text-[#FFFFFF]">OUR SERVICES</span>
           </nav>
 
           <motion.div
@@ -121,7 +121,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
               LAYANAN REKOMENDASI DESAINER
             </p>
             <h1 className="max-w-3xl font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[48px] lg:text-[54px]">
-              Our Service
+              Our Services
             </h1>
             <p className="mt-5 max-w-2xl font-sans text-[15.5px] font-light leading-relaxed text-[#D4D0CA] sm:text-[16px]">
               Proses pemilihan desainer yang dirancang untuk memangkas waktu
@@ -204,7 +204,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             02. EMPAT TAHAP REKOMENDASI
           </p>
           <h2 className="mt-2 max-w-2xl font-serif text-[34px] leading-[1.14] text-[#FFFFFF] text-balance sm:text-[44px]">
-            Dari Brief Ruang Hingga Kesepakatan Studio Terpilih
+            Dari Rincian Ruang Hingga Kesepakatan Studio Terpilih
           </h2>
         </div>
 

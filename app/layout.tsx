@@ -18,18 +18,18 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  title: 'ARCHTERIOR - Interior Designer Selection & Recommendation Indonesia',
+  title: 'ARCHTERIOR - Pemilihan & Rekomendasi Desainer Interior Indonesia',
   description:
     'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 9 interior desainer terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
   openGraph: {
-    title: 'ARCHTERIOR - Interior Designer Selection & Recommendation Indonesia',
+    title: 'ARCHTERIOR - Pemilihan & Rekomendasi Desainer Interior Indonesia',
     description:
       'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 9 interior desainer terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ARCHTERIOR - Interior Designer Selection & Recommendation Indonesia',
+    title: 'ARCHTERIOR - Pemilihan & Rekomendasi Desainer Interior Indonesia',
     description:
       'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 9 interior desainer terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
   },

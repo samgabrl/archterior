@@ -385,7 +385,7 @@ function DesignerModalContent({
             onClick={() => onRequestConsultation(designer)}
             className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1A1816] px-6 py-3.5 font-sans text-[14.5px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
           >
-            <span>Ajukan Brief dengan {designer.name}</span>
+            <span>Ajukan Proyek dengan {designer.name}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>

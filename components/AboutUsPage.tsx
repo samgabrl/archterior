@@ -700,16 +700,16 @@ function StyleBudgetMatchIllustration() {
           strokeLinejoin="round"
         />
         <text
-          x="151"
+          x="149.5"
           y="148"
-          transform="rotate(-5 151 148)"
+          transform="rotate(-5 149.5 148)"
           fill="#1A1816"
-          fontSize="7"
+          fontSize="5.6"
           fontWeight="700"
           fontFamily="sans-serif"
-          letterSpacing="0.04em"
+          letterSpacing="0.02em"
         >
-          BUDGET
+          ANGGARAN
         </text>
         {/* Tiny bar chart */}
         <rect

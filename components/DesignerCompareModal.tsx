@@ -52,12 +52,12 @@ const FACILITY_PRESETS = [
   'Kolam Renang',
   'Taman / Inner Courtyard',
   'Carport / Garasi',
-  'Smart Home',
+  'Rumah Pintar',
   'Dapur Bersih & Kotor',
-  'Ruang Kerja / Home Office',
-  'Walk-in Closet',
+  'Ruang Kerja',
+  'Ruang Ganti',
   'Rooftop / Balkon',
-  'Area Bar / Lounge',
+  'Area Bar / Ruang Santai',
   'Mushola',
   'Kamar ART',
 ] as const;
@@ -219,8 +219,8 @@ function buildBriefWhatsAppUrl(
     'Halo Tim Archterior,',
     '',
     isDirectSingleBrief
-      ? 'Saya ingin mengajukan brief proyek interior untuk desainer pilihan di Archterior dengan rincian sebagai berikut:'
-      : 'Saya ingin mengajukan brief proyek interior berdasarkan hasil perbandingan desainer di Archterior dengan rincian sebagai berikut:',
+      ? 'Saya ingin mengajukan rincian proyek interior untuk desainer pilihan di Archterior dengan rincian sebagai berikut:'
+      : 'Saya ingin mengajukan rincian proyek interior berdasarkan hasil perbandingan desainer di Archterior dengan rincian sebagai berikut:',
     '',
     'DATA PEMOHON & PROYEK',
     `- Nama Lengkap: ${formData.fullName.trim()}`,
@@ -229,8 +229,8 @@ function buildBriefWhatsAppUrl(
     `- Lokasi Proyek / Kota: ${formData.city.trim()}`,
     `- Tipe Properti: ${formData.propertyType}`,
     '',
-    'SPESIFIKASI PROPERTI & BUDGET',
-    `- Estimasi Budget Proyek: ${formattedBudget}`,
+    'SPESIFIKASI PROPERTI & ANGGARAN',
+    `- Estimasi Anggaran Proyek: ${formattedBudget}`,
     `- Luas Tanah: ${formData.landArea.trim()} m²`,
     `- Luas Bangunan: ${formData.buildingArea.trim()} m²`,
     `- Fasilitas yang Diinginkan: ${facilitiesText}`,
@@ -474,7 +474,7 @@ function DesignerCompareOverlay({
       nextErrors.city = 'Lokasi proyek atau kota wajib diisi.';
     }
     if (!formData.budget.trim()) {
-      nextErrors.budget = 'Estimasi budget proyek wajib diisi.';
+      nextErrors.budget = 'Estimasi anggaran proyek wajib diisi.';
     }
     if (!formData.landArea.trim()) {
       nextErrors.landArea = 'Luas tanah wajib diisi.';
@@ -525,7 +525,7 @@ function DesignerCompareOverlay({
       aria-label={
         view === 'compare'
           ? 'Bandingkan Desainer Interior'
-          : 'Formulir Pengajuan Brief'
+          : 'Formulir Pengajuan Proyek'
       }
       className="fixed inset-0 z-[95] overflow-y-auto bg-[#FAF8F5] text-[#1A1816]"
     >
@@ -555,7 +555,7 @@ function DesignerCompareOverlay({
             aria-label={
               view === 'compare'
                 ? 'Tutup halaman Bandingkan'
-                : 'Tutup Formulir Pengajuan Brief'
+                : 'Tutup Formulir Pengajuan Proyek'
             }
             className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
           >
@@ -566,7 +566,7 @@ function DesignerCompareOverlay({
         {/* Centered Editorial Title */}
         <div className="mt-4 border-b border-[#DFDBD4] pb-6 text-center">
           <h2 className="font-serif text-[32px] font-normal leading-tight tracking-[0.02em] text-[#1A1816] sm:text-[40px]">
-            {view === 'compare' ? 'Bandingkan' : 'Formulir Pengajuan Brief'}
+            {view === 'compare' ? 'Bandingkan' : 'Formulir Pengajuan Proyek'}
           </h2>
         </div>
 
@@ -579,7 +579,7 @@ function DesignerCompareOverlay({
             <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C5752]">
               Pilih satu atau lebih desainer interior pada halaman Gaya Desain
               untuk membandingkan karakter ruang, estimasi proyek, dan
-              mengajukan brief sekaligus.
+              mengajukan proyek sekaligus.
             </p>
             <button
               type="button"
@@ -757,11 +757,11 @@ function DesignerCompareOverlay({
                   onClick={handleGoToBrief}
                   className="mt-5 flex w-full cursor-pointer items-center justify-center bg-[#1A1816] px-5 py-3.5 font-sans text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
                 >
-                  AJUKAN BRIEF
+                  AJUKAN PROYEK
                 </button>
 
                 <p className="mt-3 font-sans text-[12px] leading-relaxed text-[#5C5752]">
-                  Pengajuan brief gratis dan tidak mengikat. Tim Archterior
+                  Pengajuan proyek gratis dan tidak mengikat. Tim Archterior
                   akan membantu mencocokkan kebutuhan ruang dan jadwal
                   konsultasi dengan seluruh desainer pilihan Anda.
                 </p>
@@ -781,7 +781,7 @@ function DesignerCompareOverlay({
                     onClick={onResetSelections}
                     className="cursor-pointer text-[#5C5752] underline-offset-4 transition-colors hover:text-[#1A1816] hover:underline focus-visible:outline-none focus-visible:underline"
                   >
-                    Reset Pilihan
+                    Atur Ulang Pilihan
                   </button>
                 </div>
               </div>
@@ -810,7 +810,7 @@ function DesignerCompareOverlay({
                     />
                     <span>
                       Tim Archterior membantu menyaring ketersediaan jadwal dan
-                      kesesuaian budget proyek Anda.
+                      kesesuaian anggaran proyek Anda.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -1070,17 +1070,17 @@ function DesignerCompareOverlay({
               {/* Bagian 2: Spesifikasi Properti & Budget */}
               <section className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
                 <h3 className="font-serif text-[22px] leading-snug text-[#1A1816]">
-                  Spesifikasi Properti &amp; Budget
+                  Spesifikasi Properti &amp; Anggaran
                 </h3>
 
                 <div className="mt-5 space-y-5 font-sans">
-                  {/* Estimasi Budget Proyek */}
+                  {/* Estimasi Anggaran Proyek */}
                   <div>
                     <label
                       htmlFor="brief-budget"
                       className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
                     >
-                      Estimasi Budget Proyek{' '}
+                      Estimasi Anggaran Proyek{' '}
                       <span className="text-[#8C6244]">*</span>
                     </label>
                     <div

@@ -92,7 +92,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           {/* Kolom 1: Contact */}
           <div className="py-9 sm:border-b sm:border-white/[0.12] sm:pr-8 lg:border-b-0 lg:py-11 lg:pr-8">
             <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
-              Contact
+              Kontak
             </h3>
             <ul className="mt-5 space-y-3.5 font-sans text-[13.5px] font-normal leading-relaxed text-[#E8E3DC]">
               <li className="flex items-start gap-2.5">
@@ -137,7 +137,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           {/* Kolom 2: Services */}
           <div className="py-9 sm:border-b sm:border-l sm:border-white/[0.12] sm:pl-8 lg:border-b-0 lg:border-l-0 lg:px-8 lg:py-11">
             <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
-              Services
+              Layanan
             </h3>
             <ul className="mt-5 space-y-3 font-sans text-[13.5px]">
               {FOOTER_SERVICES_LINKS.map((item) => (
@@ -194,7 +194,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             >
               <div className="flex items-center rounded-full border border-white/25 bg-transparent p-1.5 pl-4 transition-colors focus-within:border-white/60">
                 <label htmlFor="footer-newsletter-email" className="sr-only">
-                  Email untuk newsletter Archterior
+                  Email untuk pembaruan Archterior
                 </label>
                 <input
                   id="footer-newsletter-email"
@@ -204,7 +204,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                     setEmail(e.target.value);
                     if (emailError) setEmailError(null);
                   }}
-                  placeholder="Enter your email"
+                  placeholder="Masukkan alamat email Anda"
                   className="min-w-0 flex-1 bg-transparent font-sans text-[13px] text-[#FFFFFF] placeholder:text-[#C4BEB6] focus:outline-none"
                 />
                 <button
@@ -270,7 +270,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
             <div className="mt-6 border-t border-white/[0.12] pt-4">
               <p className="font-sans text-[12.5px] text-[#D4CFC7]">
-                © 2026 Archterior. All Rights Reserved.
+                © 2026 Archterior. Seluruh Hak Cipta Dilindungi.
               </p>
             </div>
           </div>

@@ -10,6 +10,7 @@ import {
 import Image from 'next/image';
 import { motion } from 'motion/react';
 import {
+  ArrowRight,
   Check,
   Clock,
   FileText,
@@ -425,11 +426,11 @@ export default function ConsultationPage({
         </nav>
 
         {/* Main 2-Column Editorial Layout (~45% Left / ~55% Right) */}
-        <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,45%)_minmax(0,55%)] lg:gap-12 xl:gap-16">
+        <div className="mt-8 grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,45%)_minmax(0,55%)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6 xl:gap-x-16">
           {/* ================================================================
-              LEFT COLUMN (~45%): Editorial Intro, Cartoon Illustration & Info
+              1. EDITORIAL INTRO & CARTOON ILLUSTRATION (Desktop: Left Top)
           ================================================================ */}
-          <div className="space-y-6">
+          <div className="space-y-6 lg:col-start-1 lg:row-start-1">
             <div>
               <h1 className="font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#1A1816] sm:text-[46px] xl:text-[50px]">
                 <span className="block font-normal">Layanan Pengaduan</span>
@@ -455,130 +456,15 @@ export default function ConsultationPage({
               />
             </div>
 
-            {/* Box 1: Standar Penanganan Layanan */}
-            <div className="rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-6">
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck
-                  className="h-4 w-4 shrink-0 text-[#8C6244]"
-                  aria-hidden="true"
-                />
-                <h2 className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#1A1816]">
-                  Standar Penanganan Layanan
-                </h2>
-              </div>
-              <ul className="mt-4 space-y-3 font-sans text-[13.5px] leading-relaxed text-[#5C5752]">
-                <li className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C6244]"
-                  />
-                  <span>
-                    Konfirmasi awal maksimal 1x24 jam kerja setelah laporan
-                    diterima oleh tim Customer Care.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C6244]"
-                  />
-                  <span>
-                    Tindak lanjut objektif bersama tim kurator dan prinsipal
-                    terkait sesuai dokumentasi proyek.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C6244]"
-                  />
-                  <span>
-                    Jaminan kerahasiaan data pelapor dan lampiran bukti selama
-                    proses peninjauan berlangsung.
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Box 2: Kontak Customer Care */}
-            <div className="rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-6">
-              <h2 className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#1A1816]">
-                Kontak Customer Care
-              </h2>
-              <ul className="mt-4 space-y-3.5 font-sans text-[13.5px] leading-relaxed text-[#5C5752]">
-                <li className="flex items-start gap-3">
-                  <Phone
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6244]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
-                      WhatsApp Resmi
-                    </p>
-                    <a
-                      href={ARCHTERIOR_WHATSAPP_BASE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[#1A1816] tabular-nums transition-colors hover:text-[#8C6244]"
-                    >
-                      +62 857 1364 7127
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Mail
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6244]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
-                      Email
-                    </p>
-                    <a
-                      href="mailto:archterior.design@gmail.com"
-                      className="font-medium text-[#1A1816] transition-colors hover:text-[#8C6244]"
-                    >
-                      archterior.design@gmail.com
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6244]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
-                      Kantor
-                    </p>
-                    <p className="text-[#1A1816]">
-                      Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta,
-                      Jawa Tengah
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Clock
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6244]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
-                      Jam Operasional
-                    </p>
-                    <p className="text-[#1A1816]">
-                      Senin - Sabtu, 09.00 - 17.00 WIB
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </div>
           </div>
 
           {/* ================================================================
-              RIGHT COLUMN (~55%): Customer Care Form or Ticket Confirmation
+              2. CUSTOMER CARE FORM OR TICKET CONFIRMATION (Desktop: Right Col)
           ================================================================ */}
-          <div ref={formTopRef} className="scroll-mt-28">
+          <div
+            ref={formTopRef}
+            className="scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          >
             {submittedReport ? (
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -1137,7 +1023,185 @@ export default function ConsultationPage({
               </form>
             )}
           </div>
+
+          {/* ================================================================
+              3. INFO BOXES (Mobile: Below Form, Desktop: Left Below Visual)
+          ================================================================ */}
+          <div className="space-y-6 lg:col-start-1 lg:row-start-2">
+            {/* Box 1: Standar Penanganan Layanan */}
+            <div className="rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-6">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck
+                  className="h-4 w-4 shrink-0 text-[#8C6244]"
+                  aria-hidden="true"
+                />
+                <h2 className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#1A1816]">
+                  Standar Penanganan Layanan
+                </h2>
+              </div>
+              <ul className="mt-4 space-y-3 font-sans text-[13.5px] leading-relaxed text-[#5C5752]">
+                <li className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C6244]"
+                  />
+                  <span>
+                    Konfirmasi awal maksimal 1x24 jam kerja setelah laporan
+                    diterima oleh tim Customer Care.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C6244]"
+                  />
+                  <span>
+                    Tindak lanjut objektif bersama tim kurator dan prinsipal
+                    terkait sesuai dokumentasi proyek.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C6244]"
+                  />
+                  <span>
+                    Jaminan kerahasiaan data pelapor dan lampiran bukti selama
+                    proses peninjauan berlangsung.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Box 2: Kontak Customer Care */}
+            <div className="rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-6">
+              <h2 className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#1A1816]">
+                Kontak Customer Care
+              </h2>
+              <ul className="mt-4 space-y-3.5 font-sans text-[13.5px] leading-relaxed text-[#5C5752]">
+                <li className="flex items-start gap-3">
+                  <Phone
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6244]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
+                      WhatsApp Resmi
+                    </p>
+                    <a
+                      href={ARCHTERIOR_WHATSAPP_BASE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#1A1816] tabular-nums transition-colors hover:text-[#8C6244]"
+                    >
+                      +62 857 1364 7127
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Mail
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6244]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
+                      Email
+                    </p>
+                    <a
+                      href="mailto:archterior.design@gmail.com"
+                      className="font-medium text-[#1A1816] transition-colors hover:text-[#8C6244]"
+                    >
+                      archterior.design@gmail.com
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6244]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
+                      Kantor
+                    </p>
+                    <p className="text-[#1A1816]">
+                      Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta,
+                      Jawa Tengah
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6244]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
+                      Jam Operasional
+                    </p>
+                    <p className="text-[#1A1816]">
+                      Senin - Sabtu, 09.00 - 17.00 WIB
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
+
+        {/* ==================================================================
+            OFFICE LOCATION MAP SECTION (Full-Width Within Container)
+        ================================================================== */}
+        <section
+          aria-labelledby="office-location-heading"
+          className="mt-16 border-t border-[#DFDBD4] pt-14 sm:mt-20 sm:pt-16"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <h2
+                id="office-location-heading"
+                className="font-serif text-[32px] font-normal leading-[1.16] tracking-[-0.01em] text-[#1A1816] sm:text-[38px]"
+              >
+                Lokasi Kantor Archterior
+              </h2>
+              <p className="mt-2.5 font-sans text-[15px] leading-relaxed text-[#5C5752]">
+                Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta, Jawa
+                Tengah
+              </p>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jl.+Slamet+Riyadi+No.+248+Sriwedari+Laweyan+Surakarta+Jawa+Tengah"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 self-start font-sans text-[13px] font-medium text-[#1A1816] transition-colors duration-200 hover:text-[#8C6244] focus-visible:outline-none focus-visible:underline sm:self-end"
+            >
+              <span>Buka di Google Maps</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="relative mt-8 h-[320px] w-full overflow-hidden rounded-2xl border border-[#DFDBD4] bg-[#F5EFE6] md:h-[420px]">
+            <iframe
+              title="Peta Lokasi Kantor Archterior Surakarta"
+              src="https://maps.google.com/maps?q=Jl.%20Slamet%20Riyadi%20No.%20248%2C%20Sriwedari%2C%20Laweyan%2C%20Surakarta&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full w-full border-0 [filter:grayscale(100%)_sepia(24%)_contrast(92%)_brightness(104%)_saturate(65%)]"
+            />
+
+            {/* Soft Warm Editorial Tint Overlay */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[#EAE2D6]/20 mix-blend-multiply"
+            />
+
+            {/* Minimalist Dashed Radius Circle */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[210px] w-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#8C6244]/35 sm:h-[280px] sm:w-[280px] md:h-[310px] md:w-[310px]"
+            />
+          </div>
+        </section>
       </section>
     </motion.div>
   );

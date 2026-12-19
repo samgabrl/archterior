@@ -1193,7 +1193,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
           {/* Stage Utama Desktop (>= 1024px) & Area Teks Tengah */}
           <div className="relative flex flex-col items-center justify-center lg:min-h-[600px] lg:py-24 xl:min-h-[640px] xl:py-28">
             {/* ===== SISI KIRI: 3 FOTO KOTAK (DESKTOP >= 1024px) ===== */}
-            {/* Foto 1 (Kiri Atas — soft blur) */}
+            {/* Foto 1 (Kiri Atas - soft blur) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1210,7 +1210,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               />
             </motion.div>
 
-            {/* Foto 2 (Kiri Tengah-Bawah — tajam) */}
+            {/* Foto 2 (Kiri Tengah-Bawah - tajam) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1228,7 +1228,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               />
             </motion.div>
 
-            {/* Foto 3 (Kiri Bawah — tajam, jauh terpisah dari Foto 2) */}
+            {/* Foto 3 (Kiri Bawah - tajam, jauh terpisah dari Foto 2) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1246,7 +1246,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
             </motion.div>
 
             {/* ===== SISI KANAN: 3 FOTO KOTAK (DESKTOP >= 1024px, ANTI-TUMPUK) ===== */}
-            {/* Foto 4 (Kanan Atas — tajam) */}
+            {/* Foto 4 (Kanan Atas - tajam) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1263,7 +1263,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               />
             </motion.div>
 
-            {/* Foto 5 (Kanan Tengah — soft blur, terpisah jelas dari Foto 4 & Foto 6) */}
+            {/* Foto 5 (Kanan Tengah - soft blur, terpisah jelas dari Foto 4 & Foto 6) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1280,7 +1280,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               />
             </motion.div>
 
-            {/* Foto 6 (Kanan Bawah — tajam, terpisah vertikal jauh dari Foto 5) */}
+            {/* Foto 6 (Kanan Bawah - tajam, terpisah vertikal jauh dari Foto 5) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1309,7 +1309,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               </p>
 
               <h1 className="mx-auto mt-4 font-serif text-2xl leading-tight tracking-[-0.02em] text-[#1A1816] text-balance sm:text-4xl md:text-5xl">
-                Temukan Desainer Interior yang Tepat untuk Ruang Impian Anda
+                Mengenal Archterior dan Peran Kami
               </h1>
 
               <p className="mx-auto mt-6 max-w-xl font-sans text-[15px] leading-[1.8] text-[#635F5A] text-pretty sm:text-[15.5px]">
@@ -1651,7 +1651,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
             &bull; MULAI LANGKAH ANDA
           </p>
           <h2 className="mx-auto mt-4 max-w-3xl font-serif text-[34px] leading-[1.12] tracking-[-0.02em] text-[#FFFFFF] text-balance sm:text-[44px] lg:text-[52px]">
-            Wujudkan Ruang Impian Bersama Desainer yang Tepat
+            Wujudkan Ruang yang Nyaman Bersama Desainer yang Tepat
           </h2>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

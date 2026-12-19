@@ -90,7 +90,7 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
     tags: ['Geometris', 'Hangat', 'Eklektik', 'Modern'],
     leftImage: {
       src: '/assets/aistudio/compressed_1797172810412_7f189620.webp',
-      alt: 'Ruang keluarga Mid-Century & Contemporary dengan plafon kayu miring, sofa kulit cokelat, dan kursi aksen ikonik',
+      alt: 'Ruang keluarga Mid-Century & Contemporary dengan plafon kayu miring, sofa kulit cokelat, dan kursi aksen berkarakter',
     },
     rightImage: {
       src: '/assets/aistudio/compressed_1797172807359_97636420.webp',

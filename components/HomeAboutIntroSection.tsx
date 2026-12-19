@@ -141,16 +141,16 @@ export default function HomeAboutIntroSection({
           </p>
 
           <h2 className="mt-4 font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[48px]">
-            <span className="block">Menghubungkan Visi Ruang</span>
+            <span className="block">Membantu Mewujudkan Ruang Anda</span>
             <span className="block italic">dengan Desainer Pilihan</span>
           </h2>
 
           <p className="mt-6 max-w-2xl font-sans text-[15px] font-normal leading-[1.8] text-[#635F5A] sm:text-[16px]">
             Archterior merupakan platform layanan yang memudahkan Anda mencari
             dan memilih jasa desainer interior. Kami membantu menghubungkan Anda
-            dengan desainer yang tepat, sehingga proses mewujudkan ruang impian
-            menjadi lebih terarah, sesuai dengan preferensi gaya desain, dan
-            tetap selaras dengan anggaran yang Anda miliki.
+            dengan desainer yang tepat, sehingga proses mewujudkan ruang yang
+            nyaman menjadi lebih terarah, sesuai dengan preferensi gaya desain,
+            dan tetap sesuai dengan anggaran Anda.
           </p>
 
           <button

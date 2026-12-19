@@ -130,7 +130,7 @@ export default function Header({
                 e.preventDefault();
                 handleLinkClick('home');
               }}
-              aria-label="Archterior — Kembali ke Beranda"
+              aria-label="Archterior - Kembali ke Beranda"
               className={`shrink-0 rounded-sm px-1 py-1 transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${
                 useLightText
                   ? 'focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'

@@ -614,7 +614,7 @@ function DesignerCompareOverlay({
                     <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#F2EFEA] sm:aspect-auto sm:w-44 md:w-52">
                       <DesignerPortfolioImage
                         src={coverImage}
-                        alt={`Karya ruang utama ${designer.name} — ${designer.studio}`}
+                        alt={`Karya ruang utama ${designer.name} · ${designer.studio}`}
                         sizes="(max-width: 640px) 100vw, 208px"
                         className="h-full w-full object-cover"
                       />

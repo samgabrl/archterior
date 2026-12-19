@@ -272,7 +272,7 @@ function PortfolioGalleryContent({
             >
               <DesignerPortfolioImage
                 src={activeProject?.imageUrl ?? ''}
-                alt={`${activeProject?.projectName ?? designer.name} — ${activeProject?.roomType ?? 'Interior'}`}
+                alt={`${activeProject?.projectName ?? designer.name} · ${activeProject?.roomType ?? 'Interior'}`}
                 priority
                 sizes="(max-width: 896px) 100vw, 860px"
                 className="h-full w-full object-cover"

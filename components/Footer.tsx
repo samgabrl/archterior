@@ -81,7 +81,9 @@ export default function Footer({ onNavigate }: FooterProps) {
         <div className="pb-12 sm:pb-14 lg:pb-16">
           <h2 className="max-w-3xl font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[42px] lg:text-[48px]">
             <span className="block font-normal">Mewujudkan Ruang yang Terasa</span>
-            <span className="block italic">Indah, Personal &amp; Abadi</span>
+            <span className="block italic">
+              Nyaman, Fungsional &amp; Sesuai Karakter Anda
+            </span>
           </h2>
         </div>
 
@@ -238,7 +240,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate('home');
               }}
-              aria-label="Archterior — Kembali ke Beranda"
+              aria-label="Archterior - Kembali ke Beranda"
               className="block w-full max-w-[780px] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1A1816]"
             >
               <ArchteriorLogo variant="light" size="fluid" />

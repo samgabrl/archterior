@@ -202,7 +202,7 @@ function DesignerModalContent({
             >
               <DesignerPortfolioImage
                 src={slides[currentSlide] ?? ''}
-                alt={`Portofolio ${designer.name} (${designer.studio}) — foto ${currentSlide + 1} dari ${totalSlides}`}
+                alt={`Portofolio ${designer.name} (${designer.studio}) · foto ${currentSlide + 1} dari ${totalSlides}`}
                 designerName={designer.name}
                 studioName={designer.studio}
                 priority
@@ -311,7 +311,7 @@ function DesignerModalContent({
                 {designer.name}
               </h3>
               <p className="mt-1 font-sans text-[13.5px] leading-snug text-[#635F5A]">
-                {designer.studio} — {designer.specialty}
+                {designer.studio} · {designer.specialty}
               </p>
             </div>
           </div>

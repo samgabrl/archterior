@@ -23,7 +23,7 @@ const INTERMEDIARY_BENEFITS = [
     number: '01',
     title: 'Hemat Waktu Riset & Seleksi',
     description:
-      'Alih-alih menelusuri ratusan akun media sosial dan menghubungi studio satu per satu, Anda langsung mendapatkan akses ke 9 interior desainer pilihan dengan rekam jejak karya terbangun.',
+      'Alih-alih menelusuri ratusan akun media sosial dan menghubungi studio satu per satu, Anda langsung mendapatkan akses ke 9 interior desainer pilihan dengan portofolio proyek nyata.',
   },
   {
     number: '02',
@@ -35,13 +35,13 @@ const INTERMEDIARY_BENEFITS = [
     number: '03',
     title: 'Rekomendasi Netral & Independen',
     description:
-      'Archterior bukan studio desain internal—kami bertindak sebagai penengah objektif yang memprioritaskan kecocokan karakter ruang, kebutuhan fungsional, dan kenyamanan komunikasi Anda.',
+      'Archterior bukan studio desain internal. Kami bertindak sebagai pihak netral yang memprioritaskan kecocokan karakter ruang, kebutuhan sehari-hari, dan kenyamanan komunikasi Anda.',
   },
   {
     number: '04',
     title: 'Brief Terstruktur Sebelum Konsultasi Awal',
     description:
-      'Tim kami membantu merapikan kebutuhan properti, preferensi gaya, dan target timeline Anda menjadi ringkasan brief yang jelas agar pertemuan perdana dengan desainer jauh lebih produktif.',
+      'Tim kami membantu merapikan kebutuhan properti, preferensi gaya, dan target timeline Anda menjadi ringkasan brief yang jelas agar obrolan awal dengan desainer jadi lebih terarah.',
   },
 ] as const;
 
@@ -139,10 +139,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#85807A]">
-                01. PERAN PENENGAH INDEPENDEN
-              </p>
-              <h2 className="mt-2 font-serif text-[34px] leading-[1.14] text-[#1A1816] text-balance sm:text-[42px]">
+              <h2 className="font-serif text-[34px] leading-[1.14] text-[#1A1816] text-balance sm:text-[42px]">
                 Mengapa Rekomendasi Pihak Ketiga Menghemat Waktu &amp; Anggaran
                 Anda
               </h2>
@@ -150,9 +147,9 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             <div className="lg:col-span-7">
               <p className="font-sans text-[15.5px] leading-relaxed text-[#635F5A]">
                 Memilih arsitek interior terbaik bukan sekadar melihat foto
-                portofolio yang indah, melainkan mencocokkan bahasa desain,
-                skala tim, metode kerja, dan realitas anggaran. Archterior hadir
-                di sisi klien sebagai penengah independen agar setiap keputusan
+                portofolio yang indah, melainkan menyesuaikan gaya desain, skala
+                tim, metode kerja, dan realitas anggaran. Archterior hadir di
+                sisi klien sebagai mitra independen agar setiap keputusan
                 dimulai dengan informasi yang jernih.
               </p>
             </div>

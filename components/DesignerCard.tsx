@@ -53,7 +53,7 @@ export default function DesignerCard({
           alt={
             styleLabel
               ? `Inspirasi interior gaya ${styleLabel}`
-              : `Karya desain interior ${designer.name} — ${designer.studio}`
+              : `Karya desain interior ${designer.name} · ${designer.studio}`
           }
           sizes={imageSizes}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -106,7 +106,7 @@ export default function DesignerCard({
       <button
         type="button"
         onClick={() => onSelect(designer)}
-        aria-label={`Lihat profil lengkap ${designer.name} — ${designer.studio}`}
+        aria-label={`Lihat profil lengkap ${designer.name} · ${designer.studio}`}
         className="group/profile flex w-[38%] shrink-0 cursor-pointer flex-col justify-between rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
       >
         {/* Realistic White Polaroid Frame with Paper Masking Tape */}
@@ -149,8 +149,8 @@ export default function DesignerCard({
           src={coverImage}
           alt={
             coverProject
-              ? `${coverProject.projectName} — ${coverProject.roomType} oleh ${designer.name}`
-              : `Portofolio interior ${designer.name} — ${designer.studio}`
+              ? `${coverProject.projectName} · ${coverProject.roomType} oleh ${designer.name}`
+              : `Portofolio interior ${designer.name} · ${designer.studio}`
           }
           sizes={imageSizes}
           className="h-full min-h-[220px] w-full object-cover transition-transform duration-500 ease-out group-hover/photo:scale-105 sm:min-h-[250px]"

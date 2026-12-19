@@ -163,7 +163,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     styleCategory: 'Contemporary & Eclectic',
     styles: ['Mid-Century Modern', 'Playful Materiality', 'Experiential'],
     specialty: 'Kafe, Restoran, Retail & Hunian Modern',
-    bio: 'Berdiri sejak 2012, Agatha Carolina melalui Bitte Design Studio dikenal luas lewat eksplorasi material yang berani, estetika mid-century modern, serta penciptaan pengalaman ruang komersial dan hunian yang ikonik.',
+    bio: 'Berdiri sejak 2012, Agatha Carolina melalui Bitte Design Studio dikenal luas lewat eksplorasi material yang berani, estetika mid-century modern, serta penciptaan pengalaman ruang komersial dan hunian yang berkarakter.',
     linkedinUrl: 'https://www.linkedin.com/in/agatha-carolina-3353358a',
     instagramUrl: 'https://www.instagram.com/agathacarolina',
     avatar: '/images/designers/agatha-avatar.jpg',
@@ -219,7 +219,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
       'Pencahayaan Intim',
     ],
     specialty: 'Hunian Privat, Apartemen & Ruang Komersial',
-    bio: 'Pendiri studio AlvinT yang memadukan estetika mid-century dan kontemporer dengan kejujuran material alami seperti kayu walnut, rotan, serta pencahayaan hangat untuk menciptakan ruang yang personal dan berkarakter.',
+    bio: 'Pendiri studio AlvinT yang memadukan estetika mid-century dan kontemporer dengan keindahan asli material alami seperti kayu walnut, rotan, serta pencahayaan hangat untuk menciptakan ruang yang personal dan berkarakter.',
     linkedinUrl: 'https://www.linkedin.com/company/alvint/',
     instagramUrl: 'https://instagram.com/alvint_id',
     avatar: '/assets/aistudio/compressed_1797592720090_71f5e165.webp',
@@ -606,7 +606,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     styleCategory: 'Modern Classic & Luxury',
     styles: ['Modern Classic', 'Detailed Luxury', 'Timeless Elegance'],
     specialty: 'Hunian Klasik Modern & Showroom Mewah',
-    bio: 'Anggota senior ID12 dan ikon gaya Modern Classic di Indonesia yang merancang kediaman serta showroom elite lewat profil molding halus, palet netral hangat, dan keanggunan abadi.',
+    bio: 'Anggota senior ID12 dan ikon gaya Modern Classic di Indonesia yang merancang kediaman serta showroom elite lewat profil molding halus, palet netral hangat, dan kesan elegan yang tak lekang waktu.',
     linkedinUrl: null,
     instagramUrl: 'https://www.instagram.com/shirleygouw_interior',
     avatar: '/images/designers/shirley-avatar.jpg',
@@ -679,7 +679,7 @@ export const MATCHMAKING_STEPS: MatchmakingStep[] = [
     shortDescription:
       'Tim Archterior mencocokkan kebutuhan Anda dengan 2–3 interior desainer yang paling selaras secara gaya dan kapasitas anggaran.',
     detailedDescription:
-      'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 9 interior desainer pilihan berdasarkan spesialisasi tipologi ruang, bahasa desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
+      'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 9 interior desainer pilihan berdasarkan spesialisasi tipologi ruang, gaya desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
     deliverable: 'Shortlist 2–3 Desainer Beserta Perbandingan Estimasi Fee',
   },
   {
@@ -688,7 +688,7 @@ export const MATCHMAKING_STEPS: MatchmakingStep[] = [
     shortDescription:
       'Kami memfasilitasi pertemuan awal yang terarah antara Anda dan arsitek pilihan tanpa komitmen mengikat.',
     detailedDescription:
-      'Archterior menjadwalkan sesi perkenalan langsung (daring maupun tatap muka) dengan agenda diskusi yang jelas—agar Anda dapat menilai kecocokan komunikasi, proses kerja, dan visi desain tiap desainer.',
+      'Archterior menjadwalkan sesi perkenalan langsung (daring maupun tatap muka) dengan agenda diskusi yang jelas agar Anda dapat menilai kecocokan komunikasi, proses kerja, dan visi desain tiap desainer.',
     deliverable: 'Konsultasi Awal Terfasilitasi Tanpa Komitmen',
   },
   {
@@ -707,13 +707,13 @@ export const CURATION_PILLARS: CurationPillar[] = [
     code: '01',
     title: 'Rekam Jejak Terbangun',
     description:
-      'Setiap interior desainer dalam direktori Archterior dipilih berdasarkan portofolio karya terbangun nyata—bukan sekadar konsep visual—dengan standar eksekusi detail yang telah teruji di proyek residensial, komersial, maupun hospitality.',
+      'Setiap interior desainer dalam direktori Archterior dipilih berdasarkan portofolio proyek nyata, bukan sekadar konsep visual, dengan standar eksekusi detail yang telah teruji di proyek residensial, komersial, maupun hospitality.',
   },
   {
     code: '02',
     title: 'Kejujuran Karakter Gaya',
     description:
-      'Kami memetakan identitas desain masing-masing desainer secara jernih—mulai dari Contemporary & Eclectic, Tropical & Warm Modern, hingga Modern Classic & Luxury—sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
+      'Kami memetakan identitas desain masing-masing desainer secara jernih, mulai dari Contemporary & Eclectic, Tropical & Warm Modern, hingga Modern Classic & Luxury, sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
   },
   {
     code: '03',
@@ -736,7 +736,7 @@ export const MATCHMAKING_FAQS: FaqItem[] = [
     question:
       'Bagaimana sistem kontrak dan transparansi biaya jasa desain dengan desainer?',
     answer:
-      'Archterior bertindak sebagai penengah independen. Setelah Anda memilih desainer yang cocok, kontrak perancangan, jadwal pembayaran, dan penawaran resmi disepakati langsung antara Anda dan studio arsitek pilihan tanpa mark-up tersembunyi.',
+      'Archterior bertindak sebagai mitra independen. Setelah Anda memilih desainer yang cocok, kontrak perancangan, jadwal pembayaran, dan penawaran resmi disepakati langsung antara Anda dan studio arsitek pilihan tanpa mark-up tersembunyi.',
   },
   {
     id: 'faq-jangkauan-kota',
@@ -759,7 +759,7 @@ export const CURATORIAL_TEAM: CuratorMember[] = [
     id: 'samuel-gabriel',
     name: 'Samuel Gabriel',
     role: 'FOUNDER & HEAD OF SELECTION',
-    bio: 'Memimpin standar seleksi desainer, audit rekam jejak karya terbangun, dan keselarasan brief strategis proyek.',
+    bio: 'Memimpin standar seleksi desainer, audit portofolio proyek nyata, dan keselarasan brief strategis proyek.',
     image: '/assets/about/team_samuel_gabriel_1795234648644.jpg',
   },
   {

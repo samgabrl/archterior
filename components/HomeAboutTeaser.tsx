@@ -72,17 +72,16 @@ export default function HomeAboutTeaser({
           className="lg:col-span-7"
         >
           <h2 className="mb-6 font-serif text-[34px] leading-[1.15] text-[#1A1816] text-balance sm:text-[40px] lg:text-[44px]">
-            Mengapa Memilih Arsitek Interior Melalui Penengah Independen?
+            Mengapa Memilih Desainer Interior Melalui Mitra Independen?
           </h2>
 
           <p className="mb-10 max-w-2xl font-sans text-[16px] leading-relaxed text-[#635F5A]">
             Mencari desainer interior yang tepat sering kali memakan waktu
-            berbulan-bulan dan berisiko tidak cocok secara estetika maupun
-            skala biaya. Sebagai platform pencarian dan rekomendasi desainer
-            interior yang netral,
-            Archterior memetakan kekuatan spesifik tiap desainer sehingga Anda
-            langsung terhubung dengan studio yang benar-benar selaras dengan
-            visi ruang dan anggaran proyek Anda.
+            berbulan-bulan dan berisiko tidak sesuai selera desain maupun
+            anggaran. Sebagai platform pencarian dan rekomendasi desainer
+            interior yang netral, Archterior memetakan kekuatan spesifik tiap
+            desainer sehingga Anda langsung terhubung dengan studio yang
+            benar-benar sesuai dengan kebutuhan ruang dan anggaran proyek Anda.
           </p>
 
           {/* Key Platform Metrics */}

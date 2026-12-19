@@ -61,7 +61,7 @@ export default function Header({
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerBarClasses}`}
       >
-        <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:gap-6 sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:gap-4 sm:px-8 xl:gap-6 xl:px-12">
           {/* Left Column: 5 Nav Links (Desktop) / Hamburger (Mobile) */}
           <div className="flex min-w-0 items-center justify-start">
             <button
@@ -80,7 +80,7 @@ export default function Header({
 
             <nav
               aria-label="Navigasi Utama"
-              className="hidden items-center gap-4 lg:flex xl:gap-6"
+              className="hidden items-center gap-3 lg:flex xl:gap-5"
             >
               {HEADER_NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
@@ -92,7 +92,7 @@ export default function Header({
                       e.preventDefault();
                       handleLinkClick(link.id);
                     }}
-                    className={`relative shrink-0 whitespace-nowrap py-1 font-sans text-[13px] tracking-[0.015em] transition-colors duration-200 focus-visible:outline-none focus-visible:underline xl:text-[13.5px] ${
+                    className={`relative shrink-0 whitespace-nowrap py-1 font-sans text-[11.5px] tracking-[0.015em] transition-colors duration-200 focus-visible:outline-none focus-visible:underline xl:text-[13px] ${
                       useLightText
                         ? isActive
                           ? 'font-medium text-[#FFFFFF]'
@@ -232,7 +232,7 @@ export default function Header({
                   onClick={() => handleLinkClick('contact')}
                   className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1A1816] px-5 py-3 font-sans text-[13.5px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
                 >
-                  <span>Pengaduan &amp; Saran</span>
+                  <span>Support &amp; Feedback</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>

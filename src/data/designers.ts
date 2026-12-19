@@ -97,23 +97,23 @@ export const DIRECTORY_HERO_BG =
 export const HEADER_NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About Us', href: '#about' },
-  { id: 'designer', label: 'Gaya Desain', href: '#designer' },
-  { id: 'services', label: 'Our Service', href: '#service' },
-  { id: 'contact', label: 'Pengaduan & Saran', href: '#pengaduan' },
+  { id: 'designer', label: 'Design Styles', href: '#designer' },
+  { id: 'services', label: 'Our Services', href: '#service' },
+  { id: 'contact', label: 'Support & Feedback', href: '#pengaduan' },
 ] as const;
 
 export const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
-  { id: 'designer', label: 'Gaya Desain', href: '#designer' },
-  { id: 'services', label: 'Cara Kerja', href: '#cara-kerja' },
-  { id: 'about', label: 'Tentang Kami', href: '#tentang-kami' },
+  { id: 'designer', label: 'Design Styles', href: '#designer' },
+  { id: 'services', label: 'Our Services', href: '#cara-kerja' },
+  { id: 'about', label: 'About Us', href: '#tentang-kami' },
 ] as const;
 
 export const FOOTER_MATCHMAKING_LINKS = [
   { label: 'Kurasi Gaya & Budget', target: 'services' },
   { label: 'Rekomendasi Prinsipal', target: 'designer' },
   { label: 'Sesi Discovery Call', target: 'services' },
-  { label: 'Pengaduan & Saran', target: 'contact' },
+  { label: 'Support & Feedback', target: 'contact' },
 ] as const;
 
 export const BUDGET_FILTER_OPTIONS: BudgetFilterOption[] = [

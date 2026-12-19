@@ -1,14 +1,60 @@
 'use client';
 
+import { useState } from 'react';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import DesignerCard from '@/components/DesignerCard';
 import HomeAboutTeaser from '@/components/HomeAboutTeaser';
 import type { DesignStyleId } from '@/components/PortfolioPage';
-import {
-  DESIGNERS,
-  MATCHMAKING_STEPS,
-  type Designer,
-} from '@/src/data/designers';
+import { DESIGNERS, type Designer } from '@/src/data/designers';
+
+interface HomeProcessStep {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+}
+
+const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
+  {
+    id: 'tahap-1',
+    badge: 'Tahap 1',
+    title: 'Bandingkan Gaya & Prinsipal',
+    description:
+      'Jelajahi 9 prinsipal dari gaya Mid-Century, Neo-Classic, dan Tropical Minimalist. Masukkan pilihan Anda ke daftar Bandingkan untuk melihat estimasi proyek dan fee desainnya sekaligus.',
+    image: '/assets/aistudio/image_9345ed63.png',
+    alt: 'Ilustrasi klien di depan laptop membandingkan tiga denah ruang',
+  },
+  {
+    id: 'tahap-2',
+    badge: 'Tahap 2',
+    title: 'Isi Brief Properti & Budget',
+    description:
+      'Lengkapi luas tanah, luas bangunan, fasilitas yang dibutuhkan, serta kisaran anggaran Anda. Satu formulir brief langsung dikirim ke kurator Archterior lewat WhatsApp.',
+    image: '/assets/aistudio/image_9fa753c8.png',
+    alt: 'Ilustrasi klien mengisi lembar checklist brief dan denah rumah dengan pena',
+  },
+  {
+    id: 'tahap-3',
+    badge: 'Tahap 3',
+    title: 'Sesi Perkenalan dengan Studio',
+    description:
+      'Kurator kami mengecek ketersediaan jadwal dan ruang lingkup proyek, lalu menjadwalkan pertemuan awal langsung dengan prinsipal pilihan Anda tanpa biaya pencocokan.',
+    image: '/assets/aistudio/image_d2cbc8d8.png',
+    alt: 'Ilustrasi arsitek dan klien berdiskusi melihat buku portofolio dan denah ruang',
+  },
+  {
+    id: 'tahap-4',
+    badge: 'Tahap 4',
+    title: 'Lanjut ke Proposal & Kontrak',
+    description:
+      'Setelah menemukan arsitek yang cocok, Anda langsung menerima penawaran resmi, gambar kerja blueprint, dan jadwal eksekusi dari studio terpilih.',
+    image: '/assets/aistudio/image_8a4d7595.png',
+    alt: 'Ilustrasi arsitek membawa tabung blueprint dan klien memegang dokumen berjabat tangan',
+  },
+];
 
 interface StudioSectionsProps {
   onSelectStyleCategory: (styleId: DesignStyleId) => void;
@@ -80,6 +126,8 @@ export default function StudioSections({
   onViewHowItWorks,
   onViewAbout,
 }: StudioSectionsProps) {
+  const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
+
   return (
     <>
       {/* ====================================================================
@@ -139,55 +187,107 @@ export default function StudioSections({
       </section>
 
       {/* ====================================================================
-          SEKSI 02: CARA KERJA ARCHTERIOR (4-Step Matchmaking Process)
+          SEKSI 02: CARA KERJA ARCHTERIOR (Open 4-Column Editorial Layout)
       ==================================================================== */}
       <section
         id="cara-kerja"
-        className="bg-[#FAF8F5] py-20 text-[#1A1816] sm:py-24 lg:py-28"
+        className="bg-[#FFFFFF] py-20 text-[#1A1816] sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <h2 className="max-w-xl font-serif text-[32px] leading-[1.15] text-[#1A1816] text-balance sm:text-[42px]">
-                Empat Langkah Menuju Arsitek Interior yang Paling Tepat
+          {/* Open Panel With Hairline Outer Left/Right Lines */}
+          <div className="border-x border-[#DFDBD4]/60">
+            {/* Centered Editorial Section Title */}
+            <div className="px-6 pb-12 pt-4 text-center sm:px-10 sm:pb-14 sm:pt-6">
+              <h2 className="mx-auto max-w-2xl font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
+                Dari Pilih Gaya hingga Kontrak Studio
               </h2>
             </div>
 
+            {/* 4-Column Grid With Hairline Vertical Dividers */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              {HOME_PROCESS_STEPS.map((step, index) => {
+                const isActive = activeStepIndex === index;
+                const borderClasses = [
+                  index < 3
+                    ? 'border-b border-[#DFDBD4]/60 lg:border-b-0'
+                    : '',
+                  index < 2
+                    ? 'sm:border-b sm:border-[#DFDBD4]/60'
+                    : 'sm:border-b-0',
+                  index % 2 === 0 ? 'sm:border-r sm:border-[#DFDBD4]/60' : '',
+                  index < 3
+                    ? 'lg:border-r lg:border-[#DFDBD4]/60'
+                    : 'lg:border-r-0',
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+
+                return (
+                  <article
+                    key={step.id}
+                    onMouseEnter={() => setActiveStepIndex(index)}
+                    onClick={() => setActiveStepIndex(index)}
+                    className={`group flex h-full cursor-pointer flex-col justify-between px-6 pb-8 pt-2 transition-colors duration-300 sm:px-7 sm:pb-10 lg:px-8 ${borderClasses} ${
+                      isActive ? 'bg-[#FAF8F5]/70' : 'bg-transparent'
+                    }`}
+                  >
+                    <div>
+                      {/* Step Square-Rounded Button */}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveStepIndex(index);
+                        }}
+                        aria-pressed={isActive}
+                        className={`inline-flex cursor-pointer items-center rounded-lg border px-3 py-1.5 font-sans text-[12px] font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 ${
+                          isActive
+                            ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                            : 'border-[#DFDBD4]/80 bg-[#F2EFEA] text-[#5C5752] hover:border-[#1A1816]/35 hover:text-[#1A1816]'
+                        }`}
+                      >
+                        {step.badge}
+                      </button>
+
+                      {/* Clean Whitespace Above Step Title */}
+                      <h3 className="mt-8 font-sans text-[17px] font-semibold leading-snug text-[#1A1816]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2.5 text-left font-sans text-[14px] leading-relaxed text-[#5C5752]">
+                        {step.description}
+                      </p>
+                    </div>
+
+                    {/* Transparent Blended Illustration (No Box, No Border) */}
+                    <div className="mt-8 flex aspect-[4/3] w-full items-center justify-center">
+                      <Image
+                        src={step.image}
+                        alt={step.alt}
+                        width={1152}
+                        height={864}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        referrerPolicy="no-referrer"
+                        className={`h-full w-full object-contain mix-blend-multiply brightness-[1.06] contrast-[1.05] transition-transform duration-300 ${
+                          isActive ? 'scale-[1.02]' : 'scale-100'
+                        }`}
+                      />
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Centered Secondary Action Button Below the 4 Columns */}
+          <div className="mt-12 flex justify-center sm:mt-14">
             <button
               type="button"
               onClick={onViewHowItWorks}
-              className="group inline-flex w-fit shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[14px] font-medium text-[#1A1816] transition-all duration-200 hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+              className="group inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-7 py-3 font-sans text-[14px] font-medium text-[#1A1816] transition-all duration-200 hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
             >
               <span>Pelajari Alur Lengkap</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {MATCHMAKING_STEPS.map((step) => (
-              <article
-                key={step.number}
-                className="flex flex-col justify-between rounded-2xl border border-[#E5E1DA] bg-[#FFFFFF] p-7 transition-colors duration-200 hover:border-[#1A1816]/30"
-              >
-                <div>
-                  <span className="font-serif text-[32px] leading-none text-[#1A1816] tabular-nums">
-                    {step.number}.
-                  </span>
-                  <h3 className="mt-5 font-serif text-[22px] leading-snug text-[#1A1816]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 font-sans text-[14.5px] font-light leading-relaxed text-[#635F5A]">
-                    {step.shortDescription}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-[#E5E1DA] pt-4">
-                  <p className="font-sans text-[12px] tracking-[0.04em] text-[#85807A]">
-                    {step.deliverable}
-                  </p>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>

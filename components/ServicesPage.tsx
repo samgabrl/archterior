@@ -3,10 +3,9 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
 import type { PageId } from '@/components/Header';
 import {
-  ABOUT_HERO_IMAGE,
   MATCHMAKING_FAQS,
   MATCHMAKING_STEPS,
   SERVICE_CTA_TEXTURE,
@@ -59,115 +58,292 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
       className="w-full bg-[#FAF8F5] text-[#1A1816]"
     >
       {/* ====================================================================
-          1. HERO CARA KERJA (Matte Charcoal Full-Bleed Banner)
+          1. HERO OUR SERVICES (Bright Cream Editorial Banner + 5 Cutout Pieces)
       ==================================================================== */}
-      <section className="relative min-h-[450px] w-full overflow-hidden bg-[#1A1816] pb-20 pt-36">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={ABOUT_HERO_IMAGE}
-            alt="Diskusi pemilihan dan rekomendasi desainer interior ARCHTERIOR"
-            fill
-            priority
-            sizes="100vw"
-            referrerPolicy="no-referrer"
-            className="object-cover object-center"
-          />
-
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(100deg, rgba(26, 24, 22, 0.94) 0%, rgba(26, 24, 22, 0.78) 55%, rgba(26, 24, 22, 0.52) 100%)',
-            }}
-          />
-
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-36"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(26, 24, 22, 0.65) 0%, transparent 100%)',
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2.5 font-sans text-[12px] uppercase tracking-[0.2em] text-[#A6A19C]"
-          >
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="cursor-pointer transition-colors duration-200 hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:underline"
-            >
-              Home
-            </button>
-            <span aria-hidden="true" className="text-[#A6A19C]/60">
-              /
-            </span>
-            <span className="text-[#FFFFFF]">OUR SERVICES</span>
-          </nav>
-
+      <section className="relative w-full overflow-x-clip bg-[#F6F3EC] text-[#1A1816]">
+        {/* Centered Title & Description */}
+        <div className="relative z-20 mx-auto max-w-4xl px-6 pb-8 pt-32 text-center md:pb-10 md:pt-40 lg:pb-6 lg:pt-44">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="mb-3 mt-6 font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#A6A19C]">
-              LAYANAN REKOMENDASI DESAINER
-            </p>
-            <h1 className="max-w-3xl font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[48px] lg:text-[54px]">
+            <h1 className="font-serif text-[44px] leading-[1.08] tracking-[-0.02em] text-[#1A1816] sm:text-[56px] lg:text-[68px]">
               Our Services
             </h1>
-            <p className="mt-5 max-w-2xl font-sans text-[15.5px] font-light leading-relaxed text-[#D4D0CA] sm:text-[16px]">
+            <p className="mx-auto mt-5 max-w-2xl font-sans text-[15px] leading-relaxed text-[#4A4642] sm:text-[16px]">
               Proses pemilihan desainer yang dirancang untuk memangkas waktu
               riset, menjaga transparansi anggaran, dan memastikan kecocokan
-              estetika sebelum Anda menandatangani kontrak desain.
+              gaya sebelum Anda menandatangani kontrak desain.
             </p>
           </motion.div>
         </div>
+
+        {/* Desktop Panoramic Composition (5 Transparent Interior Cutouts) */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 mx-auto hidden w-full max-w-[1480px] overflow-x-clip px-4 pb-6 md:block md:px-8 lg:pb-8 xl:-mt-16"
+        >
+          <div className="flex w-full items-end">
+            {/* Slot 1: Far Left (Tall Bird-of-Paradise, Slatted Walnut Wall, Arched Lamp & Cognac Chair) */}
+            <div
+              className="relative z-10 flex-none"
+              style={{ width: '30.9%', marginLeft: '-0.86%' }}
+            >
+              <div
+                className="relative aspect-[2304/1728] w-full"
+                style={{ marginBottom: '-1.74%' }}
+              >
+                <Image
+                  src="/assets/aistudio/Gemini_Generated_Image_4d226db95db09b85__2___1__218666f0.webp"
+                  alt="Sudut ruang santai dengan kursi kulit kognak, lampu lantai lengkung, dan panel kayu"
+                  fill
+                  priority
+                  sizes="(min-width: 1480px) 460px, 31vw"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </div>
+
+            {/* Slot 2: Left-Center Filler (Boucle Armchair, Terracotta Cushion & Brass Lamp) */}
+            <div
+              className="relative z-20 flex-none"
+              style={{ width: '17.85%', marginLeft: '-4.97%' }}
+            >
+              <div
+                className="relative aspect-[2048/2048] w-full"
+                style={{ marginBottom: '-10.89%' }}
+              >
+                <Image
+                  src="/assets/aistudio/Gemini_Generated_Image_fd9345bf0e84c5ab__1___1__514f20cd.webp"
+                  alt="Kursi berlengan boucle dengan bantal terakota dan meja samping travertine"
+                  fill
+                  priority
+                  sizes="(min-width: 1480px) 265px, 18vw"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </div>
+
+            {/* Slot 3: Center Low Profile (Boucle Pouf, Fluted Coffee Table, Blueprints & Wood Stool) */}
+            <div
+              className="relative z-10 flex-none"
+              style={{ width: '25.14%', marginLeft: '-3.44%' }}
+            >
+              <div
+                className="relative aspect-[2688/1512] w-full"
+                style={{ marginBottom: '-6.21%' }}
+              >
+                <Image
+                  src="/assets/aistudio/Gemini_Generated_Image_7221e3785cb8e69c__1__8a1f74ed.webp"
+                  alt="Meja kopi kayu fluted dengan gulungan blueprint, pouf boucle, dan stool kayu"
+                  fill
+                  priority
+                  sizes="(min-width: 1480px) 375px, 25vw"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </div>
+
+            {/* Slot 4: Right-Center Filler (Travertine Drum Table & Olive Tree on Jute Rug) */}
+            <div
+              className="relative z-20 flex-none"
+              style={{ width: '14.91%', marginLeft: '-2.76%' }}
+            >
+              <div
+                className="relative aspect-[2048/2048] w-full"
+                style={{ marginBottom: '-3.76%' }}
+              >
+                <Image
+                  src="/assets/aistudio/Gemini_Generated_Image_fd9345bf0e84c5ab__2__e43298c8.webp"
+                  alt="Meja drum travertine dengan buku dan tanaman zaitun di atas karpet goni"
+                  fill
+                  priority
+                  sizes="(min-width: 1480px) 225px, 15vw"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </div>
+
+            {/* Slot 5: Far Right (Cream Boucle Sofa, Amber Pendant Lamp, Monstera & Swatches) */}
+            <div
+              className="relative z-10 flex-none"
+              style={{ width: '35.08%', marginLeft: '-11.57%' }}
+            >
+              <div
+                className="relative aspect-[2304/1728] w-full"
+                style={{ marginBottom: '-3.13%' }}
+              >
+                <Image
+                  src="/assets/aistudio/Gemini_Generated_Image_4d226db95db09b85__1___1__3deb587e.webp"
+                  alt="Sofa boucle krem dengan lampu gantung kaca amber, monstera, dan palet warna"
+                  fill
+                  priority
+                  sizes="(min-width: 1480px) 520px, 35vw"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Mobile Compact Composition (3 Primary Cutouts, Zero Horizontal Scroll) */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 w-full overflow-x-clip px-2 pb-6 md:hidden"
+        >
+          <div className="flex w-full items-end">
+            <div
+              className="relative z-10 flex-none"
+              style={{ width: '39.03%', marginLeft: '-1.09%' }}
+            >
+              <div
+                className="relative aspect-[2304/1728] w-full"
+                style={{ marginBottom: '-1.74%' }}
+              >
+                <Image
+                  src="/assets/aistudio/Gemini_Generated_Image_4d226db95db09b85__2___1__218666f0.webp"
+                  alt="Sudut ruang santai dengan kursi kulit kognak dan lampu lantai lengkung"
+                  fill
+                  priority
+                  sizes="39vw"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </div>
+
+            <div
+              className="relative z-20 flex-none"
+              style={{ width: '34.23%', marginLeft: '-4.2%' }}
+            >
+              <div
+                className="relative aspect-[2688/1512] w-full"
+                style={{ marginBottom: '-6.21%' }}
+              >
+                <Image
+                  src="/assets/aistudio/Gemini_Generated_Image_7221e3785cb8e69c__1__8a1f74ed.webp"
+                  alt="Meja kopi kayu fluted dengan pouf boucle dan gulungan blueprint"
+                  fill
+                  priority
+                  sizes="34vw"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </div>
+
+            <div
+              className="relative z-10 flex-none"
+              style={{ width: '49.5%', marginLeft: '-16.1%' }}
+            >
+              <div
+                className="relative aspect-[2304/1728] w-full"
+                style={{ marginBottom: '-3.13%' }}
+              >
+                <Image
+                  src="/assets/aistudio/Gemini_Generated_Image_4d226db95db09b85__1___1__3deb587e.webp"
+                  alt="Sofa boucle krem dengan lampu gantung kaca amber dan monstera"
+                  fill
+                  priority
+                  sizes="50vw"
+                  referrerPolicy="no-referrer"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* ====================================================================
           2. SEKSI 01: MENGAPA MENGGUNAKAN REKOMENDASI INDEPENDEN
       ==================================================================== */}
-      <section className="bg-[#FAF8F5] py-20 text-[#1A1816] md:py-24">
+      <section className="w-full bg-[#F6F3EC] py-20 text-[#1A1816] md:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <h2 className="font-serif text-[34px] leading-[1.14] text-[#1A1816] text-balance sm:text-[42px]">
+          {/* Top 2-Column Editorial Header + Transparent Isometric Diorama */}
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[48%_minmax(0,1fr)] lg:gap-12">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="text-left"
+            >
+              <h2 className="font-serif text-[34px] leading-[1.12] tracking-[-0.015em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[48px]">
                 Mengapa Rekomendasi Pihak Ketiga Menghemat Waktu &amp; Anggaran
                 Anda
               </h2>
-            </div>
-            <div className="lg:col-span-7">
-              <p className="font-sans text-[15.5px] leading-relaxed text-[#635F5A]">
+              <p className="mt-5 max-w-lg text-left font-sans text-[15px] leading-relaxed text-[#4A4642] sm:text-[15.5px]">
                 Memilih arsitek interior terbaik bukan sekadar melihat foto
                 portofolio yang indah, melainkan menyesuaikan gaya desain, skala
                 tim, metode kerja, dan realitas anggaran. Archterior hadir di
                 sisi klien sebagai mitra independen agar setiap keputusan
                 dimulai dengan informasi yang jernih.
               </p>
-            </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.5,
+                delay: 0.06,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="flex items-center justify-center lg:justify-end"
+            >
+              <Image
+                src="/assets/aistudio/Gemini_Generated_Image_3ca7ba3ae5eb6a8a_07becf68.webp"
+                alt="Diorama interior ruang keluarga minimalis modern bernuansa krem, travertine, dan kayu walnut"
+                width={2304}
+                height={1728}
+                sizes="(max-width: 1024px) 100vw, 52vw"
+                referrerPolicy="no-referrer"
+                className="h-auto w-full object-contain"
+              />
+            </motion.div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {/* Bottom Sharp Architectural 4-Column Hairline Grid */}
+          <div className="mt-12 grid grid-cols-1 border-l border-t border-[#2A2724] md:mt-14 md:grid-cols-2 lg:grid-cols-4">
             {INTERMEDIARY_BENEFITS.map((benefit) => (
               <article
                 key={benefit.number}
-                className="rounded-2xl border border-[#E6E2DC] bg-[#FFFFFF] p-7 sm:p-8"
+                className="flex flex-col rounded-none border-b border-r border-[#2A2724] bg-transparent"
               >
-                <span className="font-sans text-[12px] font-medium tracking-[0.18em] text-[#85807A] tabular-nums">
-                  {benefit.number}
-                </span>
-                <h3 className="mt-3 font-serif text-[23px] leading-snug text-[#1A1816]">
-                  {benefit.title}
-                </h3>
-                <p className="mt-2.5 font-sans text-[14.5px] leading-relaxed text-[#635F5A]">
-                  {benefit.description}
-                </p>
+                {/* Thin Top Bar: Number Left + Circular ArrowUpRight Right */}
+                <div className="flex items-center justify-between border-b border-[#2A2724] px-6 py-3">
+                  <span className="font-sans text-[12.5px] font-medium tracking-[0.06em] text-[#1A1816] tabular-nums">
+                    {benefit.number}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#2A2724] text-[#1A1816]"
+                  >
+                    <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
+                  </span>
+                </div>
+
+                {/* Main Content Area */}
+                <div className="flex flex-1 flex-col p-6 pb-8 sm:p-7 sm:pb-10">
+                  <h3 className="font-serif text-[22px] font-normal leading-[1.24] text-[#1A1816] sm:text-[23px]">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-3.5 text-left font-sans text-[14.5px] leading-relaxed text-[#4A4642]">
+                    {benefit.description}
+                  </p>
+                </div>
               </article>
             ))}
           </div>

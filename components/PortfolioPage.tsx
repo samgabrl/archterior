@@ -16,7 +16,6 @@ import { DesignerAvatar } from '@/components/DesignerMedia';
 import type { PageId } from '@/components/Header';
 import {
   DESIGNERS,
-  DIRECTORY_HERO_BG,
   type Designer,
 } from '@/src/data/designers';
 
@@ -279,69 +278,7 @@ export default function PortfolioPage({
       className="w-full bg-[#FAF8F5] text-[#1A1816]"
     >
       {/* ====================================================================
-          1. DIRECTORY HERO BANNER (Matte Charcoal)
-      ==================================================================== */}
-      <section className="relative w-full overflow-hidden bg-[#1A1816] pb-14 pt-32 sm:pb-16 sm:pt-36">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={DIRECTORY_HERO_BG}
-            alt="Direktori interior desainer pilihan ARCHTERIOR"
-            fill
-            priority
-            sizes="100vw"
-            referrerPolicy="no-referrer"
-            className="object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(100deg, rgba(26, 24, 22, 0.94) 0%, rgba(26, 24, 22, 0.78) 55%, rgba(26, 24, 22, 0.52) 100%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-32"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(26, 24, 22, 0.65) 0%, transparent 100%)',
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2.5 font-sans text-[12px] uppercase tracking-[0.2em] text-[#A6A19C]"
-          >
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="cursor-pointer transition-colors duration-200 hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:underline"
-            >
-              Home
-            </button>
-            <span aria-hidden="true" className="text-[#A6A19C]/60">
-              /
-            </span>
-            <span className="text-[#FFFFFF]">GAYA DESAIN</span>
-          </nav>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <h1 className="mt-4 max-w-3xl font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[48px] lg:text-[54px]">
-              Gaya Desain Interior
-            </h1>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ====================================================================
-          2. DIREKTORI ALIRAN DESAIN & DAFTAR DESAINER INTERIOR (2-STATE)
+          1. DIREKTORI ALIRAN DESAIN & DAFTAR DESAINER INTERIOR (2-STATE)
       ==================================================================== */}
       <section
         ref={directorySectionRef}
@@ -357,7 +294,7 @@ export default function PortfolioPage({
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Editorial Intro Header */}
-              <div className="mx-auto max-w-7xl px-6 pb-10 pt-14 md:px-12">
+              <div className="mx-auto max-w-7xl px-6 pb-10 pt-28 md:px-12 md:pt-36">
                 <div className="max-w-2xl">
                   <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#85807A]">
                     • PILIH ALIRAN DESAIN
@@ -454,7 +391,7 @@ export default function PortfolioPage({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto max-w-7xl px-6 pt-12 md:px-10 md:pt-14"
+              className="mx-auto max-w-7xl px-6 pt-28 md:px-10 md:pt-36"
             >
               {/* Top Navigation Bar: Back Button + Quick-Switcher Pills */}
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E1DA] pb-8">

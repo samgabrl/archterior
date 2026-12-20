@@ -111,7 +111,10 @@ export default function ArchteriorExperience() {
   };
 
   const isLightHeader =
-    currentPage === 'about' || currentPage === 'contact';
+    currentPage === 'about' ||
+    currentPage === 'designer' ||
+    currentPage === 'services' ||
+    currentPage === 'contact';
 
   return (
     <div

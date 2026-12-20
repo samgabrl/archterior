@@ -343,6 +343,15 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   perlu menghabiskan banyak waktu untuk mencari sendiri.
                 </p>
               </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('services')}
+                className="group mt-6 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
+              >
+                <span>Lihat Cara Kerja Kami</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
             </div>
 
             {/* Kolom Kanan: Ilustrasi Interior Transparan Tunggal */}
@@ -519,6 +528,15 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   </div>
                 </div>
               ))}
+
+              <button
+                type="button"
+                onClick={() => onNavigate('designer')}
+                className="group mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all hover:border-[#1A1816] hover:bg-[#FAF8F5]"
+              >
+                <span>Bandingkan 9 Desainer</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
             </div>
           </div>
         </div>
@@ -545,7 +563,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               onClick={() => onNavigate('designer')}
               className="group mt-8 inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full bg-[#FFFFFF] px-7 py-3.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1816]"
             >
-              <span>Jelajahi Gaya Desain</span>
+              <span>Jelajahi Desainer</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>

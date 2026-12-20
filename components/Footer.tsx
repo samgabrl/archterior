@@ -28,7 +28,7 @@ const FOOTER_SERVICES_LINKS: { label: string; target: PageId }[] = [
 const FOOTER_COMPANY_LINKS: { label: string; target: PageId; href: string }[] = [
   { label: 'Home', target: 'home', href: '#home' },
   { label: 'About Us', target: 'about', href: '#about' },
-  { label: 'Design Styles', target: 'designer', href: '#designer' },
+  { label: 'Designers', target: 'designer', href: '#designer' },
   { label: 'Our Services', target: 'services', href: '#service' },
   { label: 'Support & Feedback', target: 'contact', href: '#pengaduan' },
 ];

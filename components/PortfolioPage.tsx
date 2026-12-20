@@ -164,6 +164,13 @@ export default function PortfolioPage({
   const [activeCategory, setActiveCategory] = useState<ActiveCategory>(
     initialCategory ?? null
   );
+  const [prevInitialCategory, setPrevInitialCategory] = useState<
+    DesignStyleId | 'all' | null
+  >(initialCategory);
+  if (initialCategory !== prevInitialCategory) {
+    setPrevInitialCategory(initialCategory);
+    setActiveCategory(initialCategory ?? null);
+  }
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
   const directorySectionRef = useRef<HTMLElement | null>(null);
 
@@ -309,6 +316,14 @@ export default function PortfolioPage({
                     ruang paling tepat sebelum terhubung dengan desainer
                     spesialis kami.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('services')}
+                    className="group mt-4 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
+                  >
+                    <span>Pelajari Alur Rekomendasi</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </button>
                 </div>
               </div>
 
@@ -401,7 +416,7 @@ export default function PortfolioPage({
                   className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-2.5 font-sans text-xs font-medium text-[#1A1816] transition-colors duration-200 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] md:text-sm"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0" />
-                  <span>Kembali ke Gaya Desain</span>
+                  <span>Kembali ke Designers</span>
                 </button>
 
                 <div

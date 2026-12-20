@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import ArchteriorLogo from '@/components/ArchteriorLogo';
+import type { DesignStyleId } from '@/components/PortfolioPage';
 import { HEADER_NAV_LINKS } from '@/src/data/designers';
 
 export type PageId = 'home' | 'designer' | 'services' | 'about' | 'contact';
@@ -11,13 +12,25 @@ export type PageId = 'home' | 'designer' | 'services' | 'about' | 'contact';
 interface HeaderProps {
   activeSection: PageId;
   onNavigate: (page: PageId) => void;
+  onSelectStyleCategory?: (styleId: DesignStyleId) => void;
 }
 
-const ARCHTERIOR_WHATSAPP_URL = 'https://wa.me/6285713647127';
+const ARCHTERIOR_WHATSAPP_URL = `https://wa.me/6285713647127?text=${encodeURIComponent('Halo Tim Archterior, saya ingin berkonsultasi mengenai rencana proyek interior saya dan mencari rekomendasi desainer yang sesuai.')}`;
 
-export default function Header({ activeSection, onNavigate }: HeaderProps) {
+const DESIGNER_STYLE_SUBMENU: readonly { id: DesignStyleId; label: string }[] = [
+  { id: 'mid-century-contemporary', label: 'Mid-Century & Contemporary' },
+  { id: 'neo-classic', label: 'Neo-Classic' },
+  { id: 'tropical-minimalist', label: 'Tropical Minimalist' },
+];
+
+export default function Header({
+  activeSection,
+  onNavigate,
+  onSelectStyleCategory,
+}: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [designersDropdownOpen, setDesignersDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,6 +45,7 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        setDesignersDropdownOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -40,7 +54,18 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
 
   const handleLinkClick = (page: PageId) => {
     setMobileMenuOpen(false);
+    setDesignersDropdownOpen(false);
     onNavigate(page);
+  };
+
+  const handleStyleClick = (styleId: DesignStyleId) => {
+    setMobileMenuOpen(false);
+    setDesignersDropdownOpen(false);
+    if (onSelectStyleCategory) {
+      onSelectStyleCategory(styleId);
+      return;
+    }
+    onNavigate('designer');
   };
 
   return (
@@ -72,7 +97,7 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
             </a>
           </div>
 
-          {/* Center Column: 5 Direct Desktop Nav Links */}
+          {/* Center Column: 5 Direct Desktop Nav Links (Designers with 3-Style Dropdown) */}
           <div className="flex items-center justify-center">
             <nav
               aria-label="Navigasi Utama"
@@ -80,6 +105,84 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
             >
               {HEADER_NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
+                const isDesignersLink = link.id === 'designer';
+
+                if (isDesignersLink) {
+                  return (
+                    <div
+                      key={link.id}
+                      className="relative"
+                      onMouseEnter={() => setDesignersDropdownOpen(true)}
+                      onMouseLeave={() => setDesignersDropdownOpen(false)}
+                    >
+                      <a
+                        href={link.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleLinkClick(link.id);
+                        }}
+                        aria-haspopup="menu"
+                        aria-expanded={designersDropdownOpen}
+                        className={`relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-1 font-sans text-[13px] tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:underline xl:text-[13.5px] ${
+                          isActive
+                            ? 'font-medium text-[#1A1816]'
+                            : 'text-[#5C5752] hover:text-[#1A1816]'
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            designersDropdownOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                        {isActive && (
+                          <motion.span
+                            layoutId="archterior-nav-indicator"
+                            transition={{
+                              type: 'spring',
+                              stiffness: 420,
+                              damping: 34,
+                            }}
+                            className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#1A1816]"
+                          />
+                        )}
+                      </a>
+
+                      <AnimatePresence>
+                        {designersDropdownOpen && (
+                          <motion.div
+                            role="menu"
+                            aria-label="Submenu Gaya Desain"
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 6 }}
+                            transition={{
+                              duration: 0.18,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
+                          >
+                            <div className="min-w-[240px] rounded-2xl border border-[#1A1816]/[0.08] bg-[#FFFFFF] p-2 shadow-[0_14px_36px_rgba(26,24,22,0.10)]">
+                              {DESIGNER_STYLE_SUBMENU.map((styleItem) => (
+                                <button
+                                  key={styleItem.id}
+                                  type="button"
+                                  role="menuitem"
+                                  onClick={() => handleStyleClick(styleItem.id)}
+                                  className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left font-sans text-[13px] text-[#5C5752] transition-colors hover:bg-[#F5F2EC] hover:text-[#1A1816] focus-visible:bg-[#F5F2EC] focus-visible:text-[#1A1816] focus-visible:outline-none"
+                                >
+                                  <span>{styleItem.label}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
                 return (
                   <a
                     key={link.id}
@@ -160,7 +263,7 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-y-0 right-0 flex w-full max-w-[310px] flex-col justify-between border-l border-[#E5E1DA] bg-[#FAF8F5] p-6 text-[#1A1816] shadow-2xl"
+              className="absolute inset-y-0 right-0 flex w-full max-w-[310px] flex-col justify-between overflow-y-auto border-l border-[#E5E1DA] bg-[#FAF8F5] p-6 text-[#1A1816] shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#E5E1DA] pb-5">
@@ -178,31 +281,52 @@ export default function Header({ activeSection, onNavigate }: HeaderProps) {
                 <nav aria-label="Navigasi Mobile" className="mt-6 flex flex-col">
                   {HEADER_NAV_LINKS.map((link) => {
                     const isActive = activeSection === link.id;
+                    const isDesignersLink = link.id === 'designer';
+
                     return (
-                      <a
+                      <div
                         key={link.id}
-                        href={link.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleLinkClick(link.id);
-                        }}
-                        className={`flex items-center justify-between border-b border-[#E5E1DA] py-4 font-sans text-[16px] transition-colors ${
-                          isActive
-                            ? 'font-medium text-[#1A1816]'
-                            : 'text-[#635F5A] hover:text-[#1A1816]'
-                        }`}
+                        className="border-b border-[#E5E1DA]"
                       >
-                        <span>{link.label}</span>
-                        {isActive && (
-                          <span className="h-[1.5px] w-5 bg-[#1A1816]" />
+                        <a
+                          href={link.href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleLinkClick(link.id);
+                          }}
+                          className={`flex items-center justify-between py-4 font-sans text-[16px] transition-colors ${
+                            isActive
+                              ? 'font-medium text-[#1A1816]'
+                              : 'text-[#635F5A] hover:text-[#1A1816]'
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          {isActive && (
+                            <span className="h-[1.5px] w-5 bg-[#1A1816]" />
+                          )}
+                        </a>
+
+                        {isDesignersLink && (
+                          <div className="flex flex-col gap-1 pb-3 pl-4">
+                            {DESIGNER_STYLE_SUBMENU.map((styleItem) => (
+                              <button
+                                key={styleItem.id}
+                                type="button"
+                                onClick={() => handleStyleClick(styleItem.id)}
+                                className="cursor-pointer rounded-lg py-2 text-left font-sans text-[13.5px] text-[#635F5A] transition-colors hover:text-[#1A1816]"
+                              >
+                                {styleItem.label}
+                              </button>
+                            ))}
+                          </div>
                         )}
-                      </a>
+                      </div>
                     );
                   })}
                 </nav>
               </div>
 
-              <div className="border-t border-[#E5E1DA] pt-5">
+              <div className="mt-6 border-t border-[#E5E1DA] pt-5">
                 <p className="font-serif text-[19px] text-[#1A1816]">
                   Layanan Customer Care
                 </p>

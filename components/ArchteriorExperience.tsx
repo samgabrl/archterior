@@ -101,6 +101,7 @@ export default function ArchteriorExperience() {
       if (window.location.hash !== nextHash) {
         window.history.replaceState(null, '', nextHash);
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -125,6 +126,7 @@ export default function ArchteriorExperience() {
       <Header
         activeSection={currentPage}
         onNavigate={handleNavigate}
+        onSelectStyleCategory={handleSelectStyleCategory}
       />
 
       <main>

@@ -97,14 +97,14 @@ export const DIRECTORY_HERO_BG =
 export const HEADER_NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About Us', href: '#about' },
-  { id: 'designer', label: 'Design Styles', href: '#designer' },
+  { id: 'designer', label: 'Designers', href: '#designer' },
   { id: 'services', label: 'Our Services', href: '#service' },
   { id: 'contact', label: 'Support & Feedback', href: '#pengaduan' },
 ] as const;
 
 export const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
-  { id: 'designer', label: 'Design Styles', href: '#designer' },
+  { id: 'designer', label: 'Designers', href: '#designer' },
   { id: 'services', label: 'Our Services', href: '#cara-kerja' },
   { id: 'about', label: 'About Us', href: '#tentang-kami' },
 ] as const;
@@ -790,7 +790,7 @@ export const MATCHMAKING_FAQS: FaqItem[] = [
     question:
       'Bagaimana jika saya belum yakin memilih satu arsitek tertentu?',
     answer:
-      'Anda cukup membuka halaman Gaya Desain untuk membandingkan beberapa desainer sekaligus, lalu menekan tombol Ajukan Proyek. Tim Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2-3 rekomendasi desainer terbaik.',
+      'Anda cukup membuka halaman Designers untuk membandingkan beberapa desainer sekaligus, lalu menekan tombol Ajukan Proyek. Tim Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2-3 rekomendasi desainer terbaik.',
   },
 ];
 

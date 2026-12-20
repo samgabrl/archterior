@@ -441,6 +441,14 @@ export default function ConsultationPage({
                 gambar kerja, sikap arsitek, serta saran pengembangan untuk
                 membantu kami menjaga standar pemilihan desainer Archterior.
               </p>
+              <button
+                type="button"
+                onClick={() => onNavigate('services')}
+                className="group mt-5 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
+              >
+                <span>Baca Panduan &amp; FAQ Layanan</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
             </div>
 
             {/* Minimalist Monochrome Line-Art Cartoon Laptop Card */}

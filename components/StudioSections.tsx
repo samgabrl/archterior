@@ -142,7 +142,7 @@ export default function StudioSections({
           <div className="mb-12 flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
             <div className="text-left">
               <h2 className="max-w-xl font-serif text-[36px] leading-[1.12] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
-                Gaya Desain Interior
+                Karya &amp; Desainer Pilihan
               </h2>
 
               <p className="mt-3 max-w-xl text-left font-sans text-[13.5px] leading-relaxed text-[#635F5A]">

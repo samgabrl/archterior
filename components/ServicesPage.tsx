@@ -69,7 +69,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
           >
             <h1 className="font-serif text-[44px] leading-[1.08] tracking-[-0.02em] text-[#1A1816] sm:text-[56px] lg:text-[68px]">
-              Our Services
+              Layanan Archterior
             </h1>
             <p className="mx-auto mt-5 max-w-2xl font-sans text-[15px] leading-relaxed text-[#4A4642] sm:text-[16px]">
               Proses pemilihan desainer yang dirancang untuk memangkas waktu
@@ -451,6 +451,17 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
               );
             })}
           </div>
+
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => onNavigate('designer')}
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1A1816] px-6 py-3 font-sans text-[13.5px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
+            >
+              <span>Mulai Pilih Desainer</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -535,6 +546,15 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
                   );
                 })}
               </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="group mt-6 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
+              >
+                <span>Masih ada pertanyaan? Hubungi Kami</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
             </div>
           </div>
         </div>
@@ -575,7 +595,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
               onClick={() => onNavigate('designer')}
               className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
             >
-              <span>Jelajahi Gaya Desain</span>
+              <span>Jelajahi Desainer</span>
               <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>

@@ -577,7 +577,7 @@ function DesignerCompareOverlay({
               Belum ada desainer yang dipilih.
             </p>
             <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C5752]">
-              Pilih satu atau lebih desainer interior pada halaman Gaya Desain
+              Pilih satu atau lebih desainer interior pada halaman Designers
               untuk membandingkan karakter ruang, estimasi proyek, dan
               mengajukan proyek sekaligus.
             </p>

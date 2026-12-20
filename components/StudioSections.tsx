@@ -20,7 +20,7 @@ interface HomeProcessStep {
 const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
   {
     id: 'tahap-1',
-    badge: 'Tahap 1',
+    badge: '01',
     title: 'Bandingkan Gaya & Desainer',
     description:
       'Jelajahi 9 interior desainer dari gaya Mid-Century, Neo-Classic, dan Tropical Minimalist. Masukkan pilihan Anda ke daftar Bandingkan untuk melihat estimasi proyek dan biaya desainnya sekaligus.',
@@ -29,7 +29,7 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
   },
   {
     id: 'tahap-2',
-    badge: 'Tahap 2',
+    badge: '02',
     title: 'Isi Rincian Properti & Anggaran',
     description:
       'Lengkapi luas tanah, luas bangunan, fasilitas yang dibutuhkan, serta kisaran anggaran Anda. Satu formulir rincian proyek langsung dikirim ke Tim Archterior lewat WhatsApp.',
@@ -38,7 +38,7 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
   },
   {
     id: 'tahap-3',
-    badge: 'Tahap 3',
+    badge: '03',
     title: 'Sesi Perkenalan dengan Studio',
     description:
       'Tim Archterior mengecek ketersediaan jadwal dan ruang lingkup proyek, lalu menjadwalkan pertemuan awal langsung dengan desainer pilihan Anda tanpa biaya rekomendasi.',
@@ -47,7 +47,7 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
   },
   {
     id: 'tahap-4',
-    badge: 'Tahap 4',
+    badge: '04',
     title: 'Lanjut ke Proposal & Kontrak',
     description:
       'Setelah menemukan arsitek yang cocok, Anda langsung menerima penawaran resmi, gambar kerja teknis, dan jadwal eksekusi dari studio terpilih.',
@@ -230,22 +230,16 @@ export default function StudioSections({
                     }`}
                   >
                     <div>
-                      {/* Step Square-Rounded Button */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveStepIndex(index);
-                        }}
-                        aria-pressed={isActive}
-                        className={`inline-flex cursor-pointer items-center rounded-lg border px-3 py-1.5 font-sans text-[12px] font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 ${
+                      {/* Editorial Serif Step Numeral */}
+                      <span
+                        className={`block font-serif text-[28px] leading-none tracking-[-0.02em] tabular-nums transition-colors duration-200 md:text-[32px] ${
                           isActive
-                            ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
-                            : 'border-[#DFDBD4]/80 bg-[#F2EFEA] text-[#5C5752] hover:border-[#1A1816]/35 hover:text-[#1A1816]'
+                            ? 'text-[#1A1816]'
+                            : 'text-[#A39E96] group-hover:text-[#1A1816]'
                         }`}
                       >
                         {step.badge}
-                      </button>
+                      </span>
 
                       {/* Clean Whitespace Above Step Title */}
                       <h3 className="mt-8 font-sans text-[17px] font-semibold leading-snug text-[#1A1816]">

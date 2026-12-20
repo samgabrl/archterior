@@ -10,7 +10,6 @@ import {
   MATCHMAKING_FAQS,
   MATCHMAKING_STEPS,
   SERVICE_CTA_TEXTURE,
-  SERVICE_JOURNEY_BG,
 } from '@/src/data/designers';
 
 interface ServicesPageProps {
@@ -176,60 +175,105 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* ====================================================================
-          3. SEKSI 02: 4 TAHAPAN REKOMENDASI (Atmospheric Matte Charcoal Band)
+          3. SEKSI 02: LIMA LANGKAH MENEMUKAN DESAINER (Editorial Vertical Timeline)
       ==================================================================== */}
-      <section className="relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden bg-[#1A1816] py-20 text-[#FFFFFF]">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={SERVICE_JOURNEY_BG}
-            alt="Koridor arsitektur modern bernuansa kayu walnut dan pencahayaan hangat"
-            fill
-            sizes="100vw"
-            referrerPolicy="no-referrer"
-            className="object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(26, 24, 22, 0.86) 0%, rgba(26, 24, 22, 0.74) 45%, rgba(26, 24, 22, 0.96) 100%)',
-            }}
-          />
-        </div>
+      <section className="w-full bg-[#EAE5DC] py-20 text-[#1A1816] sm:py-24 lg:py-28">
+        <div className="mx-auto max-w-5xl px-6 md:px-10">
+          {/* Centered Editorial Section Heading (No Eyebrow, No Badge) */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center"
+          >
+            <h2 className="mx-auto max-w-2xl font-serif text-[32px] font-normal leading-[1.18] tracking-[0.01em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
+              Lima Langkah Menemukan Desainer yang Tepat
+            </h2>
+            <div
+              aria-hidden="true"
+              className="mx-auto mt-6 h-px w-28 bg-[#1A1816]/30"
+            />
+          </motion.div>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-12">
-          <p className="font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#A6A19C]">
-            02. EMPAT TAHAP REKOMENDASI
-          </p>
-          <h2 className="mt-2 max-w-2xl font-serif text-[34px] leading-[1.14] text-[#FFFFFF] text-balance sm:text-[44px]">
-            Dari Rincian Ruang Hingga Kesepakatan Studio Terpilih
-          </h2>
-        </div>
+          {/* 5-Step Vertical Editorial Timeline */}
+          <div className="mt-10 md:mt-6">
+            {MATCHMAKING_STEPS.map((step, index) => {
+              const isFirst = index === 0;
+              const isLast = index === MATCHMAKING_STEPS.length - 1;
 
-        <div className="relative z-10 mx-auto mt-14 w-full max-w-7xl px-6 md:px-12">
-          <div className="grid grid-cols-1 gap-8 border-t border-white/[0.15] pt-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/[0.12]">
-            {MATCHMAKING_STEPS.map((step) => (
-              <div
-                key={step.number}
-                className="flex flex-col justify-between lg:px-7 lg:first:pl-0 lg:last:pr-0"
-              >
-                <div>
-                  <p className="font-sans text-[12px] font-medium tracking-[0.16em] text-[#A6A19C] tabular-nums">
-                    {step.number}.
-                  </p>
-                  <h3 className="mt-2.5 font-serif text-[22px] leading-snug text-[#FFFFFF]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 font-sans text-[14px] font-light leading-relaxed text-[#D4D0CA]">
-                    {step.detailedDescription}
-                  </p>
+              return (
+                <div
+                  key={step.number}
+                  className={`grid grid-cols-1 md:grid-cols-[44%_8%_48%] ${
+                    !isLast ? 'pb-14 md:pb-0' : ''
+                  }`}
+                >
+                  {/* Left Column (~44%): Transparent PNG Illustration (No Box, No Border, No Shadow) */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                    className={`flex items-start justify-center ${
+                      !isLast ? 'md:pb-6 lg:pb-8' : ''
+                    }`}
+                  >
+                    <Image
+                      src={step.image}
+                      alt={step.imageAlt}
+                      width={960}
+                      height={720}
+                      sizes="(max-width: 768px) 88vw, 420px"
+                      referrerPolicy="no-referrer"
+                      className="h-auto w-full max-w-[340px] object-contain md:max-w-none"
+                    />
+                  </motion.div>
+
+                  {/* Center Column (~8%): Continuous Hairline Timeline & Solid Dot (Desktop Only) */}
+                  <div
+                    aria-hidden="true"
+                    className="relative hidden md:block md:self-stretch"
+                  >
+                    {!isFirst && (
+                      <div className="absolute left-1/2 top-0 h-[107px] w-px -translate-x-1/2 bg-[#1A1816]/35 lg:h-[108px]" />
+                    )}
+                    {!isLast && (
+                      <div className="absolute bottom-0 left-1/2 top-[107px] w-px -translate-x-1/2 bg-[#1A1816]/35 lg:top-[108px]" />
+                    )}
+                    <span className="absolute left-1/2 top-[102px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#1A1816] lg:top-[103px]" />
+                  </div>
+
+                  {/* Right Column (~48%): Editorial Serif Number, Title & Description */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.06,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className={`mt-5 md:mt-0 md:pt-[84px] ${
+                      !isLast ? 'md:pb-6 lg:pb-8' : ''
+                    }`}
+                  >
+                    <div className="flex items-center gap-4 sm:gap-5">
+                      <span className="shrink-0 font-serif text-[40px] font-light leading-none tracking-[-0.02em] text-[#1A1816] tabular-nums sm:text-[46px] lg:text-[48px]">
+                        {step.number}
+                      </span>
+                      <h3 className="font-sans text-[16px] font-medium uppercase leading-snug tracking-[0.08em] text-[#1A1816] sm:text-[17px]">
+                        {step.title}
+                      </h3>
+                    </div>
+
+                    <p className="mt-4 font-sans text-[15px] leading-relaxed text-[#4A4642] sm:text-[15.5px]">
+                      {step.description}
+                    </p>
+                  </motion.div>
                 </div>
-                <p className="mt-5 border-t border-white/[0.12] pt-3.5 font-sans text-[12px] text-[#A6A19C]">
-                  {step.deliverable}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

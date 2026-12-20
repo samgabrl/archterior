@@ -45,9 +45,9 @@ export interface Designer {
 export interface MatchmakingStep {
   number: string;
   title: string;
-  shortDescription: string;
-  detailedDescription: string;
-  deliverable: string;
+  description: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface CurationPillar {
@@ -666,39 +666,48 @@ export function getDesignerInitials(name: string): string {
 export const MATCHMAKING_STEPS: MatchmakingStep[] = [
   {
     number: '01',
-    title: 'Kirim Rincian & Anggaran',
-    shortDescription:
-      'Sampaikan jenis properti, lokasi, gaya impian, serta kisaran anggaran proyek Anda.',
-    detailedDescription:
-      'Anda mengisi formulir rincian proyek terstruktur mencakup tipe properti, lokasi, luas perkiraan, referensi karakter visual, dan rentang investasi proyek. Tim Archterior memastikan informasi ini siap dievaluasi secara objektif.',
-    deliverable: 'Ringkasan Kebutuhan Proyek & Batas Anggaran',
+    title: 'Pilih Gaya & Bandingkan Desainer',
+    description:
+      'Jelajahi tiga gaya desain utama di Archterior dan lihat portofolio 9 desainer pilihan kami. Masukkan favorit Anda ke fitur Bandingkan untuk melihat kecocokan gaya dan perkiraan biayanya sejak awal.',
+    image: '/assets/aistudio/Code_Generated_Image_70235243.png',
+    imageAlt:
+      'Ilustrasi pasangan duduk di sofa krem melihat contoh material dan laptop di atas meja kopi',
   },
   {
     number: '02',
-    title: 'Pemilihan dan Rekomendasi Desainer',
-    shortDescription:
-      'Tim Archterior mencocokkan kebutuhan Anda dengan 2–3 interior desainer yang paling selaras secara gaya dan kapasitas anggaran.',
-    detailedDescription:
-      'Alih-alih menghubungi puluhan studio tanpa kepastian kecocokan, kami menyaring 9 interior desainer pilihan berdasarkan spesialisasi tipologi ruang, gaya desain, ketersediaan jadwal, serta skala RAB proyek Anda.',
-    deliverable: 'Daftar 2-3 Desainer Pilihan Beserta Perbandingan Biaya Jasa',
+    title: 'Kirim Kebutuhan & Anggaran',
+    description:
+      'Isi formulir singkat berisi jenis properti, lokasi, perkiraan luas, gaya yang disukai, dan kisaran anggaran Anda. Tim Archterior akan merapikan data ini sebagai acuan pencarian.',
+    image: '/assets/aistudio/Code_Generated_Image__1__ad965d3d.png',
+    imageAlt:
+      'Ilustrasi klien memegang papan catatan berdiri meninjau sketsa ukuran dan tata letak ruang tamu',
   },
   {
     number: '03',
-    title: 'Konsultasi Awal',
-    shortDescription:
-      'Kami memfasilitasi pertemuan awal yang terarah antara Anda dan arsitek pilihan tanpa komitmen mengikat.',
-    detailedDescription:
-      'Archterior menjadwalkan sesi perkenalan langsung (daring maupun tatap muka) dengan agenda diskusi yang jelas agar Anda dapat menilai kecocokan komunikasi, proses kerja, dan visi desain tiap desainer.',
-    deliverable: 'Konsultasi Awal Terfasilitasi Tanpa Komitmen',
+    title: 'Rekomendasi Desainer yang Sesuai',
+    description:
+      'Anda tidak perlu lagi menghubungi banyak studio satu per satu. Kami memilihkan 2 sampai 3 desainer terbaik yang paling cocok dengan jenis ruang, selera desain, jadwal, dan anggaran Anda.',
+    image: '/assets/aistudio/Code_Generated_Image__2__5f6ad2fb.png',
+    imageAlt:
+      'Ilustrasi tim meninjau pilihan papan referensi dan contoh material di atas meja travertine',
   },
   {
     number: '04',
-    title: 'Kesepakatan Transparan',
-    shortDescription:
-      'Lanjutkan kontrak desain dan eksekusi langsung dengan studio terpilih secara aman dan terukur.',
-    detailedDescription:
-      'Setelah menemukan desainer yang paling tepat, Anda melanjutkan proposal resmi, survei lokasi, dan perjanjian kerja secara langsung bersama studio terpilih dengan struktur biaya yang terbuka sejak awal.',
-    deliverable: 'Transisi Resmi ke Proposal & Kontrak Studio Terpilih',
+    title: 'Konsultasi Awal',
+    description:
+      'Kami jadwalkan obrolan awal bersama desainer pilihan secara online maupun tatap muka. Anda bisa berdiskusi langsung untuk menilai kecocokan komunikasi dan cara kerja studio tanpa tekanan.',
+    image: '/assets/aistudio/Code_Generated_Image__3__d5c2df01.png',
+    imageAlt:
+      'Ilustrasi klien dan desainer interior berdiskusi santai di meja kayu bulat bersama buku portofolio',
+  },
+  {
+    number: '05',
+    title: 'Kesepakatan yang Jelas & Terbuka',
+    description:
+      'Setelah menemukan desainer yang cocok, Anda bisa langsung melanjutkan survei lokasi, penawaran resmi, dan kontrak kerja bersama studio pilihan. Seluruh rincian biaya disampaikan secara terbuka sejak awal.',
+    image: '/assets/aistudio/Code_Generated_Image__4__207a6f00.png',
+    imageAlt:
+      'Ilustrasi klien dan desainer interior berjabat tangan sepakat di depan sketsa ruang makan',
   },
 ];
 

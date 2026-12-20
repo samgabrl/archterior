@@ -10,19 +10,14 @@ export type PageId = 'home' | 'designer' | 'services' | 'about' | 'contact';
 
 interface HeaderProps {
   activeSection: PageId;
-  theme?: 'dark' | 'light';
   onNavigate: (page: PageId) => void;
 }
 
-export default function Header({
-  activeSection,
-  theme = 'light',
-  onNavigate,
-}: HeaderProps) {
+const ARCHTERIOR_WHATSAPP_URL = 'https://wa.me/6285713647127';
+
+export default function Header({ activeSection, onNavigate }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const isLight = theme === 'light';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,39 +43,40 @@ export default function Header({
     onNavigate(page);
   };
 
-  const useLightText = !isLight && !isScrolled;
-
-  const headerBarClasses = isScrolled
-    ? 'bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E5E1DA] py-3.5 shadow-[0_6px_24px_rgba(26,24,22,0.05)]'
-    : useLightText
-      ? 'bg-gradient-to-b from-black/55 via-black/25 to-transparent py-5 sm:py-6'
-      : 'bg-transparent py-5 sm:py-6';
-
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerBarClasses}`}
+        className={`pointer-events-none fixed inset-x-0 top-0 z-50 px-4 transition-all duration-300 sm:px-8 xl:px-10 ${
+          isScrolled ? 'pt-2.5 sm:pt-3' : 'pt-4 sm:pt-5'
+        }`}
       >
-        <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:gap-4 sm:px-8 xl:gap-6 xl:px-12">
-          {/* Left Column: 5 Nav Links (Desktop) / Hamburger (Mobile) */}
-          <div className="flex min-w-0 items-center justify-start">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Buka menu navigasi"
-              aria-expanded={mobileMenuOpen}
-              className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 lg:hidden ${
-                useLightText
-                  ? 'border-white/35 bg-black/35 text-[#FFFFFF] backdrop-blur-xs hover:border-[#FFFFFF] hover:bg-white/15 focus-visible:ring-[#FFFFFF]'
-                  : 'border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:ring-[#1A1816]'
-              }`}
+        <div
+          className={`pointer-events-auto mx-auto grid h-[62px] max-w-[1360px] grid-cols-[auto_1fr_auto] items-center gap-4 rounded-full border border-[#1A1816]/[0.07] px-5 transition-all duration-300 sm:h-[68px] sm:px-8 lg:grid-cols-[1fr_auto_1fr] xl:px-10 ${
+            isScrolled
+              ? 'bg-[#FFFFFF]/95 shadow-[0_12px_34px_rgba(26,24,22,0.12)] backdrop-blur-md'
+              : 'bg-[#FFFFFF] shadow-[0_8px_28px_rgba(26,24,22,0.08)]'
+          }`}
+        >
+          {/* Left Column: Archterior Wordmark Logo */}
+          <div className="flex items-center justify-start">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                handleLinkClick('home');
+              }}
+              aria-label="Archterior - Kembali ke Beranda"
+              className="shrink-0 rounded-sm py-1 transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFFFFF]"
             >
-              <Menu className="h-[18px] w-[18px] stroke-[1.75]" />
-            </button>
+              <ArchteriorLogo variant="dark" size="md" />
+            </a>
+          </div>
 
+          {/* Center Column: 5 Direct Desktop Nav Links */}
+          <div className="flex items-center justify-center">
             <nav
               aria-label="Navigasi Utama"
-              className="hidden items-center gap-3 lg:flex xl:gap-5"
+              className="hidden items-center gap-6 lg:flex xl:gap-8"
             >
               {HEADER_NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
@@ -92,14 +88,10 @@ export default function Header({
                       e.preventDefault();
                       handleLinkClick(link.id);
                     }}
-                    className={`relative shrink-0 whitespace-nowrap py-1 font-sans text-[11.5px] tracking-[0.015em] transition-colors duration-200 focus-visible:outline-none focus-visible:underline xl:text-[13px] ${
-                      useLightText
-                        ? isActive
-                          ? 'font-medium text-[#FFFFFF]'
-                          : 'text-[#F2EFEA]/90 hover:text-[#FFFFFF]'
-                        : isActive
-                          ? 'font-medium text-[#1A1816]'
-                          : 'text-[#5C5752] hover:text-[#1A1816]'
+                    className={`relative shrink-0 whitespace-nowrap py-1 font-sans text-[13px] tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:underline xl:text-[13.5px] ${
+                      isActive
+                        ? 'font-medium text-[#1A1816]'
+                        : 'text-[#5C5752] hover:text-[#1A1816]'
                     }`}
                   >
                     {link.label}
@@ -111,9 +103,7 @@ export default function Header({
                           stiffness: 420,
                           damping: 34,
                         }}
-                        className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] ${
-                          useLightText ? 'bg-[#FFFFFF]' : 'bg-[#1A1816]'
-                        }`}
+                        className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#1A1816]"
                       />
                     )}
                   </a>
@@ -122,39 +112,32 @@ export default function Header({
             </nav>
           </div>
 
-          {/* Center Column: New Archterior Wordmark Logo */}
-          <div className="flex items-center justify-center">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick('home');
-              }}
-              aria-label="Archterior - Kembali ke Beranda"
-              className={`shrink-0 rounded-sm px-1 py-1 transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${
-                useLightText
-                  ? 'focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-[#1A1816]'
-                  : 'focus-visible:ring-[#1A1816] focus-visible:ring-offset-[#FAF8F5]'
-              }`}
-            >
-              <ArchteriorLogo
-                variant={useLightText ? 'light' : 'dark'}
-                size="md"
-              />
-            </a>
-          </div>
-
-          {/* Right Column: Balanced Spacer to keep Archterior logo centered */}
+          {/* Right Column: Desktop Consultation Action / Mobile Hamburger */}
           <div className="flex items-center justify-end">
-            <div
-              aria-hidden="true"
-              className="h-10 w-10 shrink-0 lg:h-auto lg:w-auto"
-            />
+            <a
+              href={ARCHTERIOR_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Konsultasi melalui WhatsApp Archterior"
+              className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-5 py-2.5 font-sans text-[12.5px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 lg:inline-flex"
+            >
+              Konsultasi
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Buka menu navigasi"
+              aria-expanded={mobileMenuOpen}
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#E5E1DA] bg-[#FAF8F5] text-[#1A1816] transition-colors duration-200 hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] lg:hidden"
+            >
+              <Menu className="h-[18px] w-[18px] stroke-[1.75]" />
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Responsive Mobile Navigation Drawer (Opens from Left to match Left Hamburger) */}
+      {/* Responsive Mobile Navigation Drawer (Opens from Right to match Right Hamburger) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <div
@@ -173,11 +156,11 @@ export default function Header({
             />
 
             <motion.aside
-              initial={{ x: '-100%' }}
+              initial={{ x: '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
+              exit={{ x: '100%' }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-y-0 left-0 flex w-full max-w-[310px] flex-col justify-between border-r border-[#E5E1DA] bg-[#FAF8F5] p-6 text-[#1A1816] shadow-2xl"
+              className="absolute inset-y-0 right-0 flex w-full max-w-[310px] flex-col justify-between border-l border-[#E5E1DA] bg-[#FAF8F5] p-6 text-[#1A1816] shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#E5E1DA] pb-5">

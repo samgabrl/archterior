@@ -1,9 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { HOME_ABOUT_TEASER_IMAGE } from '@/src/data/designers';
+import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 
 interface HomeAboutTeaserProps {
   onLearnMore: () => void;
@@ -50,14 +49,12 @@ export default function HomeAboutTeaser({
               className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-[24px] border border-[#DFDBD4] sm:translate-x-4 sm:translate-y-4"
             />
 
-            <div className="group relative z-10 aspect-[4/5] w-full overflow-hidden rounded-[24px] bg-[#E6E2DC]">
-              <Image
-                src={HOME_ABOUT_TEASER_IMAGE}
-                alt="Ruang keluarga arsitektural minimalis hangat dengan panel kayu ek, batu travertine, dan pencahayaan alami"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            <div className="relative z-10">
+              <BeforeAfterSlider
+                leftImageSrc="/assets/aistudio/Gemini_Generated_Image_ed9d25e16c1a27ca__2__5ff27fad.webp"
+                leftImageAlt="Realisasi interior ruang makan dan ruang keluarga bernuansa kayu walnut dan rak batu travertine"
+                rightImageSrc="/assets/aistudio/Gemini_Generated_Image_ed9d25e16c1a27ca__1__fa1729e5.webp"
+                rightImageAlt="Sketsa garis arsitektur ruang makan dan ruang keluarga yang sejajar dengan realisasi interior"
               />
             </div>
           </div>

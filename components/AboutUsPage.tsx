@@ -1152,7 +1152,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
       {/* ====================================================================
           SECTION 1: BAGIAN PEMBUKA (Wide Centered Hero + 6 Sharp Square Photos)
       ==================================================================== */}
-      <section className="w-full overflow-x-clip bg-[#FAF8F5] py-24 sm:py-28 md:py-36">
+      <section className="w-full overflow-x-clip bg-[#FAF8F5] pb-24 pt-28 sm:pb-28 sm:pt-32 md:pb-36 md:pt-36">
         <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 sm:pt-4 lg:px-12 lg:pt-0">
           {/* Mobile & Tablet (< 1024px): Baris Atas 2 Foto Kotak (Kiri Atas blur & Kanan Atas tajam) */}
           <div className="mb-10 flex items-start justify-between gap-4 sm:mb-12 lg:hidden">

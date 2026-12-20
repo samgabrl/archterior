@@ -124,7 +124,6 @@ export default function ArchteriorExperience() {
     >
       <Header
         activeSection={currentPage}
-        theme={isLightHeader ? 'light' : 'dark'}
         onNavigate={handleNavigate}
       />
 

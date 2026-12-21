@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
@@ -10,25 +11,95 @@ interface HomeAboutTeaserProps {
 
 const PLATFORM_HIGHLIGHTS = [
   {
-    value: '9',
+    from: 0,
+    to: 9,
+    suffix: '',
     label: 'Interior Desainer Pilihan',
     subtext: 'Seleksi ketat berdasarkan karya terbangun & karakter gaya',
   },
   {
-    value: '0%',
+    from: 100,
+    to: 0,
+    suffix: '%',
     label: 'Biaya Rekomendasi Awal',
     subtext: 'Seleksi rincian proyek & sesi Konsultasi Awal gratis bagi klien',
   },
   {
-    value: '100%',
+    from: 0,
+    to: 100,
+    suffix: '%',
     label: 'Transparansi Estimasi',
     subtext: 'Kisaran anggaran proyek & biaya studio terbuka sebelum kontak',
   },
 ] as const;
 
+const METRIC_DELAYS = [0.1, 0.22, 0.34] as const;
+
+function easeOutCubic(t: number) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
 export default function HomeAboutTeaser({
   onLearnMore,
 }: HomeAboutTeaserProps) {
+  const statsRef = useRef<HTMLDivElement | null>(null);
+  const hasAnimatedStatsRef = useRef(false);
+  const [metricValues, setMetricValues] = useState<number[]>(() =>
+    PLATFORM_HIGHLIGHTS.map((item) => item.from)
+  );
+
+  useEffect(() => {
+    const node = statsRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+
+    let rafId: number | null = null;
+    const DURATION_MS = 1400;
+
+    const startCounters = () => {
+      if (hasAnimatedStatsRef.current) return;
+      hasAnimatedStatsRef.current = true;
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - startTime) / DURATION_MS);
+        const eased = easeOutCubic(progress);
+
+        setMetricValues(
+          PLATFORM_HIGHLIGHTS.map((item) =>
+            Math.round(item.from + (item.to - item.from) * eased)
+          )
+        );
+
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      };
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          startCounters();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
+
   return (
     <section
       id="home-about-teaser"
@@ -44,10 +115,20 @@ export default function HomeAboutTeaser({
           className="relative lg:col-span-5"
         >
           <div className="relative mx-auto max-w-[460px] lg:max-w-none">
-            <div
+            <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-[24px] border border-[#DFDBD4] sm:translate-x-4 sm:translate-y-4"
-            />
+              initial={{ opacity: 0, x: -12, y: -12 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.75,
+                delay: 0.25,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="pointer-events-none absolute inset-0"
+            >
+              <div className="h-full w-full translate-x-3 translate-y-3 rounded-[24px] border border-[#DFDBD4] sm:translate-x-4 sm:translate-y-4" />
+            </motion.div>
 
             <div className="relative z-10">
               <BeforeAfterSlider
@@ -91,32 +172,57 @@ export default function HomeAboutTeaser({
             benar-benar sesuai dengan kebutuhan ruang dan anggaran proyek Anda.
           </motion.p>
 
-          {/* Key Platform Metrics */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.6,
-              delay: 0.16,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="mb-10 grid grid-cols-1 gap-6 border-y border-[#E5E1DA] py-7 sm:grid-cols-3"
-          >
-            {PLATFORM_HIGHLIGHTS.map((metric) => (
-              <div key={metric.label}>
-                <p className="font-serif text-[32px] leading-none text-[#1A1816] tabular-nums sm:text-[36px]">
-                  {metric.value}
-                </p>
-                <p className="mt-1.5 font-sans text-[14px] font-medium text-[#1A1816]">
-                  {metric.label}
-                </p>
-                <p className="mt-1 font-sans text-[12.5px] leading-snug text-[#635F5A]">
-                  {metric.subtext}
-                </p>
-              </div>
-            ))}
-          </motion.div>
+          {/* Key Platform Metrics with Animated Hairlines & Counting Numbers */}
+          <div ref={statsRef} className="relative mb-10 py-7">
+            <motion.span
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-[#E5E1DA]"
+            />
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+              {PLATFORM_HIGHLIGHTS.map((metric, idx) => (
+                <motion.div
+                  key={metric.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: METRIC_DELAYS[idx],
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <p className="font-serif text-[32px] leading-none text-[#1A1816] tabular-nums sm:text-[36px]">
+                    {metricValues[idx]}
+                    {metric.suffix}
+                  </p>
+                  <p className="mt-1.5 font-sans text-[14px] font-medium text-[#1A1816]">
+                    {metric.label}
+                  </p>
+                  <p className="mt-1 font-sans text-[12.5px] leading-snug text-[#635F5A]">
+                    {metric.subtext}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.span
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.75,
+                delay: 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-[#E5E1DA]"
+            />
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -131,10 +237,10 @@ export default function HomeAboutTeaser({
             <button
               type="button"
               onClick={onLearnMore}
-              className="group inline-flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#1A1816] px-8 py-4 font-sans text-[15px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]"
+              className="group inline-flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#1A1816] px-8 py-4 font-sans text-[15px] font-medium text-[#FFFFFF] transition-all duration-200 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]"
             >
               <span>Tentang Peran Archterior</span>
-              <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
+              <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1.5" />
             </button>
           </motion.div>
         </div>

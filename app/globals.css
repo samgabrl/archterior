@@ -127,3 +127,33 @@
   animation: aboutCutoutFloat 5.5s ease-in-out infinite;
   will-change: transform;
 }
+
+@keyframes servicesDioramaFloat {
+  0%, 100% {
+    transform: translate3d(0, -7px, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+@keyframes servicesDioramaShadow {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+.services-diorama-float {
+  animation: servicesDioramaFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.services-diorama-shadow {
+  animation: servicesDioramaShadow 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}

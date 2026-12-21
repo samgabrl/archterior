@@ -43,14 +43,22 @@ const PAGE_TO_HASH: Record<PageId, string> = {
 };
 
 const PAGE_MOTION = {
-  initial: { opacity: 0, y: 10 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -6 },
-  transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
+  initial: { opacity: 0, y: 14 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+  },
+  exit: {
+    opacity: 0,
+    y: -8,
+    transition: { duration: 0.22, ease: [0.4, 0, 1, 1] as const },
+  },
 };
 
 export default function ArchteriorExperience() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
+  const [navProgressKey, setNavProgressKey] = useState(0);
   const [selectedDesigner, setSelectedDesigner] = useState<Designer | null>(
     null
   );
@@ -87,14 +95,22 @@ export default function ArchteriorExperience() {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
     setBriefDesigner(null);
+    if (page === currentPage && initialStyleCategory === null) {
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
     setInitialStyleCategory(null);
+    if (page !== currentPage) {
+      setNavProgressKey((prev) => prev + 1);
+    }
     setCurrentPage(page);
     if (typeof window !== 'undefined') {
       const nextHash = PAGE_TO_HASH[page];
       if (window.location.hash !== nextHash) {
         window.history.replaceState(null, '', nextHash);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -102,6 +118,9 @@ export default function ArchteriorExperience() {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
     setBriefDesigner(null);
+    if (currentPage !== 'designer') {
+      setNavProgressKey((prev) => prev + 1);
+    }
     setInitialStyleCategory(styleId);
     setCurrentPage('designer');
     if (typeof window !== 'undefined') {
@@ -109,7 +128,6 @@ export default function ArchteriorExperience() {
       if (window.location.hash !== nextHash) {
         window.history.replaceState(null, '', nextHash);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -128,8 +146,22 @@ export default function ArchteriorExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <IntroPreloader />
+      {navProgressKey > 0 && (
+        <motion.div
+          key={navProgressKey}
+          aria-hidden="true"
+          initial={{ scaleX: 0, opacity: 1 }}
+          animate={{ scaleX: 1, opacity: [1, 1, 0] }}
+          transition={{
+            duration: 0.45,
+            ease: [0.22, 1, 0.36, 1],
+            opacity: { duration: 0.45, times: [0, 0.72, 1], ease: 'easeOut' },
+          }}
+          className="pointer-events-none fixed left-0 top-0 z-[90] h-[2px] w-full origin-left bg-[#1A1816]/80"
+        />
+      )}
       <div
-        className={`min-h-screen w-full overflow-x-clip ${
+        className={`min-h-screen w-full overflow-x-clip transition-colors duration-500 ease-out ${
           isLightHeader ? 'bg-[#FAF8F5]' : 'bg-[#1A1816]'
         }`}
       >
@@ -140,7 +172,18 @@ export default function ArchteriorExperience() {
         />
 
         <main>
-          <AnimatePresence mode="wait">
+          <AnimatePresence
+            mode="wait"
+            onExitComplete={() => {
+              if (typeof window !== 'undefined') {
+                window.scrollTo({
+                  top: 0,
+                  left: 0,
+                  behavior: 'instant' as ScrollBehavior,
+                });
+              }
+            }}
+          >
             {currentPage === 'designer' ? (
               <motion.div
                 key={`designer-page-${initialStyleCategory ?? 'overview'}`}

@@ -138,11 +138,11 @@ export default function Header({
                         />
                         {isActive && (
                           <motion.span
-                            layoutId="archterior-nav-indicator"
+                            layoutId="headerActiveNavIndicator"
                             transition={{
                               type: 'spring',
-                              stiffness: 420,
-                              damping: 34,
+                              stiffness: 380,
+                              damping: 32,
                             }}
                             className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#1A1816]"
                           />
@@ -200,11 +200,11 @@ export default function Header({
                     {link.label}
                     {isActive && (
                       <motion.span
-                        layoutId="archterior-nav-indicator"
+                        layoutId="headerActiveNavIndicator"
                         transition={{
                           type: 'spring',
-                          stiffness: 420,
-                          damping: 34,
+                          stiffness: 380,
+                          damping: 32,
                         }}
                         className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#1A1816]"
                       />

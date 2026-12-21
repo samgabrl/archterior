@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import ArchteriorLogo from '@/components/ArchteriorLogo';
 import type { DesignStyleId } from '@/components/PortfolioPage';
 import { HEADER_NAV_LINKS } from '@/src/data/designers';
@@ -263,7 +263,7 @@ export default function Header({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-y-0 right-0 flex w-full max-w-[310px] flex-col justify-between overflow-y-auto border-l border-[#E5E1DA] bg-[#FAF8F5] p-6 text-[#1A1816] shadow-2xl"
+              className="absolute inset-y-0 right-0 flex w-full max-w-[310px] flex-col overflow-y-auto border-l border-[#E5E1DA] bg-[#FAF8F5] p-6 text-[#1A1816] shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#E5E1DA] pb-5">
@@ -324,24 +324,6 @@ export default function Header({
                     );
                   })}
                 </nav>
-              </div>
-
-              <div className="mt-6 border-t border-[#E5E1DA] pt-5">
-                <p className="font-serif text-[19px] text-[#1A1816]">
-                  Layanan Customer Care
-                </p>
-                <p className="mt-1 font-sans text-[13px] leading-relaxed text-[#635F5A]">
-                  Sampaikan kendala layanan, evaluasi desain, atau saran untuk
-                  Tim Archterior.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => handleLinkClick('contact')}
-                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1A1816] px-5 py-3 font-sans text-[13.5px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#33302D]"
-                >
-                  <span>Support &amp; Feedback</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
               </div>
             </motion.aside>
           </div>

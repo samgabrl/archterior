@@ -69,3 +69,17 @@
   animation: archteriorFloatRight 5s ease-in-out infinite;
   will-change: transform;
 }
+
+.intro-video-clip-window {
+  clip-path: inset(calc(50% - 62px) calc(50% - 110px) calc(50% - 62px) calc(50% - 110px));
+}
+
+@media (min-width: 640px) {
+  .intro-video-clip-window {
+    clip-path: inset(calc(50% - 76px) calc(50% - 135px) calc(50% - 76px) calc(50% - 135px));
+  }
+}
+
+.intro-video-clip-full {
+  clip-path: inset(0% 0% 0% 0%);
+}

@@ -13,6 +13,7 @@ import ConsultationPage from '@/components/ConsultationPage';
 import DesignerDetailModal from '@/components/DesignerDetailModal';
 import DesignerBriefModal from '@/components/DesignerBriefModal';
 import PortfolioGalleryModal from '@/components/PortfolioGalleryModal';
+import IntroPreloader from '@/components/IntroPreloader';
 import Footer from '@/components/Footer';
 import type { Designer } from '@/src/data/designers';
 
@@ -126,6 +127,7 @@ export default function ArchteriorExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <IntroPreloader />
       <div
         className={`min-h-screen w-full overflow-x-clip ${
           isLightHeader ? 'bg-[#FAF8F5]' : 'bg-[#1A1816]'

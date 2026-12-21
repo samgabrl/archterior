@@ -57,71 +57,103 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
       ==================================================================== */}
       <section className="relative flex min-h-[720px] flex-col justify-between overflow-hidden border-b border-[#E5DFD5] bg-[#F3EFE6] pt-24 sm:pt-28 lg:min-h-[840px] lg:pt-32">
         {/* Aset 1 (Kiri Atas): Ranting botanikal artistik */}
-        <Image
-          src={ABOUT_IMAGES.heroBranch}
-          alt=""
-          aria-hidden="true"
-          width={2304}
-          height={1728}
-          priority
-          sizes="(max-width: 640px) 160px, (max-width: 1024px) 230px, 300px"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute left-0 top-16 z-10 w-[160px] select-none object-contain opacity-90 sm:top-20 sm:w-[230px] lg:w-[300px]"
-        />
+        <motion.div
+          initial={{ opacity: 0, x: -24, rotate: -3 }}
+          animate={{ opacity: 1, x: 0, rotate: 0 }}
+          transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
+          style={{ transformOrigin: 'top left' }}
+          className="pointer-events-none absolute left-0 top-16 z-10 w-[160px] sm:top-20 sm:w-[230px] lg:w-[300px]"
+        >
+          <div className="aboutBranchSway">
+            <Image
+              src={ABOUT_IMAGES.heroBranch}
+              alt=""
+              aria-hidden="true"
+              width={2304}
+              height={1728}
+              priority
+              sizes="(max-width: 640px) 160px, (max-width: 1024px) 230px, 300px"
+              referrerPolicy="no-referrer"
+              className="h-auto w-full select-none object-contain opacity-90"
+            />
+          </div>
+        </motion.div>
 
         {/* Aset 2 (Tengah Atas): Lampu gantung drum alabaster dan perunggu */}
-        <Image
-          src={ABOUT_IMAGES.heroPendant}
-          alt=""
-          aria-hidden="true"
-          width={2304}
-          height={1728}
-          priority
-          sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute left-1/2 top-14 z-10 w-[150px] -translate-x-1/2 select-none object-contain sm:top-16 sm:w-[200px] md:left-[47%] lg:w-[250px]"
-        />
+        <div className="pointer-events-none absolute left-1/2 top-14 z-10 w-[150px] -translate-x-1/2 sm:top-16 sm:w-[200px] md:left-[47%] lg:w-[250px]">
+          <motion.div
+            initial={{ opacity: 0, y: -28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.1, ease: EASE_OUT_EXPO }}
+          >
+            <div className="aboutPendantSwing">
+              <Image
+                src={ABOUT_IMAGES.heroPendant}
+                alt=""
+                aria-hidden="true"
+                width={2304}
+                height={1728}
+                priority
+                sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
+                referrerPolicy="no-referrer"
+                className="h-auto w-full select-none object-contain"
+              />
+            </div>
+          </motion.div>
+        </div>
 
         {/* Aset 3 (Sisi Kanan): Lukisan abstrak, lampu lantai kayu walnut, dan tirai linen tipis */}
-        <Image
-          src={ABOUT_IMAGES.heroRightScene}
-          alt=""
-          aria-hidden="true"
-          width={1728}
-          height={2304}
-          priority
-          sizes="(max-width: 1024px) 300px, (max-width: 1280px) 410px, 460px"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute right-0 top-16 z-10 hidden w-[300px] select-none object-contain md:block lg:top-20 lg:w-[410px] xl:w-[460px]"
-        />
+        <motion.div
+          initial={{ opacity: 0, x: 28 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT_EXPO }}
+          className="pointer-events-none absolute right-0 top-16 z-10 hidden w-[300px] md:block lg:top-20 lg:w-[410px] xl:w-[460px]"
+        >
+          <Image
+            src={ABOUT_IMAGES.heroRightScene}
+            alt=""
+            aria-hidden="true"
+            width={1728}
+            height={2304}
+            priority
+            sizes="(max-width: 1024px) 300px, (max-width: 1280px) 410px, 460px"
+            referrerPolicy="no-referrer"
+            className="h-auto w-full select-none object-contain"
+          />
+        </motion.div>
 
         {/* Blok Judul dan Deskripsi (Ruang Kosong Kiri-Tengah) */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-          className="relative z-30 mx-auto w-full max-w-[1280px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14 lg:pt-32"
-        >
+        <div className="relative z-30 mx-auto w-full max-w-[1280px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14 lg:pt-32">
           <div className="mx-auto max-w-[540px] text-center md:mx-0 md:ml-[2%] md:max-w-[400px] md:text-left lg:ml-[5%] lg:max-w-[480px] xl:ml-[7%] xl:max-w-[540px]">
-            <h1 className="font-serif text-[36px] leading-[1.08] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[46px] lg:text-[54px]">
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: EASE_OUT_EXPO }}
+              className="font-serif text-[36px] leading-[1.08] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[46px] lg:text-[54px]"
+            >
               Mengenal Archterior dan Peran Kami
-            </h1>
+            </motion.h1>
 
-            <p className="mt-5 font-sans text-[14.5px] leading-[1.7] text-[#5C5752] text-pretty sm:text-[15.5px]">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.24, ease: EASE_OUT_EXPO }}
+              className="mt-5 font-sans text-[14.5px] leading-[1.7] text-[#5C5752] text-pretty sm:text-[15.5px]"
+            >
               Archterior membantu Anda menemukan desainer interior yang sesuai
               dengan selera, kebutuhan, dan anggaran proyek Anda. Kami ingin
               membuat proses mencari desainer interior menjadi lebih mudah,
               praktis, dan terarah, sehingga Anda bisa lebih fokus mewujudkan
               ruang yang diinginkan.
-            </p>
+            </motion.p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Aset 4 (Bawah): Rangkaian sofa gelap, karpet jute bundar, meja kopi, dan kursi rotan */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT_EXPO }}
+          initial={{ opacity: 0, y: 28, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.22, ease: EASE_OUT_EXPO }}
           className="pointer-events-none relative z-20 mx-auto -mt-2 w-full max-w-[1140px] px-4 pb-6 sm:-mt-6 lg:-mt-16 lg:pb-10"
         >
           <Image

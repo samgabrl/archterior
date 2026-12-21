@@ -83,3 +83,33 @@
 .intro-video-clip-full {
   clip-path: inset(0% 0% 0% 0%);
 }
+
+@keyframes aboutBranchSway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes aboutPendantSwing {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+.aboutBranchSway {
+  transform-origin: top left;
+  animation: aboutBranchSway 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aboutPendantSwing {
+  transform-origin: top center;
+  animation: aboutPendantSwing 5.8s ease-in-out infinite;
+  will-change: transform;
+}

@@ -301,29 +301,46 @@ export default function PortfolioPage({
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Editorial Intro Header */}
-              <div className="mx-auto max-w-7xl px-6 pb-10 pt-28 md:px-12 md:pt-36">
-                <div className="max-w-2xl">
-                  <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#85807A]">
-                    • PILIH ALIRAN DESAIN
-                  </p>
-                  <h2 className="mt-3 font-serif text-3xl leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance md:text-5xl">
-                    Temukan Desain Interior yang Sesuai dengan Gaya Anda.
-                  </h2>
-                  <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
-                    Jelajahi berbagai karakter dan aliran gaya desain interior
-                    pilihan yang diseleksi untuk membantu Anda menemukan
-                    estetika
-                    ruang paling tepat sebelum terhubung dengan desainer
-                    spesialis kami.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('services')}
-                    className="group mt-4 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
-                  >
-                    <span>Pelajari Alur Rekomendasi</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </button>
+              <div className="mx-auto max-w-7xl px-6 pb-10 pt-28 md:px-12 md:pt-36 lg:pb-12">
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+                  {/* Kolom Kiri: Teks Pengantar & Tombol Shortcut */}
+                  <div className="lg:col-span-6">
+                    <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#85807A]">
+                      • PILIH ALIRAN DESAIN
+                    </p>
+                    <h2 className="mt-3 font-serif text-3xl leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance md:text-5xl">
+                      Temukan Desain Interior yang Sesuai dengan Gaya Anda.
+                    </h2>
+                    <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
+                      Jelajahi berbagai karakter dan aliran gaya desain interior
+                      pilihan yang diseleksi untuk membantu Anda menemukan
+                      estetika
+                      ruang paling tepat sebelum terhubung dengan desainer
+                      spesialis kami.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('services')}
+                      className="group mt-4 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
+                    >
+                      <span>Pelajari Alur Rekomendasi</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
+
+                  {/* Kolom Kanan: Kolase Material Mid-Century Modern */}
+                  <div className="flex items-center justify-center rounded-none border-0 bg-transparent p-0 shadow-none lg:col-span-6 lg:justify-end">
+                    <Image
+                      src="/assets/aistudio/Gemini_Generated_Image_56bf7fa5af66d1e9_11zon_1fd59fc8.webp"
+                      alt="Kolase moodboard material Mid-Century Modern dengan kayu walnut hangat, beludru terakota, kain bouclé dan linen, aksen kuningan, keramik terakota bergalur, travertine, dan marmer hijau"
+                      width={2304}
+                      height={1728}
+                      priority
+                      sizes="(max-width: 640px) 440px, (max-width: 1024px) 500px, 540px"
+                      referrerPolicy="no-referrer"
+                      className="pointer-events-none block h-auto w-full max-w-[440px] select-none rounded-none border-0 bg-transparent object-contain shadow-none mix-blend-multiply sm:max-w-[500px] lg:max-w-[540px]"
+                    />
+                  </div>
                 </div>
               </div>
 

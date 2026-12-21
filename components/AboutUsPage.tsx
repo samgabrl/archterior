@@ -10,15 +10,18 @@ interface AboutUsPageProps {
 }
 
 const ABOUT_IMAGES = {
-  heroLeftTop: '/images/designers/revano-1.jpg',
-  heroLeftMid: '/assets/services/service_3d_visualization_1795238359909.jpg',
-  heroLeftBottom: '/images/designers/eko-2.jpg',
-  heroRightTop: '/images/designers/shirley-3.jpg',
-  heroRightMid: '/images/designers/shirley-1.jpg',
-  heroRightBottom: '/images/designers/vivian-2.webp',
+  heroBranch:
+    '/assets/aistudio/Gemini_Generated_Image_cf6c606a4d8ba933_032fded7.webp',
+  heroPendant:
+    '/assets/aistudio/Gemini_Generated_Image_cf6c606a4d8ba933__1__7cca78a7.webp',
+  heroRightScene:
+    '/assets/aistudio/Gemini_Generated_Image_cf6c606a4d8ba933__2__271750fe.webp',
+  heroFurniture:
+    '/assets/aistudio/Gemini_Generated_Image_cf6c606a4d8ba933__3__4c5dcf1e.webp',
   backgroundCutout:
     '/assets/aistudio/Gemini_Generated_Image_6431485082941347__1__711f04cc.webp',
-  curationMaterial: '/assets/services/service_material_curation_1795238362184.jpg',
+  curationMaterial:
+    '/assets/aistudio/Gemini_Generated_Image_519ec502d06a0b6a_54ac6e72.webp',
   closingBanner:
     '/assets/aistudio/Gemini_Generated_Image_7f1c5765cbf918ea__1__a44d4145.webp',
 } as const;
@@ -50,273 +53,94 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
       className="w-full overflow-x-clip bg-[#FAF8F5] text-[#1A1816]"
     >
       {/* ====================================================================
-          SECTION 1: BAGIAN PEMBUKA (Wide Centered Hero + 6 Sharp Square Photos)
+          SECTION 1: BAGIAN PEMBUKA (Editorial Architectural Collage Hero)
       ==================================================================== */}
-      <section className="w-full overflow-x-clip bg-[#FAF8F5] pb-24 pt-28 sm:pb-28 sm:pt-32 md:pb-36 md:pt-36">
-        <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-8 sm:pt-4 lg:px-12 lg:pt-0">
-          {/* Mobile & Tablet (< 1024px): Baris Atas 2 Foto Kotak (Kiri Atas blur & Kanan Atas tajam) */}
-          <div className="mb-10 flex items-start justify-between gap-4 sm:mb-12 lg:hidden">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-              className="relative ml-[6%] aspect-square h-14 w-14 shrink-0 overflow-hidden rounded-none bg-[#F2EFEA] sm:h-24 sm:w-24 md:h-28 md:w-28"
-            >
-              <Image
-                src={ABOUT_IMAGES.heroLeftTop}
-                alt="Interior ruang bernuansa kayu hangat dan pencahayaan lembut"
-                fill
-                priority
-                sizes="(max-width: 640px) 56px, (max-width: 768px) 96px, 112px"
-                referrerPolicy="no-referrer"
-                className="scale-[1.06] object-cover object-center blur-[1px]"
-              />
-            </motion.div>
+      <section className="relative flex min-h-[720px] flex-col justify-between overflow-hidden border-b border-[#E5DFD5] bg-[#F3EFE6] pt-24 sm:pt-28 lg:min-h-[840px] lg:pt-32">
+        {/* Aset 1 (Kiri Atas): Ranting botanikal artistik */}
+        <Image
+          src={ABOUT_IMAGES.heroBranch}
+          alt=""
+          aria-hidden="true"
+          width={2304}
+          height={1728}
+          priority
+          sizes="(max-width: 640px) 160px, (max-width: 1024px) 230px, 300px"
+          referrerPolicy="no-referrer"
+          className="pointer-events-none absolute left-0 top-16 z-10 w-[160px] select-none object-contain opacity-90 sm:top-20 sm:w-[230px] lg:w-[300px]"
+        />
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.05, ease: EASE_OUT_EXPO }}
-              className="relative mr-[3%] mt-4 aspect-square h-14 w-14 shrink-0 overflow-hidden rounded-none bg-[#F2EFEA] sm:h-24 sm:w-24 md:h-28 md:w-28"
-            >
-              <Image
-                src={ABOUT_IMAGES.heroRightTop}
-                alt="Sudut ruang klasik modern dengan dinding panel hangat dan karya seni"
-                fill
-                sizes="(max-width: 640px) 56px, (max-width: 768px) 96px, 112px"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center"
-              />
-            </motion.div>
+        {/* Aset 2 (Tengah Atas): Lampu gantung drum alabaster dan perunggu */}
+        <Image
+          src={ABOUT_IMAGES.heroPendant}
+          alt=""
+          aria-hidden="true"
+          width={2304}
+          height={1728}
+          priority
+          sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
+          referrerPolicy="no-referrer"
+          className="pointer-events-none absolute left-1/2 top-14 z-10 w-[150px] -translate-x-1/2 select-none object-contain sm:top-16 sm:w-[200px] md:left-[47%] lg:w-[250px]"
+        />
+
+        {/* Aset 3 (Sisi Kanan): Lukisan abstrak, lampu lantai kayu walnut, dan tirai linen tipis */}
+        <Image
+          src={ABOUT_IMAGES.heroRightScene}
+          alt=""
+          aria-hidden="true"
+          width={1728}
+          height={2304}
+          priority
+          sizes="(max-width: 1024px) 300px, (max-width: 1280px) 410px, 460px"
+          referrerPolicy="no-referrer"
+          className="pointer-events-none absolute right-0 top-16 z-10 hidden w-[300px] select-none object-contain md:block lg:top-20 lg:w-[410px] xl:w-[460px]"
+        />
+
+        {/* Blok Judul dan Deskripsi (Ruang Kosong Kiri-Tengah) */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+          className="relative z-30 mx-auto w-full max-w-[1280px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14 lg:pt-32"
+        >
+          <div className="mx-auto max-w-[540px] text-center md:mx-0 md:ml-[2%] md:max-w-[400px] md:text-left lg:ml-[5%] lg:max-w-[480px] xl:ml-[7%] xl:max-w-[540px]">
+            <h1 className="font-serif text-[36px] leading-[1.08] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[46px] lg:text-[54px]">
+              Mengenal Archterior dan Peran Kami
+            </h1>
+
+            <p className="mt-5 font-sans text-[14.5px] leading-[1.7] text-[#5C5752] text-pretty sm:text-[15.5px]">
+              Archterior membantu Anda menemukan desainer interior yang sesuai
+              dengan selera, kebutuhan, dan anggaran proyek Anda. Kami ingin
+              membuat proses mencari desainer interior menjadi lebih mudah,
+              praktis, dan terarah, sehingga Anda bisa lebih fokus mewujudkan
+              ruang yang diinginkan.
+            </p>
           </div>
+        </motion.div>
 
-          {/* Stage Utama Desktop (>= 1024px) & Area Teks Tengah */}
-          <div className="relative flex flex-col items-center justify-center lg:min-h-[600px] lg:py-24 xl:min-h-[640px] xl:py-28">
-            {/* ===== SISI KIRI: 3 FOTO KOTAK (DESKTOP >= 1024px) ===== */}
-            {/* Foto 1 (Kiri Atas - soft blur) */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.04, ease: EASE_OUT_EXPO }}
-              className="pointer-events-none absolute left-[10%] top-2 hidden aspect-square h-24 w-24 overflow-hidden rounded-none bg-[#F2EFEA] lg:block xl:left-[12%] xl:top-3 xl:h-28 xl:w-28"
-            >
-              <Image
-                src={ABOUT_IMAGES.heroLeftTop}
-                alt="Interior ruang bernuansa kayu hangat dan pencahayaan lembut"
-                fill
-                sizes="112px"
-                referrerPolicy="no-referrer"
-                className="scale-[1.06] object-cover object-center blur-[1px]"
-              />
-            </motion.div>
-
-            {/* Foto 2 (Kiri Tengah-Bawah - tajam) */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.56, delay: 0.08, ease: EASE_OUT_EXPO }}
-              className="pointer-events-none absolute left-[1%] top-[41%] hidden aspect-square h-28 w-28 overflow-hidden rounded-none bg-[#F2EFEA] lg:block xl:left-[3%] xl:top-[40%] xl:h-36 xl:w-36"
-            >
-              <Image
-                src={ABOUT_IMAGES.heroLeftMid}
-                alt="Ruang keluarga dan ruang makan interior modern terang dengan bukaan kaca luas"
-                fill
-                priority
-                sizes="(max-width: 1280px) 112px, 144px"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center"
-              />
-            </motion.div>
-
-            {/* Foto 3 (Kiri Bawah - tajam, jauh terpisah dari Foto 2) */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.58, delay: 0.12, ease: EASE_OUT_EXPO }}
-              className="pointer-events-none absolute bottom-2 left-[14%] hidden aspect-square h-24 w-24 overflow-hidden rounded-none bg-[#F2EFEA] lg:block xl:bottom-3 xl:left-[16%] xl:h-28 xl:w-28"
-            >
-              <Image
-                src={ABOUT_IMAGES.heroLeftBottom}
-                alt="Ruang duduk kontemporer dengan panel kayu vertikal dan rak buku terintegrasi"
-                fill
-                sizes="112px"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center"
-              />
-            </motion.div>
-
-            {/* ===== SISI KANAN: 3 FOTO KOTAK (DESKTOP >= 1024px, ANTI-TUMPUK) ===== */}
-            {/* Foto 4 (Kanan Atas - tajam) */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.06, ease: EASE_OUT_EXPO }}
-              className="pointer-events-none absolute right-[5%] top-3 hidden aspect-square h-24 w-24 overflow-hidden rounded-none bg-[#F2EFEA] lg:block xl:right-[7%] xl:top-4 xl:h-28 xl:w-28"
-            >
-              <Image
-                src={ABOUT_IMAGES.heroRightTop}
-                alt="Sudut ruang klasik modern dengan dinding panel hangat dan karya seni"
-                fill
-                sizes="112px"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center"
-              />
-            </motion.div>
-
-            {/* Foto 5 (Kanan Tengah - soft blur, terpisah jelas dari Foto 4 & Foto 6) */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.56, delay: 0.1, ease: EASE_OUT_EXPO }}
-              className="pointer-events-none absolute right-[2%] top-[37%] hidden aspect-square h-28 w-28 overflow-hidden rounded-none bg-[#F2EFEA] lg:block xl:right-[9%] xl:top-[37%] xl:h-32 xl:w-32"
-            >
-              <Image
-                src={ABOUT_IMAGES.heroRightMid}
-                alt="Sudut foyer elegan dengan cermin besar dan pencahayaan hangat"
-                fill
-                sizes="(max-width: 1280px) 112px, 128px"
-                referrerPolicy="no-referrer"
-                className="scale-[1.06] object-cover object-center blur-[1px]"
-              />
-            </motion.div>
-
-            {/* Foto 6 (Kanan Bawah - tajam, terpisah vertikal jauh dari Foto 5) */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.14, ease: EASE_OUT_EXPO }}
-              className="pointer-events-none absolute bottom-2 right-[3%] hidden aspect-square h-28 w-28 overflow-hidden rounded-none bg-[#F2EFEA] lg:block xl:bottom-2 xl:right-[4%] xl:h-36 xl:w-36"
-            >
-              <Image
-                src={ABOUT_IMAGES.heroRightBottom}
-                alt="Ruang makan residensial mewah dengan panel kayu dan pencahayaan hangat"
-                fill
-                sizes="(max-width: 1280px) 112px, 144px"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center"
-              />
-            </motion.div>
-
-            {/* ===== AREA TEKS UTAMA RATA TENGAH (LEBAR MAKSIMAL & PROPORSIONAL) ===== */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-              className="relative z-20 mx-auto w-[90%] text-center sm:w-[88%] lg:w-full lg:max-w-[660px] xl:max-w-3xl"
-            >
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-[#85807A]">
-                &bull; ABOUT US
-              </p>
-
-              <h1 className="mx-auto mt-4 font-serif text-2xl leading-tight tracking-[-0.02em] text-[#1A1816] text-balance sm:text-4xl md:text-5xl">
-                Mengenal Archterior dan Peran Kami
-              </h1>
-
-              <p className="mx-auto mt-6 max-w-xl font-sans text-[15px] leading-[1.8] text-[#635F5A] text-pretty sm:text-[15.5px]">
-                Archterior membantu Anda menemukan desainer interior yang sesuai
-                dengan selera, kebutuhan, dan anggaran proyek Anda. Kami ingin
-                membuat proses mencari desainer interior menjadi lebih mudah,
-                praktis, dan terarah, sehingga Anda bisa lebih fokus mewujudkan
-                ruang yang diinginkan.
-              </p>
-            </motion.div>
-          </div>
-
-          {/* Mobile & Tablet (< 1024px): 4 Foto Kotak Bawah Asimetris & Anti-Tumpuk */}
-          <div className="mt-10 space-y-6 sm:mt-12 sm:space-y-8 lg:hidden">
-            {/* Baris Tengah-Bawah: Foto 2 (Kiri tajam) & Foto 5 (Kanan soft blur) */}
-            <div className="flex items-start justify-between gap-4">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.54,
-                  delay: 0.08,
-                  ease: EASE_OUT_EXPO,
-                }}
-                className="relative ml-[2%] aspect-square h-16 w-16 shrink-0 overflow-hidden rounded-none bg-[#F2EFEA] sm:h-28 sm:w-28 md:h-36 md:w-36"
-              >
-                <Image
-                  src={ABOUT_IMAGES.heroLeftMid}
-                  alt="Ruang keluarga dan ruang makan interior modern terang dengan bukaan kaca luas"
-                  fill
-                  sizes="(max-width: 640px) 64px, (max-width: 768px) 112px, 144px"
-                  referrerPolicy="no-referrer"
-                  className="object-cover object-center"
-                />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.56,
-                  delay: 0.1,
-                  ease: EASE_OUT_EXPO,
-                }}
-                className="relative mr-[10%] mt-3 aspect-square h-16 w-16 shrink-0 overflow-hidden rounded-none bg-[#F2EFEA] sm:mr-[14%] sm:h-28 sm:w-28 md:h-32 md:w-32"
-              >
-                <Image
-                  src={ABOUT_IMAGES.heroRightMid}
-                  alt="Sudut foyer elegan dengan cermin besar dan pencahayaan hangat"
-                  fill
-                  sizes="(max-width: 640px) 64px, (max-width: 768px) 112px, 128px"
-                  referrerPolicy="no-referrer"
-                  className="scale-[1.06] object-cover object-center blur-[1px]"
-                />
-              </motion.div>
-            </div>
-
-            {/* Baris Paling Bawah: Foto 3 (Kiri Bawah tajam) & Foto 6 (Kanan Bawah tajam) */}
-            <div className="flex items-start justify-between gap-4">
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.56,
-                  delay: 0.12,
-                  ease: EASE_OUT_EXPO,
-                }}
-                className="relative ml-[14%] aspect-square h-14 w-14 shrink-0 overflow-hidden rounded-none bg-[#F2EFEA] sm:ml-[18%] sm:h-24 sm:w-24 md:h-28 md:w-28"
-              >
-                <Image
-                  src={ABOUT_IMAGES.heroLeftBottom}
-                  alt="Ruang duduk kontemporer dengan panel kayu vertikal dan rak buku terintegrasi"
-                  fill
-                  sizes="(max-width: 640px) 56px, (max-width: 768px) 96px, 112px"
-                  referrerPolicy="no-referrer"
-                  className="object-cover object-center"
-                />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.58,
-                  delay: 0.14,
-                  ease: EASE_OUT_EXPO,
-                }}
-                className="relative mr-[2%] mt-2 aspect-square h-16 w-16 shrink-0 overflow-hidden rounded-none bg-[#F2EFEA] sm:h-28 sm:w-28 md:h-36 md:w-36"
-              >
-                <Image
-                  src={ABOUT_IMAGES.heroRightBottom}
-                  alt="Ruang makan residensial mewah dengan panel kayu dan pencahayaan hangat"
-                  fill
-                  sizes="(max-width: 640px) 64px, (max-width: 768px) 112px, 144px"
-                  referrerPolicy="no-referrer"
-                  className="object-cover object-center"
-                />
-              </motion.div>
-            </div>
-          </div>
-        </div>
+        {/* Aset 4 (Bawah): Rangkaian sofa gelap, karpet jute bundar, meja kopi, dan kursi rotan */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT_EXPO }}
+          className="pointer-events-none relative z-20 mx-auto -mt-2 w-full max-w-[1140px] px-4 pb-6 sm:-mt-6 lg:-mt-16 lg:pb-10"
+        >
+          <Image
+            src={ABOUT_IMAGES.heroFurniture}
+            alt="Rangkaian furnitur ruang tamu modern dengan sofa gelap, karpet jute bundar, meja samping walnut, meja kopi bundar, dan kursi rotan"
+            width={2688}
+            height={1512}
+            priority
+            sizes="(max-width: 1140px) 100vw, 1140px"
+            referrerPolicy="no-referrer"
+            className="-mt-[18%] h-auto w-full select-none object-contain"
+          />
+        </motion.div>
       </section>
 
       {/* ====================================================================
           SECTION 2: LATAR BELAKANG (Dual-Photo Editorial Split)
       ==================================================================== */}
-      <section className="w-full border-t border-[#E5E1DA] bg-[#F2EFEA] py-20 sm:py-24 lg:py-32">
+      <section className="w-full bg-[#FDFCFA] py-20 sm:py-24 lg:py-32">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Kolom Kiri: Narasi */}
@@ -466,78 +290,70 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
       </section>
 
       {/* ====================================================================
-          SECTION 4: STANDAR PEMILIHAN DESAINER (Hairline-Divided Highlights)
+          SECTION 4: STANDAR PEMILIHAN DESAINER (2-Column Moodboard Collage)
       ==================================================================== */}
-      <section className="w-full border-t border-[#E5E1DA] bg-[#F2EFEA] py-20 sm:py-24 lg:py-32">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          {/* Baris Atas: Split Header */}
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <h2 className="font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[40px] lg:text-[46px]">
-                Pilihan Desainer untuk Berbagai Kebutuhan Ruang
-              </h2>
-            </div>
-
-            <div className="lg:col-span-6 lg:pt-2">
-              <p className="max-w-[58ch] font-sans text-[15px] leading-[1.78] text-[#635F5A] text-pretty sm:text-[15.5px]">
-                Archterior bekerja sama dengan berbagai desainer interior dan
-                studio pilihan di Indonesia. Setiap desainer memiliki gaya,
-                keahlian, dan pengalaman proyek yang berbeda. Mulai dari desain
-                rumah, apartemen, hingga ruang komersial, kami membantu Anda
-                menemukan desainer yang paling sesuai dengan kebutuhan proyek.
-              </p>
+      <section className="w-full bg-[#FAF8F5] px-4 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* Kolom Kiri: Moodboard Kolase Interior */}
+          <div className="lg:col-span-5">
+            <div className="relative w-full rounded-none border-0 bg-transparent p-0 shadow-none">
+              <Image
+                src={ABOUT_IMAGES.curationMaterial}
+                alt="Moodboard kolase desain interior dengan sketsa denah, potongan kayu beralur, kain tenun, foto ruang tamu hangat, dan potongan furnitur"
+                width={1790}
+                height={2240}
+                sizes="(max-width: 1024px) 100vw, 480px"
+                referrerPolicy="no-referrer"
+                className="mx-auto block h-auto w-full max-w-[480px] object-contain"
+              />
             </div>
           </div>
 
-          {/* Baris Bawah: Asimetris 12 Kolom (4 Kolom Foto Material + 8 Kolom Daftar Hairline) */}
-          <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-14">
-            {/* Kiri (4 kolom): Foto Detail Material & Sketsa Interior */}
-            <div className="lg:col-span-4">
-              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#E5E1DA] lg:aspect-[4/3.6]">
-                <Image
-                  src={ABOUT_IMAGES.curationMaterial}
-                  alt="Komposisi sampel material batu travertine, kayu beralur, kain linen, dan sketsa desain interior"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  referrerPolicy="no-referrer"
-                  className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-                />
-              </div>
-            </div>
+          {/* Kolom Kanan: Judul, Narasi, Metrik Rapat, dan Tombol Shortcut */}
+          <div className="flex flex-col items-start lg:col-span-7">
+            <h2 className="font-serif text-[34px] leading-[1.1] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
+              Pilihan Desainer untuk Berbagai Kebutuhan Ruang
+            </h2>
 
-            {/* Kanan (8 kolom): Daftar Keunggulan Berbatas Garis Tipis */}
-            <div className="border-t border-[#E5E1DA] lg:col-span-8">
+            <p className="mt-5 max-w-[560px] font-sans text-[15px] leading-[1.7] text-[#5C5752] text-pretty">
+              Archterior bekerja sama dengan berbagai desainer interior dan
+              studio pilihan di Indonesia. Setiap desainer memiliki gaya,
+              keahlian, dan pengalaman proyek yang berbeda. Mulai dari desain
+              rumah, apartemen, hingga ruang komersial, kami membantu Anda
+              menemukan desainer yang paling sesuai dengan kebutuhan proyek.
+            </p>
+
+            {/* Daftar Metrik dengan Jarak Horizontal Rapat */}
+            <div className="mt-8 w-full border-t border-[#E5DFD5]">
               {CURATION_HIGHLIGHTS.map((item) => (
                 <div
                   key={item.label}
-                  className="grid grid-cols-1 items-baseline gap-4 border-b border-[#E5E1DA] py-8 sm:grid-cols-12 sm:gap-8 sm:py-10"
+                  className="grid grid-cols-1 items-center gap-y-2 border-b border-[#E5DFD5] py-6 sm:grid-cols-[140px_1fr] sm:gap-x-7"
                 >
-                  <div className="sm:col-span-5">
-                    <p className="font-serif text-[44px] leading-none tracking-[-0.03em] text-[#1A1816] tabular-nums sm:text-[52px] lg:text-[56px]">
+                  <div>
+                    <p className="font-serif text-[40px] leading-none text-[#1A1816] tabular-nums sm:text-[44px]">
                       {item.metric}
                     </p>
-                    <p className="mt-2.5 font-sans text-[14px] font-semibold tracking-[0.01em] text-[#1A1816] sm:text-[15px]">
+                    <p className="mt-1.5 font-sans text-[13px] font-medium text-[#1A1816]">
                       {item.label}
                     </p>
                   </div>
 
-                  <div className="sm:col-span-7">
-                    <p className="max-w-[46ch] font-sans text-[15px] leading-[1.75] text-[#635F5A] text-pretty sm:text-[15.5px]">
-                      {item.description}
-                    </p>
-                  </div>
+                  <p className="max-w-[400px] font-sans text-[14.5px] leading-[1.6] text-[#5C5752] text-pretty">
+                    {item.description}
+                  </p>
                 </div>
               ))}
-
-              <button
-                type="button"
-                onClick={() => onNavigate('designer')}
-                className="group mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all hover:border-[#1A1816] hover:bg-[#FAF8F5]"
-              >
-                <span>Bandingkan 9 Desainer</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </button>
             </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('designer')}
+              className="group mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all hover:border-[#1A1816] hover:bg-[#FAF8F5]"
+            >
+              <span>Bandingkan 9 Desainer</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </button>
           </div>
         </div>
       </section>

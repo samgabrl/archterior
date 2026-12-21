@@ -60,7 +60,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
       {/* ====================================================================
           1. HERO OUR SERVICES (Bright Cream Editorial Banner + 5 Cutout Pieces)
       ==================================================================== */}
-      <section className="relative w-full overflow-x-clip bg-[#F6F3EC] text-[#1A1816]">
+      <section className="relative w-full overflow-x-clip border-b border-[#E5DFD5] bg-[#F3EFE6] text-[#1A1816]">
         {/* Centered Title & Description */}
         <div className="relative z-20 mx-auto max-w-4xl px-6 pb-8 pt-32 text-center md:pb-10 md:pt-40 lg:pb-6 lg:pt-44">
           <motion.div
@@ -268,7 +268,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
       {/* ====================================================================
           2. SEKSI 01: MENGAPA MENGGUNAKAN REKOMENDASI INDEPENDEN
       ==================================================================== */}
-      <section className="w-full bg-[#F6F3EC] py-20 text-[#1A1816] md:py-24 lg:py-28">
+      <section className="w-full border-b border-[#EAE5DC] bg-[#FDFCFA] py-20 text-[#1A1816] md:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           {/* Top 2-Column Editorial Header + Transparent Isometric Diorama */}
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[48%_minmax(0,1fr)] lg:gap-12">
@@ -353,7 +353,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
       {/* ====================================================================
           3. SEKSI 02: LIMA LANGKAH MENEMUKAN DESAINER (Editorial Vertical Timeline)
       ==================================================================== */}
-      <section className="w-full bg-[#EAE5DC] py-20 text-[#1A1816] sm:py-24 lg:py-28">
+      <section className="w-full bg-[#F6F3EC] py-20 text-[#1A1816] sm:py-24 lg:py-28">
         <div className="mx-auto max-w-5xl px-6 md:px-10">
           {/* Centered Editorial Section Heading (No Eyebrow, No Badge) */}
           <motion.div
@@ -487,10 +487,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
 
             {/* Right Interactive 4-Item Accordion */}
             <div className="lg:col-span-7">
-              <p className="font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-[#85807A]">
-                03. PERTANYAAN UMUM
-              </p>
-              <h2 className="mb-8 mt-2 font-serif text-[34px] leading-[1.15] text-[#1A1816] sm:text-[42px]">
+              <h2 className="mb-8 font-serif text-[34px] leading-[1.15] text-[#1A1816] sm:text-[42px]">
                 Hal yang Sering Ditanyakan Klien
               </h2>
 

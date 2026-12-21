@@ -767,30 +767,30 @@ export const MATCHMAKING_FAQS: FaqItem[] = [
   {
     id: 'faq-biaya-awal',
     question:
-      'Apakah layanan konsultasi brief dan rekomendasi awal di Archterior berbayar?',
+      'Apakah layanan rekomendasi dan konsultasi awal di Archterior berbayar?',
     answer:
-      'Tidak. Pengisian brief, pemilihan shortlist desainer, hingga fasilitasi Konsultasi Awal disediakan secara gratis untuk klien tanpa komitmen kontrak mengikat.',
+      'Tidak. Mulai dari pengisian rincian proyek, penyusunan daftar rekomendasi desainer, hingga sesi Konsultasi Awal semuanya gratis tanpa kewajiban langsung menandatangani kontrak.',
   },
   {
     id: 'faq-transparansi-kontrak',
     question:
-      'Bagaimana sistem kontrak dan transparansi biaya jasa desain dengan desainer?',
+      'Bagaimana sistem kontrak dan transparansi biaya dengan desainer?',
     answer:
-      'Archterior bertindak sebagai mitra independen. Setelah Anda memilih desainer yang cocok, kontrak perancangan, jadwal pembayaran, dan penawaran resmi disepakati langsung antara Anda dan studio arsitek pilihan tanpa mark-up tersembunyi.',
+      'Archterior berperan sebagai penghubung antara klien dan desainer. Setelah Anda menemukan desainer yang cocok, penawaran resmi, jadwal pembayaran, dan kontrak kerja disepakati langsung antara Anda dan studio desainer pilihan tanpa biaya tambahan tersembunyi.',
   },
   {
-    id: 'faq-jangkauan-kota',
+    id: 'faq-durasi-proses',
     question:
-      'Apakah proyek di luar Jakarta dan Bali dapat difasilitasi oleh Archterior?',
+      'Berapa lama proses dari pengisian rincian proyek hingga Konsultasi Awal?',
     answer:
-      'Ya. Meskipun mayoritas studio berbasis di Jakarta, Bali, dan Semarang, seluruh interior desainer pilihan kami menangani proyek hunian maupun komersial di berbagai kota besar Indonesia seperti Surabaya, Bandung, Surakarta, Yogyakarta, Medan, hingga proyek luar negeri.',
+      'Setelah Anda mengirimkan rincian proyek, tim Archterior biasanya membutuhkan 1 hingga 2 hari kerja untuk meninjau kebutuhan ruang serta anggaran Anda, lalu mengirimkan daftar rekomendasi desainer dan membantu menjadwalkan sesi Konsultasi Awal.',
   },
   {
     id: 'faq-belum-yakin-gaya',
     question:
-      'Bagaimana jika saya belum yakin memilih satu arsitek tertentu?',
+      'Bagaimana jika saya belum yakin memilih satu desainer tertentu?',
     answer:
-      'Anda cukup membuka halaman Designers untuk membandingkan beberapa desainer sekaligus, lalu menekan tombol Ajukan Proyek. Tim Archterior akan mempelajari tipe properti, preferensi suasana ruang, dan anggaran Anda untuk menyusun 2-3 rekomendasi desainer terbaik.',
+      'Anda cukup membuka halaman Designers untuk membandingkan beberapa desainer sekaligus, lalu klik tombol Ajukan Proyek. Tim Archterior akan mempelajari jenis properti, gaya ruang yang diinginkan, dan anggaran Anda untuk memberikan 2 sampai 3 rekomendasi desainer yang paling sesuai.',
   },
 ];
 

@@ -113,3 +113,17 @@
   animation: aboutPendantSwing 5.8s ease-in-out infinite;
   will-change: transform;
 }
+
+@keyframes aboutCutoutFloat {
+  0%, 100% {
+    transform: translate3d(0, -8px, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+.about-cutout-float {
+  animation: aboutCutoutFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}

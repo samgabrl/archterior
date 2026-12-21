@@ -112,6 +112,7 @@ const QUICK_SWITCHER_ITEMS: readonly {
 const COMPARE_STORAGE_KEY = 'archterior_compare_shortlist_v1';
 const COMPARE_CHANGE_EVENT = 'archterior-compare-shortlist-change';
 const TOTAL_DESIGNERS = DESIGNERS.length;
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export const STYLE_LABEL_BY_DESIGNER_ID: Record<string, string> =
   DESIGN_STYLE_GROUPS.reduce<Record<string, string>>((acc, group) => {
@@ -281,7 +282,7 @@ export default function PortfolioPage({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
       className="w-full bg-[#FAF8F5] text-[#1A1816]"
     >
       {/* ====================================================================
@@ -298,59 +299,86 @@ export default function PortfolioPage({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
             >
               {/* Editorial Intro Header */}
               <div className="mx-auto max-w-7xl px-6 pb-10 pt-28 md:px-12 md:pt-36 lg:pb-12">
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                   {/* Kolom Kiri: Teks Pengantar & Tombol Shortcut */}
                   <div className="lg:col-span-6">
-                    <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#85807A]">
+                    <motion.p
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.65, delay: 0, ease: EASE_OUT_EXPO }}
+                      className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#85807A]"
+                    >
                       • PILIH ALIRAN DESAIN
-                    </p>
-                    <h2 className="mt-3 font-serif text-3xl leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance md:text-5xl">
+                    </motion.p>
+                    <motion.h2
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT_EXPO }}
+                      className="mt-3 font-serif text-3xl leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance md:text-5xl"
+                    >
                       Temukan Desain Interior yang Sesuai dengan Gaya Anda.
-                    </h2>
-                    <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base">
+                    </motion.h2>
+                    <motion.p
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.65, delay: 0.16, ease: EASE_OUT_EXPO }}
+                      className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base"
+                    >
                       Jelajahi berbagai karakter dan aliran gaya desain interior
                       pilihan yang diseleksi untuk membantu Anda menemukan
                       estetika
                       ruang paling tepat sebelum terhubung dengan desainer
                       spesialis kami.
-                    </p>
-                    <button
+                    </motion.p>
+                    <motion.button
                       type="button"
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.65, delay: 0.24, ease: EASE_OUT_EXPO }}
                       onClick={() => onNavigate('services')}
-                      className="group mt-4 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
+                      className="group mt-4 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all duration-200 hover:border-[#1A1816] active:scale-[0.98]"
                     >
                       <span>Pelajari Alur Rekomendasi</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </button>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
+                    </motion.button>
                   </div>
 
                   {/* Kolom Kanan: Kolase Material Mid-Century Modern */}
-                  <div className="flex items-center justify-center rounded-none border-0 bg-transparent p-0 shadow-none lg:col-span-6 lg:justify-end">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20, scale: 0.96, rotate: 1.2 }}
+                    animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+                    transition={{ duration: 0.85, delay: 0.14, ease: EASE_OUT_EXPO }}
+                    className="flex items-center justify-center rounded-none border-0 bg-transparent p-0 shadow-none lg:col-span-6 lg:justify-end"
+                  >
                     <Image
-                      src="/assets/aistudio/Gemini_Generated_Image_56bf7fa5af66d1e9_11zon_1fd59fc8.webp"
+                      src="/assets/aistudio/Code_Generated_Image__1__b434d4fd.webp"
                       alt="Kolase moodboard material Mid-Century Modern dengan kayu walnut hangat, beludru terakota, kain bouclé dan linen, aksen kuningan, keramik terakota bergalur, travertine, dan marmer hijau"
-                      width={2304}
-                      height={1728}
+                      width={1114}
+                      height={838}
                       priority
                       sizes="(max-width: 640px) 440px, (max-width: 1024px) 500px, 540px"
                       referrerPolicy="no-referrer"
-                      className="pointer-events-none block h-auto w-full max-w-[440px] select-none rounded-none border-0 bg-transparent object-contain shadow-none mix-blend-multiply sm:max-w-[500px] lg:max-w-[540px]"
+                      className="pointer-events-none block h-auto w-full max-w-[440px] select-none rounded-none border-0 bg-transparent object-contain shadow-none sm:max-w-[500px] lg:max-w-[540px]"
                     />
-                  </div>
+                  </motion.div>
                 </div>
               </div>
 
               {/* 3 Full-Width Centered Design-Style Blocks */}
               <div className="mx-auto max-w-7xl px-6 md:px-12">
                 {DESIGN_STYLE_GROUPS.map((group) => (
-                  <article
+                  <motion.article
                     key={group.id}
                     role="button"
                     tabIndex={0}
+                    initial={{ opacity: 0, y: 26 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.18 }}
+                    transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
                     onClick={() => handleSelectCategory(group.id)}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
@@ -385,44 +413,60 @@ export default function PortfolioPage({
                     {/* 2 Balanced Interior Photos (Stacked on Mobile, 12-Col Grid on Desktop) */}
                     <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
                       <div className="relative h-60 overflow-hidden rounded-[2px] bg-[#F2EFEA] sm:h-72 md:col-span-8 md:h-[380px]">
-                        <Image
-                          src={group.leftImage.src}
-                          alt={group.leftImage.alt}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 66vw"
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                        />
+                        <motion.div
+                          initial={{ scale: 1.06, opacity: 0.85 }}
+                          whileInView={{ scale: 1, opacity: 1 }}
+                          viewport={{ once: true, amount: 0.2 }}
+                          transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
+                          className="relative h-full w-full"
+                        >
+                          <Image
+                            src={group.leftImage.src}
+                            alt={group.leftImage.alt}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 66vw"
+                            referrerPolicy="no-referrer"
+                            className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          />
+                        </motion.div>
                       </div>
                       <div className="relative h-60 overflow-hidden rounded-[2px] bg-[#F2EFEA] sm:h-72 md:col-span-4 md:h-[380px]">
-                        <Image
-                          src={group.rightImage.src}
-                          alt={group.rightImage.alt}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                        />
+                        <motion.div
+                          initial={{ scale: 1.06, opacity: 0.85 }}
+                          whileInView={{ scale: 1, opacity: 1 }}
+                          viewport={{ once: true, amount: 0.2 }}
+                          transition={{ duration: 0.85, delay: 0.1, ease: EASE_OUT_EXPO }}
+                          className="relative h-full w-full"
+                        >
+                          <Image
+                            src={group.rightImage.src}
+                            alt={group.rightImage.alt}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            referrerPolicy="no-referrer"
+                            className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          />
+                        </motion.div>
                       </div>
                     </div>
 
                     {/* Bottom-Left Black Pill Button */}
                     <div className="mt-6 flex justify-start">
-                      <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-xs font-medium text-[#FFFFFF] transition hover:opacity-90 group-hover:opacity-90 md:text-sm">
+                      <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-xs font-medium text-[#FFFFFF] transition-all duration-200 group-hover:translate-x-1 group-hover:bg-[#33302D] active:scale-[0.98] md:text-sm">
                         Eksplorasi Gaya
                       </span>
                     </div>
-                  </article>
+                  </motion.article>
                 ))}
               </div>
             </motion.div>
           ) : (
             <motion.div
-              key={`designer-list-${activeCategory}`}
+              key="designer-list"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
               className="mx-auto max-w-7xl px-6 pt-28 md:px-10 md:pt-36"
             >
               {/* Top Navigation Bar: Back Button + Quick-Switcher Pills */}
@@ -430,9 +474,9 @@ export default function PortfolioPage({
                 <button
                   type="button"
                   onClick={handleBackToStyles}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-2.5 font-sans text-xs font-medium text-[#1A1816] transition-colors duration-200 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] md:text-sm"
+                  className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-2.5 font-sans text-xs font-medium text-[#1A1816] transition-all duration-200 hover:bg-[#F2EFEA] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] md:text-sm"
                 >
-                  <ArrowLeft className="h-4 w-4 shrink-0" />
+                  <ArrowLeft className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-1" />
                   <span>Kembali ke Designers</span>
                 </button>
 
@@ -450,13 +494,20 @@ export default function PortfolioPage({
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveCategory(item.id)}
-                        className={`min-h-[38px] cursor-pointer rounded-full border px-4 py-1.5 font-sans text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+                        className={`relative min-h-[38px] cursor-pointer rounded-full border px-4 py-1.5 font-sans text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
                           isActive
-                            ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                            ? 'border-[#1A1816] text-[#FFFFFF]'
                             : 'border-[#E5E1DA] bg-transparent text-[#635F5A] hover:border-[#1A1816]/40 hover:text-[#1A1816]'
                         }`}
                       >
-                        {item.label}
+                        {isActive && (
+                          <motion.span
+                            layoutId="designersActiveStyleTab"
+                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                            className="absolute inset-0 rounded-full bg-[#1A1816]"
+                          />
+                        )}
+                        <span className="relative z-10">{item.label}</span>
                       </button>
                     );
                   })}
@@ -505,16 +556,26 @@ export default function PortfolioPage({
 
               {/* Designer Cards Grid */}
               <div className="grid grid-cols-1 gap-5 xl:grid-cols-2 xl:gap-6">
-                {filteredDesigners.map((designer) => (
-                  <DesignerCard
-                    key={designer.id}
-                    designer={designer}
-                    onSelect={onSelectDesigner}
-                    onOpenGallery={onOpenGallery}
-                    isCompared={compareIds.includes(designer.id)}
-                    onToggleCompare={handleToggleCompare}
-                    variant="directory"
-                  />
+                {filteredDesigners.map((designer, index) => (
+                  <motion.div
+                    key={`${activeCategory}-${designer.id}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: Math.min(index * 0.07, 0.42),
+                      ease: EASE_OUT_EXPO,
+                    }}
+                  >
+                    <DesignerCard
+                      designer={designer}
+                      onSelect={onSelectDesigner}
+                      onOpenGallery={onOpenGallery}
+                      isCompared={compareIds.includes(designer.id)}
+                      onToggleCompare={handleToggleCompare}
+                      variant="directory"
+                    />
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
@@ -526,7 +587,13 @@ export default function PortfolioPage({
           3. MATCHMAKING CTA BANNER
       ==================================================================== */}
       <section className="bg-[#FAF8F5] px-6 pb-20 md:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#1A1816] px-8 py-10 text-[#FFFFFF] sm:px-10 sm:py-12 md:px-14 md:py-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#1A1816] px-8 py-10 text-[#FFFFFF] sm:px-10 sm:py-12 md:px-14 md:py-12"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-15"
@@ -544,13 +611,13 @@ export default function PortfolioPage({
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-colors duration-200 hover:bg-[#EAE6DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+              className="group inline-flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#FFFFFF] px-8 py-4 font-sans text-[15px] font-medium text-[#1A1816] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:bg-[#EAE6DF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
             >
               <span>Pengaduan &amp; Saran</span>
               <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>
-        </div>
+        </motion.div>
       </section>
       {/* ====================================================================
           4. FLOATING COMPARE BAR (1 TO 9 DESIGNERS)
@@ -562,7 +629,7 @@ export default function PortfolioPage({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
             className="fixed bottom-5 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-white/15 bg-[#1A1816] px-4 py-3 text-[#FAF8F5] shadow-[0_18px_45px_rgba(26,24,22,0.38)] sm:rounded-full sm:px-5 sm:py-3"
           >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -573,31 +640,38 @@ export default function PortfolioPage({
                 </span>
 
                 <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-                  {comparedDesigners.map((designer) => (
-                    <div
-                      key={designer.id}
-                      className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pl-1.5 pr-2.5"
-                    >
-                      <DesignerAvatar
-                        src={designer.avatar}
-                        name={designer.name}
-                        sizeClass="h-6 w-6"
-                        textSizeClass="text-[10px]"
-                        borderClass="border border-white/20"
-                      />
-                      <span className="max-w-[115px] truncate font-sans text-xs font-medium text-[#FAF8F5] sm:max-w-[130px]">
-                        {designer.name}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveCompare(designer.id)}
-                        aria-label={`Hapus ${designer.name} dari perbandingan`}
-                        className="flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#D4D0CA] transition-colors hover:bg-white/15 hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
+                  <AnimatePresence mode="popLayout">
+                    {comparedDesigners.map((designer) => (
+                      <motion.div
+                        key={designer.id}
+                        layout
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.8 }}
+                        transition={{ duration: 0.2 }}
+                        className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pl-1.5 pr-2.5"
                       >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))}
+                        <DesignerAvatar
+                          src={designer.avatar}
+                          name={designer.name}
+                          sizeClass="h-6 w-6"
+                          textSizeClass="text-[10px]"
+                          borderClass="border border-white/20"
+                        />
+                        <span className="max-w-[115px] truncate font-sans text-xs font-medium text-[#FAF8F5] sm:max-w-[130px]">
+                          {designer.name}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveCompare(designer.id)}
+                          aria-label={`Hapus ${designer.name} dari perbandingan`}
+                          className="flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#D4D0CA] transition-colors hover:bg-white/15 hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
                 </div>
               </div>
 

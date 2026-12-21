@@ -101,7 +101,7 @@ export default function DesignerCard({
   };
 
   return (
-    <article className="flex flex-row items-stretch gap-4 rounded-2xl border border-[#E6E2DC] bg-[#FFFFFF] p-3.5 shadow-[0_2px_12px_rgba(26,24,22,0.04)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(26,24,22,0.08)] sm:p-4">
+    <article className="flex flex-row items-stretch gap-4 rounded-2xl border border-[#E6E2DC] bg-[#FFFFFF] p-3.5 shadow-[0_2px_12px_rgba(26,24,22,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D6D1C9] hover:shadow-[0_10px_28px_rgba(26,24,22,0.08)] sm:p-4">
       {/* Left Column (~38%): Polaroid Portrait with Masking Tape + Left-Aligned Typography */}
       <button
         type="button"
@@ -110,7 +110,7 @@ export default function DesignerCard({
         className="group/profile flex w-[38%] shrink-0 cursor-pointer flex-col justify-between rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
       >
         {/* Realistic White Polaroid Frame with Paper Masking Tape */}
-        <div className="relative mt-2 border border-[#E6E2DC] bg-[#FFFFFF] p-2 pb-5 shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-transform duration-300 group-hover/profile:-rotate-[0.6deg]">
+        <div className="relative mt-2 border border-[#E6E2DC] bg-[#FFFFFF] p-2 pb-5 shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-transform duration-300 group-hover/profile:-translate-y-0.5 group-hover/profile:-rotate-1">
           {/* Semi-transparent Paper Masking Tape Strip */}
           <span
             aria-hidden="true"
@@ -181,7 +181,7 @@ export default function DesignerCard({
                 ? `Hapus ${designer.name} dari perbandingan`
                 : `Bandingkan ${designer.name}`
             }
-            className={`absolute right-3 top-3 z-10 inline-flex cursor-pointer items-center rounded-full border px-3 py-1 font-sans text-xs font-medium shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+            className={`absolute right-3 top-3 z-10 inline-flex cursor-pointer items-center rounded-full border px-3 py-1 font-sans text-xs font-medium shadow-sm transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
               isCompared
                 ? 'border-[#1A1816] bg-[#1A1816] text-[#FAF8F5] hover:bg-[#33302D]'
                 : 'border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#1A1816]'
@@ -201,7 +201,7 @@ export default function DesignerCard({
           aria-label={`Lihat galeri karya ${designer.name}`}
           className="absolute bottom-3 right-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#1A1816]/90 text-[#FFFFFF] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
         >
-          <ArrowUpRight className="h-[18px] w-[18px] stroke-[1.9]" />
+          <ArrowUpRight className="h-[18px] w-[18px] stroke-[1.9] transition-transform duration-200 group-hover/photo:-translate-y-0.5 group-hover/photo:translate-x-0.5" />
         </button>
       </div>
     </article>

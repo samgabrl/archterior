@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
@@ -28,13 +29,17 @@ const ABOUT_IMAGES = {
 
 const CURATION_HIGHLIGHTS = [
   {
-    metric: '100%',
+    from: 0,
+    to: 100,
+    suffix: '%',
     label: 'Lebih Terarah',
     description:
       'Rekomendasi desainer disesuaikan dengan gaya desain dan anggaran proyek Anda.',
   },
   {
-    metric: '0%',
+    from: 100,
+    to: 0,
+    suffix: '%',
     label: 'Biaya untuk Klien',
     description:
       'Layanan pencarian dan konsultasi awal melalui Archterior gratis untuk klien.',
@@ -43,7 +48,68 @@ const CURATION_HIGHLIGHTS = [
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
+function easeOutCubic(t: number) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
 export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
+  const curationStatsRef = useRef<HTMLDivElement | null>(null);
+  const hasAnimatedCurationRef = useRef(false);
+  const [curationValues, setCurationValues] = useState<number[]>(() =>
+    CURATION_HIGHLIGHTS.map((item) => item.from)
+  );
+
+  useEffect(() => {
+    const node = curationStatsRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+
+    let rafId: number | null = null;
+    const DURATION_MS = 1300;
+
+    const startCounters = () => {
+      if (hasAnimatedCurationRef.current) return;
+      hasAnimatedCurationRef.current = true;
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - startTime) / DURATION_MS);
+        const eased = easeOutCubic(progress);
+
+        setCurationValues(
+          CURATION_HIGHLIGHTS.map((item) =>
+            Math.round(item.from + (item.to - item.from) * eased)
+          )
+        );
+
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      };
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          startCounters();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -177,51 +243,108 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Kolom Kiri: Narasi */}
             <div className="lg:col-span-5">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-[#85807A]">
+              <motion.p
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+                className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-[#85807A]"
+              >
                 &bull; LATAR BELAKANG
-              </p>
-              <h2 className="mt-4 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[40px] lg:text-[46px]">
+              </motion.p>
+              <motion.h2
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.08,
+                  ease: EASE_OUT_EXPO,
+                }}
+                className="mt-4 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[40px] lg:text-[46px]"
+              >
                 Mencari Desainer Interior Kini Lebih Mudah
-              </h2>
+              </motion.h2>
 
               <div className="mt-7 space-y-5 font-sans text-[15px] leading-[1.78] text-[#635F5A] text-pretty sm:text-[15.5px]">
-                <p>
+                <motion.p
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.16,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                >
                   Menemukan desainer interior yang tepat bukanlah hal yang
                   mudah. Anda harus mencari berbagai studio, melihat banyak
                   portofolio, membandingkan gaya desain, hingga memastikan biaya
                   jasanya sesuai dengan anggaran.
-                </p>
-                <p>
+                </motion.p>
+                <motion.p
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.24,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                >
                   Karena itulah Archterior hadir untuk membantu Anda. Kami
                   mengumpulkan dan memilih desainer interior dari berbagai
                   studio, kemudian membantu mencocokkannya dengan kebutuhan,
                   selera desain, dan anggaran Anda. Dengan begitu, Anda tidak
                   perlu menghabiskan banyak waktu untuk mencari sendiri.
-                </p>
+                </motion.p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('services')}
-                className="group mt-6 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.32,
+                  ease: EASE_OUT_EXPO,
+                }}
               >
-                <span>Lihat Cara Kerja Kami</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('services')}
+                  className="group mt-6 inline-flex cursor-pointer items-center gap-2 border-b border-[#1A1816]/40 pb-1.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all hover:border-[#1A1816] active:scale-[0.98]"
+                >
+                  <span>Lihat Cara Kerja Kami</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1.5" />
+                </button>
+              </motion.div>
             </div>
 
             {/* Kolom Kanan: Ilustrasi Interior Transparan Tunggal */}
-            <div className="lg:col-span-7">
-              <Image
-                src={ABOUT_IMAGES.backgroundCutout}
-                alt="Komposisi furnitur ruang tamu modern dengan sofa bouclé krem, kursi kulit cokelat, meja kopi kayu walnut, lampu lantai lengkung, cermin bulat, dan rak pajang hitam"
-                width={2304}
-                height={1728}
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                referrerPolicy="no-referrer"
-                className="h-auto w-full object-contain"
-              />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.85,
+                delay: 0.15,
+                ease: EASE_OUT_EXPO,
+              }}
+              className="lg:col-span-7"
+            >
+              <div className="about-cutout-float">
+                <Image
+                  src={ABOUT_IMAGES.backgroundCutout}
+                  alt="Komposisi furnitur ruang tamu modern dengan sofa bouclé krem, kursi kulit cokelat, meja kopi kayu walnut, lampu lantai lengkung, cermin bulat, dan rak pajang hitam"
+                  width={2304}
+                  height={1728}
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  referrerPolicy="no-referrer"
+                  className="h-auto w-full object-contain"
+                />
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -229,19 +352,31 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
       {/* ====================================================================
           SECTION 3: TIGA HAL YANG MENJADI FOKUS KAMI (Uniform Editorial Cards + Line-Art Illustrations)
       ==================================================================== */}
-      <section className="w-full border-t border-[#E5E1DA] bg-[#FAF8F5] py-20 sm:py-24 lg:py-32">
+      <section className="w-full border-t border-[#E5DFD5] bg-[#F3EFE6] py-20 sm:py-24 lg:py-32">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           {/* Header Section (Tanpa Eyebrow) */}
           <div className="max-w-2xl">
-            <h2 className="font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[40px] lg:text-[46px]">
+            <motion.h2
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+              className="font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[40px] lg:text-[46px]"
+            >
               Tiga Hal yang Menjadi Fokus Kami
-            </h2>
+            </motion.h2>
           </div>
 
           {/* Grid 3 Kartu Seragam Equal Height */}
           <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:mt-14 lg:grid-cols-3 lg:gap-7">
             {/* Kartu 1 */}
-            <article className="flex flex-col rounded-2xl border border-[#1A1816]/10 bg-[#FDFBF7] p-8 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 md:p-10">
+            <motion.article
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.05, ease: EASE_OUT_EXPO }}
+              className="group flex flex-col rounded-2xl border border-[#E5DFD5] bg-[#FFFFFF] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1A1816]/20 hover:shadow-[0_14px_32px_rgba(26,24,22,0.06)] md:p-10"
+            >
               <div className="mb-6 flex h-[180px] w-full items-center justify-center sm:h-[200px]">
                 <Image
                   src="/assets/aistudio/Gemini_Generated_Image_ef8c02a5399dfc6c_9202ed5d.webp"
@@ -250,7 +385,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   height={1728}
                   sizes="(max-width: 1024px) 80vw, 28vw"
                   referrerPolicy="no-referrer"
-                  className="h-full w-auto max-w-[85%] object-contain mix-blend-multiply"
+                  className="h-full w-auto max-w-[85%] object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-[0.8deg] group-hover:scale-[1.05]"
                 />
               </div>
 
@@ -264,10 +399,16 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   Anda mendapatkan desainer yang terpercaya.
                 </p>
               </div>
-            </article>
+            </motion.article>
 
             {/* Kartu 2 */}
-            <article className="flex flex-col rounded-2xl border border-[#1A1816]/10 bg-[#FDFBF7] p-8 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 md:p-10">
+            <motion.article
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.17, ease: EASE_OUT_EXPO }}
+              className="group flex flex-col rounded-2xl border border-[#E5DFD5] bg-[#FFFFFF] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1A1816]/20 hover:shadow-[0_14px_32px_rgba(26,24,22,0.06)] md:p-10"
+            >
               <div className="mb-6 flex h-[180px] w-full items-center justify-center sm:h-[200px]">
                 <Image
                   src="/assets/aistudio/Gemini_Generated_Image_ef8c02a5399dfc6c__1__a681b911.webp"
@@ -276,7 +417,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   height={1728}
                   sizes="(max-width: 1024px) 80vw, 28vw"
                   referrerPolicy="no-referrer"
-                  className="h-full w-auto max-w-[85%] object-contain mix-blend-multiply"
+                  className="h-full w-auto max-w-[85%] object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-[0.8deg] group-hover:scale-[1.05]"
                 />
               </div>
 
@@ -290,10 +431,16 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   Minimalist, hingga Mid-Century dan Contemporary.
                 </p>
               </div>
-            </article>
+            </motion.article>
 
             {/* Kartu 3 */}
-            <article className="flex flex-col rounded-2xl border border-[#1A1816]/10 bg-[#FDFBF7] p-8 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 md:p-10">
+            <motion.article
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.29, ease: EASE_OUT_EXPO }}
+              className="group flex flex-col rounded-2xl border border-[#E5DFD5] bg-[#FFFFFF] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1A1816]/20 hover:shadow-[0_14px_32px_rgba(26,24,22,0.06)] md:p-10"
+            >
               <div className="mb-6 flex h-[180px] w-full items-center justify-center sm:h-[200px]">
                 <Image
                   src="/assets/aistudio/Gemini_Generated_Image_ef8c02a5399dfc6c__2__c39dc73d.webp"
@@ -302,7 +449,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   height={1728}
                   sizes="(max-width: 1024px) 80vw, 28vw"
                   referrerPolicy="no-referrer"
-                  className="h-full w-auto max-w-[85%] object-contain mix-blend-multiply"
+                  className="h-full w-auto max-w-[85%] object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-[0.8deg] group-hover:scale-[1.05]"
                 />
               </div>
 
@@ -316,7 +463,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   dengan mudah tanpa khawatir biaya tersembunyi dari Archterior.
                 </p>
               </div>
-            </article>
+            </motion.article>
           </div>
         </div>
       </section>
@@ -324,10 +471,16 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
       {/* ====================================================================
           SECTION 4: STANDAR PEMILIHAN DESAINER (2-Column Moodboard Collage)
       ==================================================================== */}
-      <section className="w-full bg-[#FAF8F5] px-4 py-20 sm:px-8 lg:py-28">
+      <section className="w-full border-t border-[#E5DFD5] bg-[#FDFCFA] px-4 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Kolom Kiri: Moodboard Kolase Interior */}
-          <div className="lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, y: 26, rotate: -1.5, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-5"
+          >
             <div className="relative w-full rounded-none border-0 bg-transparent p-0 shadow-none">
               <Image
                 src={ABOUT_IMAGES.curationMaterial}
@@ -336,56 +489,107 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                 height={2240}
                 sizes="(max-width: 1024px) 100vw, 480px"
                 referrerPolicy="no-referrer"
-                className="mx-auto block h-auto w-full max-w-[480px] object-contain"
+                className="mx-auto block h-auto w-full max-w-[480px] object-contain transition-transform duration-500 hover:scale-[1.02]"
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Kolom Kanan: Judul, Narasi, Metrik Rapat, dan Tombol Shortcut */}
           <div className="flex flex-col items-start lg:col-span-7">
-            <h2 className="font-serif text-[34px] leading-[1.1] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
+            <motion.h2
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: 0.05, ease: EASE_OUT_EXPO }}
+              className="font-serif text-[34px] leading-[1.1] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]"
+            >
               Pilihan Desainer untuk Berbagai Kebutuhan Ruang
-            </h2>
+            </motion.h2>
 
-            <p className="mt-5 max-w-[560px] font-sans text-[15px] leading-[1.7] text-[#5C5752] text-pretty">
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: 0.14, ease: EASE_OUT_EXPO }}
+              className="mt-5 max-w-[560px] font-sans text-[15px] leading-[1.7] text-[#5C5752] text-pretty"
+            >
               Archterior bekerja sama dengan berbagai desainer interior dan
               studio pilihan di Indonesia. Setiap desainer memiliki gaya,
               keahlian, dan pengalaman proyek yang berbeda. Mulai dari desain
               rumah, apartemen, hingga ruang komersial, kami membantu Anda
               menemukan desainer yang paling sesuai dengan kebutuhan proyek.
-            </p>
+            </motion.p>
 
-            {/* Daftar Metrik dengan Jarak Horizontal Rapat */}
-            <div className="mt-8 w-full border-t border-[#E5DFD5]">
-              {CURATION_HIGHLIGHTS.map((item) => (
-                <div
-                  key={item.label}
-                  className="grid grid-cols-1 items-center gap-y-2 border-b border-[#E5DFD5] py-6 sm:grid-cols-[140px_1fr] sm:gap-x-7"
-                >
-                  <div>
-                    <p className="font-serif text-[40px] leading-none text-[#1A1816] tabular-nums sm:text-[44px]">
-                      {item.metric}
-                    </p>
-                    <p className="mt-1.5 font-sans text-[13px] font-medium text-[#1A1816]">
-                      {item.label}
-                    </p>
-                  </div>
+            {/* Daftar Metrik dengan Jarak Horizontal Rapat & Garis Memanjang */}
+            <div ref={curationStatsRef} className="relative mt-8 w-full">
+              <motion.span
+                aria-hidden="true"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+                className="pointer-events-none block h-px w-full origin-left bg-[#E5DFD5]"
+              />
 
-                  <p className="max-w-[400px] font-sans text-[14.5px] leading-[1.6] text-[#5C5752] text-pretty">
-                    {item.description}
-                  </p>
+              {CURATION_HIGHLIGHTS.map((item, idx) => (
+                <div key={item.label} className="relative">
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: 0.12 + idx * 0.1,
+                      ease: EASE_OUT_EXPO,
+                    }}
+                    className="grid grid-cols-1 items-center gap-y-2 py-6 sm:grid-cols-[140px_1fr] sm:gap-x-7"
+                  >
+                    <div>
+                      <p className="font-serif text-[40px] leading-none text-[#1A1816] tabular-nums sm:text-[44px]">
+                        {curationValues[idx]}
+                        {item.suffix}
+                      </p>
+                      <p className="mt-1.5 font-sans text-[13px] font-medium text-[#1A1816]">
+                        {item.label}
+                      </p>
+                    </div>
+
+                    <p className="max-w-[400px] font-sans text-[14.5px] leading-[1.6] text-[#5C5752] text-pretty">
+                      {item.description}
+                    </p>
+                  </motion.div>
+
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.1 + idx * 0.08,
+                      ease: EASE_OUT_EXPO,
+                    }}
+                    className="pointer-events-none block h-px w-full origin-left bg-[#E5DFD5]"
+                  />
                 </div>
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('designer')}
-              className="group mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all hover:border-[#1A1816] hover:bg-[#FAF8F5]"
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: 0.32, ease: EASE_OUT_EXPO }}
             >
-              <span>Bandingkan 9 Desainer</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('designer')}
+                className="group mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all hover:border-[#1A1816] hover:bg-[#FAF8F5] active:scale-[0.98]"
+              >
+                <span>Bandingkan 9 Desainer</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -393,41 +597,74 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
       {/* ====================================================================
           SECTION 5: AJAKAN PENUTUP (Rounded 2-Column Split Card CTA)
       ==================================================================== */}
-      <section className="w-full bg-[#FAF8F5] px-4 py-16 sm:px-8 md:py-24">
-        <div className="mx-auto grid min-h-[420px] max-w-[1280px] grid-cols-1 overflow-hidden rounded-[28px] shadow-[0_16px_48px_rgba(26,24,22,0.08)] lg:min-h-[460px] lg:grid-cols-2">
+      <section className="w-full border-t border-[#E5DFD5] bg-[#F3EFE6] px-4 py-16 sm:px-8 md:py-24">
+        <motion.div
+          initial={{ opacity: 0, y: 28, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
+          className="group mx-auto grid min-h-[420px] max-w-[1280px] grid-cols-1 overflow-hidden rounded-[28px] shadow-[0_16px_48px_rgba(26,24,22,0.08)] lg:min-h-[460px] lg:grid-cols-2"
+        >
           {/* Left Column: Warm Charcoal Text Panel */}
           <div className="flex flex-col items-start justify-center bg-[#1A1816] p-8 text-left sm:p-12 lg:p-16">
-            <h2 className="max-w-[460px] font-serif text-[32px] leading-[1.12] tracking-[-0.015em] text-[#FFFFFF] sm:text-[40px] lg:text-[44px]">
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: EASE_OUT_EXPO }}
+              className="max-w-[460px] font-serif text-[32px] leading-[1.12] tracking-[-0.015em] text-[#FFFFFF] sm:text-[40px] lg:text-[44px]"
+            >
               Wujudkan Ruang yang Nyaman Bersama Desainer yang Tepat
-            </h2>
+            </motion.h2>
 
-            <p className="mt-4 max-w-[440px] font-sans text-[14.5px] leading-[1.65] text-[#D5CFC7] sm:text-[15.5px]">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.2, ease: EASE_OUT_EXPO }}
+              className="mt-4 max-w-[440px] font-sans text-[14.5px] leading-[1.65] text-[#D5CFC7] sm:text-[15.5px]"
+            >
               Jelajahi karakter gaya interior dan temukan studio desainer yang
               selaras dengan kebutuhan ruang serta anggaran proyek Anda.
-            </p>
+            </motion.p>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('designer')}
-              className="group mt-8 inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full bg-[#FFFFFF] px-7 py-3.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1816]"
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.28, ease: EASE_OUT_EXPO }}
             >
-              <span>Jelajahi Desainer</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('designer')}
+                className="group/btn mt-8 inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full bg-[#FFFFFF] px-7 py-3.5 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#F2EFEA] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1816]"
+              >
+                <span>Jelajahi Desainer</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
+              </button>
+            </motion.div>
           </div>
 
           {/* Right Column: 3D Isometric Interior Diorama */}
-          <div className="relative min-h-[300px] bg-[#EFECE6] sm:min-h-[360px] lg:min-h-full">
-            <Image
-              src={ABOUT_IMAGES.closingBanner}
-              alt="Diorama isometrik 3D ruang keluarga dan area kerja hangat bernuansa kayu dan krem"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover object-center"
-            />
+          <div className="relative min-h-[300px] overflow-hidden bg-[#EFECE6] sm:min-h-[360px] lg:min-h-full">
+            <motion.div
+              initial={{ scale: 1.08 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 1.1, ease: EASE_OUT_EXPO }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={ABOUT_IMAGES.closingBanner}
+                alt="Diorama isometrik 3D ruang keluarga dan area kerja hangat bernuansa kayu dan krem"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              />
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </section>
     </motion.div>
   );

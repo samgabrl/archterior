@@ -150,7 +150,7 @@ export default function HomeAboutTeaser({
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="mb-6 font-serif text-[34px] leading-[1.15] text-[#1A1816] text-balance sm:text-[40px] lg:text-[44px]"
           >
-            Mengapa Memilih Desainer Interior Melalui Mitra Independen?
+            Mengapa Mencari Desainer Interior Lewat Archterior?
           </motion.h2>
 
           <motion.p

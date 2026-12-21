@@ -221,10 +221,10 @@ export default function Header({
               href={ARCHTERIOR_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Konsultasi melalui WhatsApp Archterior"
-              className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-5 py-2.5 font-sans text-[12.5px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 lg:inline-flex"
+              aria-label="Contact Us melalui WhatsApp Archterior"
+              className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-5 py-2.5 font-sans text-[12.5px] font-medium text-[#FFFFFF] transition-[background-color,transform] duration-200 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 lg:inline-flex"
             >
-              Konsultasi
+              Contact Us
             </a>
 
             <button

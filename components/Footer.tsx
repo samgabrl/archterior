@@ -19,6 +19,8 @@ interface FooterProps {
   onNavigate: (page: PageId) => void;
 }
 
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
+
 const FOOTER_SERVICES_LINKS: { label: string; target: PageId }[] = [
   { label: 'Pemilihan Desainer Sesuai Gaya dan Anggaran', target: 'services' },
   { label: 'Rekomendasi Desainer', target: 'designer' },
@@ -47,7 +49,8 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Instagram',
-    href: 'https://www.instagram.com',
+    ariaLabel: 'Instagram Archterior',
+    href: 'https://www.instagram.com/archterior.design_?dmpr=MWhkd2d0a2p2OTlxNg==',
     icon: Instagram,
   },
   {
@@ -77,27 +80,33 @@ export default function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="bg-[#1A1816] text-[#FFFFFF]">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-[1440px] px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pb-14 lg:pt-24"
-      >
+      <div className="mx-auto max-w-[1440px] px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pb-14 lg:pt-24">
         {/* Zona Atas: Headline Saja di Sisi Kiri (Sisi Kanan Dikosongkan) */}
-        <div className="pb-12 sm:pb-14 lg:pb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+          className="pb-12 sm:pb-14 lg:pb-16"
+        >
           <h2 className="max-w-3xl font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[42px] lg:text-[48px]">
             <span className="block font-normal">Mewujudkan Ruang yang Terasa</span>
             <span className="block italic">
               Nyaman, Fungsional &amp; Sesuai Karakter Anda
             </span>
           </h2>
-        </div>
+        </motion.div>
 
         {/* Zona Tengah: Grid 4 Kolom Berbatas Garis Tipis */}
         <div className="grid grid-cols-1 divide-y divide-white/[0.12] border-y border-white/[0.12] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-white/[0.12]">
           {/* Kolom 1: Contact */}
-          <div className="py-9 sm:border-b sm:border-white/[0.12] sm:pr-8 lg:border-b-0 lg:py-11 lg:pr-8">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0, ease: EASE_OUT_EXPO }}
+            className="py-9 sm:border-b sm:border-white/[0.12] sm:pr-8 lg:border-b-0 lg:py-11 lg:pr-8"
+          >
             <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
               Kontak
             </h3>
@@ -119,7 +128,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 />
                 <a
                   href="mailto:archterior.design@gmail.com"
-                  className="transition-colors duration-200 hover:text-[#FFFFFF]"
+                  className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#FFFFFF]"
                 >
                   archterior.design@gmail.com
                 </a>
@@ -133,16 +142,22 @@ export default function Footer({ onNavigate }: FooterProps) {
                   href="https://wa.me/6285713647127"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tabular-nums transition-colors duration-200 hover:text-[#FFFFFF]"
+                  className="inline-block tabular-nums transition-all duration-200 hover:translate-x-1 hover:text-[#FFFFFF]"
                 >
                   +62 857 1364 7127
                 </a>
               </li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Kolom 2: Services */}
-          <div className="py-9 sm:border-b sm:border-l sm:border-white/[0.12] sm:pl-8 lg:border-b-0 lg:border-l-0 lg:px-8 lg:py-11">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: EASE_OUT_EXPO }}
+            className="py-9 sm:border-b sm:border-l sm:border-white/[0.12] sm:pl-8 lg:border-b-0 lg:border-l-0 lg:px-8 lg:py-11"
+          >
             <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
               Layanan
             </h3>
@@ -152,17 +167,23 @@ export default function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(item.target)}
-                    className="cursor-pointer text-left text-[#E8E3DC] transition-colors duration-200 hover:text-[#D6B499] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
+                    className="cursor-pointer text-left text-[#E8E3DC] transition-all duration-200 hover:translate-x-1 hover:text-[#D6B499] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
                   >
                     {item.label}
                   </button>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Kolom 3: Company */}
-          <div className="py-9 sm:pr-8 lg:px-8 lg:py-11">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.16, ease: EASE_OUT_EXPO }}
+            className="py-9 sm:pr-8 lg:px-8 lg:py-11"
+          >
             <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
               Company
             </h3>
@@ -175,17 +196,23 @@ export default function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault();
                       onNavigate(link.target);
                     }}
-                    className="text-[#FAF8F5] transition-colors duration-200 hover:text-[#D6B499] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
+                    className="inline-block text-[#FAF8F5] transition-all duration-200 hover:translate-x-1 hover:text-[#D6B499] focus-visible:text-[#FFFFFF] focus-visible:outline-none"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Kolom 4: News Letter */}
-          <div className="py-9 sm:border-l sm:border-white/[0.12] sm:pl-8 lg:border-l-0 lg:py-11 lg:pl-8">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.24, ease: EASE_OUT_EXPO }}
+            className="py-9 sm:border-l sm:border-white/[0.12] sm:pl-8 lg:border-l-0 lg:py-11 lg:pl-8"
+          >
             <h3 className="font-sans text-[15px] font-medium text-[#FFFFFF]">
               News Letter
             </h3>
@@ -234,24 +261,31 @@ export default function Footer({ onNavigate }: FooterProps) {
                 </p>
               )}
             </form>
-          </div>
+          </motion.div>
         </div>
 
         {/* Zona Bawah: Oversized Logo Putih Kiri (~65%) & Social Media Kanan (~35%) */}
         <div className="mt-12 flex flex-col gap-10 lg:mt-14 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           {/* Sisi Kiri (~65%): Oversized White Archterior Logo */}
-          <div className="w-full lg:w-[65%]">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('home');
-              }}
-              aria-label="Archterior - Kembali ke Beranda"
-              className="block w-full max-w-[780px] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1A1816]"
+          <div className="w-full overflow-hidden lg:w-[65%]">
+            <motion.div
+              initial={{ y: '42%', opacity: 0 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT_EXPO }}
             >
-              <ArchteriorLogo variant="light" size="fluid" />
-            </a>
+              <a
+                href="#home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('home');
+                }}
+                aria-label="Archterior - Kembali ke Beranda"
+                className="block w-full max-w-[780px] transition-all duration-200 hover:translate-x-1 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1A1816]"
+              >
+                <ArchteriorLogo variant="light" size="fluid" />
+              </a>
+            </motion.div>
           </div>
 
           {/* Sisi Kanan (~35%): Social Media & Copyright */}
@@ -261,18 +295,22 @@ export default function Footer({ onNavigate }: FooterProps) {
             </h3>
 
             <div className="mt-4 flex items-center gap-3">
-              {SOCIAL_LINKS.map(({ name, href, icon: Icon }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FFFFFF] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-                >
-                  <Icon className="h-4 w-4 stroke-[1.75]" />
-                </a>
-              ))}
+              {SOCIAL_LINKS.map((item) => {
+                const { name, href, icon: Icon } = item;
+                const label = 'ariaLabel' in item ? item.ariaLabel : name;
+                return (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FFFFFF] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                  >
+                    <Icon className="h-4 w-4 stroke-[1.75]" />
+                  </a>
+                );
+              })}
             </div>
 
             <div className="mt-6 border-t border-white/[0.12] pt-4">
@@ -282,7 +320,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </footer>
   );
 }

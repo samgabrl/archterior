@@ -72,7 +72,9 @@ export function DesignerPolaroidPortrait({
   name,
 }: DesignerPolaroidPortraitProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const hasError = !src || failedSrc === src;
+  const isLoaded = loadedSrc === src;
   const initials = getDesignerInitials(name);
 
   return (
@@ -84,8 +86,11 @@ export function DesignerPolaroidPortrait({
           fill
           sizes="(max-width: 640px) 160px, 220px"
           referrerPolicy="no-referrer"
+          onLoad={() => setLoadedSrc(src)}
           onError={() => setFailedSrc(src)}
-          className="h-full w-full object-cover object-top"
+          className={`h-full w-full object-cover object-top transition-opacity duration-500 ease-out ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       ) : (
         <div
@@ -124,7 +129,9 @@ export function DesignerPortfolioImage({
   draggable,
 }: DesignerPortfolioImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const hasError = !src || failedSrc === src;
+  const isLoaded = loadedSrc === src;
 
   if (hasError) {
     return (
@@ -145,6 +152,10 @@ export function DesignerPortfolioImage({
     );
   }
 
+  const mergedClassName = className.includes('transition-transform')
+    ? className.replace('transition-transform', 'transition-[transform,opacity]')
+    : `${className} transition-opacity duration-500 ease-out`;
+
   return (
     <Image
       src={src}
@@ -153,8 +164,9 @@ export function DesignerPortfolioImage({
       priority={priority}
       sizes={sizes}
       referrerPolicy="no-referrer"
+      onLoad={() => setLoadedSrc(src)}
       onError={() => setFailedSrc(src)}
-      className={className}
+      className={`${mergedClassName} ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
       draggable={draggable}
     />
   );

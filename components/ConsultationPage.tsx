@@ -8,7 +8,7 @@ import {
   type FormEvent,
 } from 'react';
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   Check,
@@ -32,6 +32,8 @@ import { DESIGNERS, type Designer } from '@/src/data/designers';
 interface ConsultationPageProps {
   onNavigate: (page: PageId) => void;
 }
+
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 type ReportType = 'Pengaduan Layanan' | 'Saran & Masukan';
 
@@ -399,13 +401,7 @@ export default function ConsultationPage({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full bg-[#FAF8F5] text-[#1A1816]"
-    >
+    <div className="w-full bg-[#FAF8F5] text-[#1A1816]">
       <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 sm:pt-32 md:px-12 lg:pt-36">
         {/* Breadcrumb */}
         <nav
@@ -432,15 +428,31 @@ export default function ConsultationPage({
           ================================================================ */}
           <div className="space-y-6 lg:col-start-1 lg:row-start-1">
             <div>
-              <h1 className="font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#1A1816] sm:text-[46px] xl:text-[50px]">
-                <span className="block font-normal">Layanan Pengaduan</span>
-                <span className="block italic">&amp; Saran Archterior</span>
-              </h1>
-              <p className="mt-4 max-w-xl font-sans text-[15px] leading-relaxed text-[#5C5752] sm:text-[15.5px]">
+              <div className="overflow-hidden pb-1">
+                <motion.h1
+                  initial={{ y: '100%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.72, ease: EASE_OUT_EXPO }}
+                  className="font-serif text-[38px] leading-[1.12] tracking-[-0.01em] text-[#1A1816] sm:text-[46px] xl:text-[50px]"
+                >
+                  <span className="block font-normal">Layanan Pengaduan</span>
+                  <span className="block italic">&amp; Saran Archterior</span>
+                </motion.h1>
+              </div>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.14,
+                  ease: EASE_OUT_EXPO,
+                }}
+                className="mt-4 max-w-xl font-sans text-[15px] leading-relaxed text-[#5C5752] sm:text-[15.5px]"
+              >
                 Sampaikan kendala layanan, evaluasi kualitas desain maupun
                 gambar kerja, sikap arsitek, serta saran pengembangan untuk
                 membantu kami menjaga standar pemilihan desainer Archterior.
-              </p>
+              </motion.p>
               <button
                 type="button"
                 onClick={() => onNavigate('services')}
@@ -473,13 +485,16 @@ export default function ConsultationPage({
             ref={formTopRef}
             className="scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1"
           >
-            {submittedReport ? (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-2xl border border-[#DFDBD4] bg-[#F7F5F2] p-6 sm:p-8 lg:p-10"
-              >
+            <AnimatePresence mode="wait">
+              {submittedReport ? (
+                <motion.div
+                  key="care-submitted"
+                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+                  className="rounded-2xl border border-[#DFDBD4] bg-[#F7F5F2] p-6 sm:p-8 lg:p-10"
+                >
                 <div className="rounded-xl border border-[#DFDBD4] bg-[#FFFFFF] p-6 sm:p-8">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1A1816] text-[#FFFFFF]">
                     <Check className="h-6 w-6" />
@@ -595,12 +610,17 @@ export default function ConsultationPage({
                   </div>
                 </div>
               </motion.div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="rounded-2xl border border-[#DFDBD4] bg-[#F7F5F2] p-6 sm:p-8 lg:p-10"
-              >
+              ) : (
+                <motion.form
+                  key="care-form"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.38, ease: EASE_OUT_EXPO }}
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="rounded-2xl border border-[#DFDBD4] bg-[#F7F5F2] p-6 sm:p-8 lg:p-10"
+                >
                 <div className="space-y-6 font-sans">
                   {/* 1. Jenis Laporan */}
                   <div>
@@ -621,13 +641,24 @@ export default function ConsultationPage({
                             role="tab"
                             aria-selected={isActive}
                             onClick={() => handleReportTypeChange(type)}
-                            className={`cursor-pointer rounded-full border px-4 py-2.5 text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+                            className={`relative cursor-pointer overflow-hidden rounded-full border px-4 py-2.5 text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
                               isActive
-                                ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                                ? 'border-[#1A1816] text-[#FFFFFF]'
                                 : 'border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] hover:border-[#8C6244]'
                             }`}
                           >
-                            {type}
+                            {isActive && (
+                              <motion.span
+                                layoutId="careReportTypePill"
+                                transition={{
+                                  type: 'spring',
+                                  stiffness: 380,
+                                  damping: 32,
+                                }}
+                                className="absolute inset-0 rounded-full bg-[#1A1816]"
+                              />
+                            )}
+                            <span className="relative z-10">{type}</span>
                           </button>
                         );
                       })}
@@ -639,31 +670,40 @@ export default function ConsultationPage({
                     <span className="block text-[12px] font-medium text-[#1A1816]">
                       Kategori Topik
                     </span>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {activeTopics.map((topic) => {
-                        const isSelected = formData.category === topic;
-                        return (
-                          <button
-                            key={topic}
-                            type="button"
-                            aria-pressed={isSelected}
-                            onClick={() =>
-                              setFormData((prev) => ({
-                                ...prev,
-                                category: topic,
-                              }))
-                            }
-                            className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
-                              isSelected
-                                ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
-                                : 'border-[#DFDBD4] bg-[#FFFFFF] text-[#5C5752] hover:border-[#8C6244] hover:text-[#1A1816]'
-                            }`}
-                          >
-                            {topic}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={formData.reportType}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                        className="mt-2.5 flex flex-wrap gap-2"
+                      >
+                        {activeTopics.map((topic) => {
+                          const isSelected = formData.category === topic;
+                          return (
+                            <button
+                              key={topic}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() =>
+                                setFormData((prev) => ({
+                                  ...prev,
+                                  category: topic,
+                                }))
+                              }
+                              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+                                isSelected
+                                  ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                                  : 'border-[#DFDBD4] bg-[#FFFFFF] text-[#5C5752] hover:border-[#8C6244] hover:text-[#1A1816]'
+                              }`}
+                            >
+                              {topic}
+                            </button>
+                          );
+                        })}
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
 
                   {/* 3. Pilih Arsitek Terkait + Preview 1-2 Foto Contoh Desain */}
@@ -1022,20 +1062,27 @@ export default function ConsultationPage({
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="flex w-full cursor-pointer items-center justify-center rounded-full bg-[#1A1816] px-7 py-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F2]"
+                      className="flex w-full cursor-pointer items-center justify-center rounded-full bg-[#1A1816] px-7 py-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F2]"
                     >
                       KIRIM PENGADUAN &amp; SARAN
                     </button>
                   </div>
                 </div>
-              </form>
-            )}
+                </motion.form>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* ================================================================
               3. INFO BOXES (Mobile: Below Form, Desktop: Left Below Visual)
           ================================================================ */}
-          <div className="space-y-6 lg:col-start-1 lg:row-start-2">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: EASE_OUT_EXPO }}
+            className="space-y-6 lg:col-start-1 lg:row-start-2"
+          >
             {/* Box 1: Standar Penanganan Layanan */}
             <div className="rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-6">
               <div className="flex items-center gap-2.5">
@@ -1100,7 +1147,7 @@ export default function ConsultationPage({
                       href={ARCHTERIOR_WHATSAPP_BASE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-[#1A1816] tabular-nums transition-colors hover:text-[#8C6244]"
+                      className="font-medium text-[#1A1816] tabular-nums transition-colors duration-200 hover:text-[#8C6244]"
                     >
                       +62 857 1364 7127
                     </a>
@@ -1117,7 +1164,7 @@ export default function ConsultationPage({
                     </p>
                     <a
                       href="mailto:archterior.design@gmail.com"
-                      className="font-medium text-[#1A1816] transition-colors hover:text-[#8C6244]"
+                      className="font-medium text-[#1A1816] transition-colors duration-200 hover:text-[#8C6244]"
                     >
                       archterior.design@gmail.com
                     </a>
@@ -1154,7 +1201,7 @@ export default function ConsultationPage({
                 </li>
               </ul>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* ==================================================================
@@ -1164,53 +1211,63 @@ export default function ConsultationPage({
           aria-labelledby="office-location-heading"
           className="mt-16 border-t border-[#DFDBD4] pt-14 sm:mt-20 sm:pt-16"
         >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <h2
-                id="office-location-heading"
-                className="font-serif text-[32px] font-normal leading-[1.16] tracking-[-0.01em] text-[#1A1816] sm:text-[38px]"
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+          >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-2xl">
+                <h2
+                  id="office-location-heading"
+                  className="font-serif text-[32px] font-normal leading-[1.16] tracking-[-0.01em] text-[#1A1816] sm:text-[38px]"
+                >
+                  Lokasi Kantor Archterior
+                </h2>
+                <p className="mt-2.5 font-sans text-[15px] leading-relaxed text-[#5C5752]">
+                  Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta, Jawa
+                  Tengah
+                </p>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Jl.+Slamet+Riyadi+No.+248+Sriwedari+Laweyan+Surakarta+Jawa+Tengah"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex shrink-0 items-center gap-1.5 self-start font-sans text-[13px] font-medium text-[#1A1816] transition-all duration-200 hover:text-[#8C6244] active:scale-[0.98] focus-visible:outline-none focus-visible:underline sm:self-end"
               >
-                Lokasi Kantor Archterior
-              </h2>
-              <p className="mt-2.5 font-sans text-[15px] leading-relaxed text-[#5C5752]">
-                Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta, Jawa
-                Tengah
-              </p>
+                <span>Buka di Google Maps</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Jl.+Slamet+Riyadi+No.+248+Sriwedari+Laweyan+Surakarta+Jawa+Tengah"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 self-start font-sans text-[13px] font-medium text-[#1A1816] transition-colors duration-200 hover:text-[#8C6244] focus-visible:outline-none focus-visible:underline sm:self-end"
-            >
-              <span>Buka di Google Maps</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
 
-          <div className="relative mt-8 h-[320px] w-full overflow-hidden rounded-2xl border border-[#DFDBD4] bg-[#F5EFE6] md:h-[420px]">
-            <iframe
-              title="Peta Lokasi Kantor Archterior Surakarta"
-              src="https://maps.google.com/maps?q=Jl.%20Slamet%20Riyadi%20No.%20248%2C%20Sriwedari%2C%20Laweyan%2C%20Surakarta%2C%20Jawa%20Tengah&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-full w-full border-0 [filter:grayscale(100%)_sepia(24%)_contrast(92%)_brightness(104%)_saturate(65%)]"
-            />
+            <div className="relative mt-8 h-[320px] w-full overflow-hidden rounded-2xl border border-[#DFDBD4] bg-[#F5EFE6] md:h-[420px]">
+              <iframe
+                title="Peta Lokasi Kantor Archterior Surakarta"
+                src="https://maps.google.com/maps?q=Jl.%20Slamet%20Riyadi%20No.%20248%2C%20Sriwedari%2C%20Laweyan%2C%20Surakarta%2C%20Jawa%20Tengah&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0 [filter:grayscale(100%)_sepia(24%)_contrast(92%)_brightness(104%)_saturate(65%)]"
+              />
 
-            {/* Soft Warm Editorial Tint Overlay */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[#EAE2D6]/20 mix-blend-multiply"
-            />
+              {/* Soft Warm Editorial Tint Overlay */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#EAE2D6]/20 mix-blend-multiply"
+              />
 
-            {/* Minimalist Dashed Radius Circle */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[210px] w-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#8C6244]/35 sm:h-[280px] sm:w-[280px] md:h-[310px] md:w-[310px]"
-            />
-          </div>
+              {/* Minimalist Dashed Radius Circle */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[210px] w-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#8C6244]/35 sm:h-[280px] sm:w-[280px] md:h-[310px] md:w-[310px]"
+              />
+            </div>
+          </motion.div>
         </section>
       </section>
-    </motion.div>
+    </div>
   );
 }

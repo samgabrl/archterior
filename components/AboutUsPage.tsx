@@ -111,13 +111,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
     };
   }, []);
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-      className="w-full overflow-x-clip bg-[#FAF8F5] text-[#1A1816]"
-    >
+    <div className="w-full overflow-x-clip bg-[#FAF8F5] text-[#1A1816]">
       {/* ====================================================================
           SECTION 1: BAGIAN PEMBUKA (Editorial Architectural Collage Hero)
       ==================================================================== */}
@@ -666,6 +660,6 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
           </div>
         </motion.div>
       </section>
-    </motion.div>
+    </div>
   );
 }

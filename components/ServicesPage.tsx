@@ -132,13 +132,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-      className="w-full bg-[#FAF8F5] text-[#1A1816]"
-    >
+    <div className="w-full bg-[#FAF8F5] text-[#1A1816]">
       {/* ====================================================================
           1. HERO OUR SERVICES (Bright Cream Editorial Banner + 5 Cutout Pieces)
       ==================================================================== */}
@@ -866,6 +860,6 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
         </motion.div>
       </section>
-    </motion.div>
+    </div>
   );
 }

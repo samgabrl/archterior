@@ -14,6 +14,9 @@ import DesignerDetailModal from '@/components/DesignerDetailModal';
 import DesignerBriefModal from '@/components/DesignerBriefModal';
 import PortfolioGalleryModal from '@/components/PortfolioGalleryModal';
 import IntroPreloader from '@/components/IntroPreloader';
+import SmoothScrollProvider, {
+  SCROLL_RESET_EVENT,
+} from '@/components/SmoothScrollProvider';
 import Footer from '@/components/Footer';
 import type { Designer } from '@/src/data/designers';
 
@@ -43,16 +46,16 @@ const PAGE_TO_HASH: Record<PageId, string> = {
 };
 
 const PAGE_MOTION = {
-  initial: { opacity: 0, y: 14 },
+  initial: { opacity: 0, y: 12 },
   animate: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
   },
   exit: {
     opacity: 0,
     y: -8,
-    transition: { duration: 0.22, ease: [0.4, 0, 1, 1] as const },
+    transition: { duration: 0.2, ease: [0.4, 0, 1, 1] as const },
   },
 };
 
@@ -145,6 +148,9 @@ export default function ArchteriorExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SmoothScrollProvider
+        isLocked={Boolean(selectedDesigner || galleryDesigner || briefDesigner)}
+      />
       <IntroPreloader />
       {navProgressKey > 0 && (
         <motion.div
@@ -181,6 +187,7 @@ export default function ArchteriorExperience() {
                   left: 0,
                   behavior: 'instant' as ScrollBehavior,
                 });
+                window.dispatchEvent(new Event(SCROLL_RESET_EVENT));
               }
             }}
           >

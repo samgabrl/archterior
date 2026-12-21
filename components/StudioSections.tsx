@@ -121,7 +121,7 @@ const FEATURED_BENTO_COLUMNS: {
   ],
 ];
 
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 const SCROLL_VIEWPORT = { once: true, amount: 0.2 } as const;
 
 export default function StudioSections({
@@ -143,14 +143,14 @@ export default function StudioSections({
       >
         <div className="mx-auto max-w-7xl">
           {/* Split Editorial Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={SCROLL_VIEWPORT}
-            transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-            className="mb-12 flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between"
-          >
-            <div className="text-left">
+          <div className="mb-12 flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={SCROLL_VIEWPORT}
+              transition={{ duration: 0.65, delay: 0, ease: EASE_OUT_EXPO }}
+              className="text-left"
+            >
               <h2 className="max-w-xl font-serif text-[36px] leading-[1.12] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
                 Karya &amp; Desainer Pilihan
               </h2>
@@ -160,37 +160,40 @@ export default function StudioSections({
                 di Indonesia, dengan karakter desain dan kisaran anggaran yang
                 disesuaikan dengan kebutuhan proyek Anda.
               </p>
-            </div>
+            </motion.div>
 
-            <button
+            <motion.button
               type="button"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={SCROLL_VIEWPORT}
+              transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT_EXPO }}
               onClick={onViewDirectory}
               className="group inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-sm font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]"
             >
               <span>Lihat Semua</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
-          </motion.div>
+            </motion.button>
+          </div>
 
           {/* Staggered 3-Column Bento Grid (Flush Top & Bottom) */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {FEATURED_BENTO_COLUMNS.map((column, colIdx) => (
               <div key={colIdx} className="flex flex-col gap-5">
                 {column.map(
-                  ({ designer, heightClass, styleId, styleLabel }, rowIdx) => {
-                    const cardIdx = rowIdx * 3 + colIdx;
-                    return (
-                      <motion.div
-                        key={designer.id}
-                        initial={{ opacity: 0, y: 22 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={SCROLL_VIEWPORT}
-                        transition={{
-                          duration: 0.6,
-                          delay: cardIdx * 0.08,
-                          ease: EDITORIAL_EASE,
-                        }}
-                      >
+                  ({ designer, heightClass, styleId, styleLabel }, cardIdx) => (
+                    <motion.div
+                      key={designer.id}
+                      initial={{ opacity: 0, y: 26, scale: 0.97 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: true, amount: 0.18 }}
+                      transition={{
+                        duration: 0.7,
+                        delay: colIdx * 0.1 + cardIdx * 0.08,
+                        ease: EASE_OUT_EXPO,
+                      }}
+                    >
+                      <div className="transition-transform duration-300 hover:-translate-y-1">
                         <DesignerCard
                           designer={designer}
                           onSelect={() => onSelectStyleCategory(styleId)}
@@ -200,9 +203,9 @@ export default function StudioSections({
                           sizeClass={heightClass}
                           imageSizes="(max-width: 768px) 100vw, 33vw"
                         />
-                      </motion.div>
-                    );
-                  }
+                      </div>
+                    </motion.div>
+                  )
                 )}
               </div>
             ))}
@@ -225,7 +228,7 @@ export default function StudioSections({
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={SCROLL_VIEWPORT}
-              transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
               className="px-6 pb-12 pt-4 text-center sm:px-10 sm:pb-14 sm:pt-6"
             >
               <h2 className="mx-auto max-w-2xl font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
@@ -255,24 +258,24 @@ export default function StudioSections({
                 return (
                   <motion.article
                     key={step.id}
-                    initial={{ opacity: 0, y: 22 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={SCROLL_VIEWPORT}
+                    viewport={{ once: true, amount: 0.2 }}
                     transition={{
-                      duration: 0.6,
+                      duration: 0.65,
                       delay: index * 0.1,
-                      ease: EDITORIAL_EASE,
+                      ease: EASE_OUT_EXPO,
                     }}
                     onMouseEnter={() => setActiveStepIndex(index)}
                     onClick={() => setActiveStepIndex(index)}
-                    className={`group flex h-full cursor-pointer flex-col justify-between px-6 pb-8 pt-2 transition-colors duration-300 sm:px-7 sm:pb-10 lg:px-8 ${borderClasses} ${
+                    className={`group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden px-6 pb-8 pt-2 transition-colors duration-300 hover:bg-[#F3EFE6]/60 sm:px-7 sm:pb-10 lg:px-8 ${borderClasses} ${
                       isActive ? 'bg-[#FAF8F5]/70' : 'bg-transparent'
                     }`}
                   >
                     <div>
                       {/* Editorial Serif Step Numeral */}
                       <span
-                        className={`block font-serif text-[28px] leading-none tracking-[-0.02em] tabular-nums transition-colors duration-200 md:text-[32px] ${
+                        className={`block font-serif text-[28px] leading-none tracking-[-0.02em] tabular-nums transition-all duration-300 group-hover:translate-x-1 md:text-[32px] ${
                           isActive
                             ? 'text-[#1A1816]'
                             : 'text-[#A39E96] group-hover:text-[#1A1816]'
@@ -304,6 +307,11 @@ export default function StudioSections({
                         }`}
                       />
                     </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-[#1A1816] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                    />
                   </motion.article>
                 );
               })}

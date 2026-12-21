@@ -278,13 +278,7 @@ export default function PortfolioPage({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-      className="w-full bg-[#FAF8F5] text-[#1A1816]"
-    >
+    <div className="w-full bg-[#FAF8F5] text-[#1A1816]">
       {/* ====================================================================
           1. DIREKTORI ALIRAN DESAIN & DAFTAR DESAINER INTERIOR (2-STATE)
       ==================================================================== */}
@@ -714,6 +708,6 @@ export default function PortfolioPage({
           onOpenGallery(designer);
         }}
       />
-    </motion.div>
+    </div>
   );
 }

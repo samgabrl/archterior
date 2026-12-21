@@ -28,21 +28,7 @@ interface PortfolioGalleryModalProps {
 }
 
 const SWIPE_THRESHOLD_PX = 40;
-
-const slideVariants = {
-  enter: (direction: number) => ({
-    x: direction >= 0 ? 40 : -40,
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-  },
-  exit: (direction: number) => ({
-    x: direction >= 0 ? -40 : 40,
-    opacity: 0,
-  }),
-};
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export default function PortfolioGalleryModal({
   designer,
@@ -77,7 +63,6 @@ function PortfolioGalleryContent({
   onRequestConsultation: (designer: Designer) => void;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const touchCurrentRef = useRef<{ x: number; y: number } | null>(null);
@@ -87,24 +72,21 @@ function PortfolioGalleryContent({
   const activeProject = projects[activeIndex] ?? projects[0];
 
   const goToSlide = useCallback(
-    (nextIndex: number, dir?: number) => {
+    (nextIndex: number) => {
       if (totalSlides <= 1) return;
       const normalized = ((nextIndex % totalSlides) + totalSlides) % totalSlides;
-      setDirection(dir ?? (normalized >= activeIndex ? 1 : -1));
       setActiveIndex(normalized);
     },
-    [activeIndex, totalSlides]
+    [totalSlides]
   );
 
   const handlePrev = useCallback(() => {
     if (totalSlides <= 1) return;
-    setDirection(-1);
     setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
   }, [totalSlides]);
 
   const handleNext = useCallback(() => {
     if (totalSlides <= 1) return;
-    setDirection(1);
     setActiveIndex((prev) => (prev + 1) % totalSlides);
   }, [totalSlides]);
 
@@ -259,15 +241,13 @@ function PortfolioGalleryContent({
           onTouchEnd={handleTouchEnd}
           className="relative aspect-[4/3] w-full select-none touch-pan-y overflow-hidden rounded-xl bg-[#141210] sm:aspect-[16/10]"
         >
-          <AnimatePresence initial={false} custom={direction} mode="popLayout">
+          <AnimatePresence mode="wait">
             <motion.div
-              key={`${designer.id}-${activeIndex}`}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              key={activeProject?.imageUrl ?? `${designer.id}-${activeIndex}`}
+              initial={{ opacity: 0, scale: 1.02 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
               className="absolute inset-0 h-full w-full"
             >
               <DesignerPortfolioImage
@@ -333,9 +313,7 @@ function PortfolioGalleryContent({
                   role="tab"
                   aria-selected={isActive}
                   aria-label={`Lihat ${project.projectName} (${idx + 1} dari ${totalSlides})`}
-                  onClick={() =>
-                    goToSlide(idx, idx >= activeIndex ? 1 : -1)
-                  }
+                  onClick={() => goToSlide(idx)}
                   className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] sm:h-16 sm:w-24 ${
                     isActive
                       ? 'opacity-100 ring-2 ring-[#FFFFFF]'
@@ -366,9 +344,7 @@ function PortfolioGalleryContent({
                     key={idx}
                     type="button"
                     aria-label={`Slide ${idx + 1}`}
-                    onClick={() =>
-                      goToSlide(idx, idx >= activeIndex ? 1 : -1)
-                    }
+                    onClick={() => goToSlide(idx)}
                     className="cursor-pointer py-1 focus-visible:outline-none"
                   >
                     <span

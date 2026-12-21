@@ -37,10 +37,10 @@ export default function HomeAboutTeaser({
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left Column: Editorial Architectural Photo with Offset Hairline Frame */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, scale: 0.97, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="relative lg:col-span-5"
         >
           <div className="relative mx-auto max-w-[460px] lg:max-w-none">
@@ -61,28 +61,48 @@ export default function HomeAboutTeaser({
         </motion.div>
 
         {/* Right Column: Independent Intermediary Narrative */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-7"
-        >
-          <h2 className="mb-6 font-serif text-[34px] leading-[1.15] text-[#1A1816] text-balance sm:text-[40px] lg:text-[44px]">
+        <div className="lg:col-span-7">
+          <motion.h2
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-6 font-serif text-[34px] leading-[1.15] text-[#1A1816] text-balance sm:text-[40px] lg:text-[44px]"
+          >
             Mengapa Memilih Desainer Interior Melalui Mitra Independen?
-          </h2>
+          </motion.h2>
 
-          <p className="mb-10 max-w-2xl font-sans text-[16px] leading-relaxed text-[#635F5A]">
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.6,
+              delay: 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mb-10 max-w-2xl font-sans text-[16px] leading-relaxed text-[#635F5A]"
+          >
             Mencari desainer interior yang tepat sering kali memakan waktu
             berbulan-bulan dan berisiko tidak sesuai selera desain maupun
             anggaran. Sebagai platform pencarian dan rekomendasi desainer
             interior yang netral, Archterior memetakan kekuatan spesifik tiap
             desainer sehingga Anda langsung terhubung dengan studio yang
             benar-benar sesuai dengan kebutuhan ruang dan anggaran proyek Anda.
-          </p>
+          </motion.p>
 
           {/* Key Platform Metrics */}
-          <div className="mb-10 grid grid-cols-1 gap-6 border-y border-[#E5E1DA] py-7 sm:grid-cols-3">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.6,
+              delay: 0.16,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mb-10 grid grid-cols-1 gap-6 border-y border-[#E5E1DA] py-7 sm:grid-cols-3"
+          >
             {PLATFORM_HIGHLIGHTS.map((metric) => (
               <div key={metric.label}>
                 <p className="font-serif text-[32px] leading-none text-[#1A1816] tabular-nums sm:text-[36px]">
@@ -96,17 +116,28 @@ export default function HomeAboutTeaser({
                 </p>
               </div>
             ))}
-          </div>
+          </motion.div>
 
-          <button
-            type="button"
-            onClick={onLearnMore}
-            className="group inline-flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#1A1816] px-8 py-4 font-sans text-[15px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]"
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.6,
+              delay: 0.24,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
-            <span>Tentang Peran Archterior</span>
-            <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
-          </button>
-        </motion.div>
+            <button
+              type="button"
+              onClick={onLearnMore}
+              className="group inline-flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-full bg-[#1A1816] px-8 py-4 font-sans text-[15px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EFEA]"
+            >
+              <span>Tentang Peran Archterior</span>
+              <ArrowRight className="h-[17px] w-[17px] transition-transform duration-200 group-hover:translate-x-1" />
+            </button>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

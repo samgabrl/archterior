@@ -317,7 +317,7 @@ function DesignerModalContent({
           </div>
 
           {/* 3. 2-COLUMN INVESTMENT TRANSPARENCY BOX */}
-          <div className="my-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#E6E2DC] bg-[#F2EFEA] p-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#E6E2DC] bg-[#F2EFEA] p-4">
             <div>
               <p className="font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#85807A]">
                 ESTIMASI TOTAL PROYEK
@@ -336,6 +336,12 @@ function DesignerModalContent({
               </p>
             </div>
           </div>
+
+          <p className="mb-5 mt-2.5 font-sans text-[11.5px] leading-relaxed text-[#7A746C]">
+            Angka di atas merupakan estimasi awal indikatif dan dapat berubah
+            sesuai luas ruang, kompleksitas desain, serta penawaran resmi dari
+            studio.
+          </p>
 
           {/* 4. SIGNATURE STYLE TAGS & DESIGNER BIO */}
           <div className="flex flex-wrap gap-2">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   Facebook,
@@ -76,7 +77,13 @@ export default function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="bg-[#1A1816] text-[#FFFFFF]">
-      <div className="mx-auto max-w-[1440px] px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pb-14 lg:pt-24">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-[1440px] px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pb-14 lg:pt-24"
+      >
         {/* Zona Atas: Headline Saja di Sisi Kiri (Sisi Kanan Dikosongkan) */}
         <div className="pb-12 sm:pb-14 lg:pb-16">
           <h2 className="max-w-3xl font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#FFFFFF] text-balance sm:text-[42px] lg:text-[48px]">
@@ -275,7 +282,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

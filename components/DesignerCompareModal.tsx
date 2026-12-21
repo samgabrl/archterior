@@ -519,7 +519,7 @@ function DesignerCompareOverlay({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.22 }}
       role="dialog"
       aria-modal="true"
       aria-label={
@@ -529,7 +529,13 @@ function DesignerCompareOverlay({
       }
       className="fixed inset-0 z-[95] overflow-y-auto bg-[#FAF8F5] text-[#1A1816]"
     >
-      <div className="mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6 md:px-10 md:pt-7">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.97, y: 8 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6 md:px-10 md:pt-7"
+      >
         {/* Top Utility Navigation */}
         <div className="flex items-center justify-between gap-4">
           <button
@@ -1401,7 +1407,7 @@ function DesignerCompareOverlay({
             </form>
           </div>
         )}
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

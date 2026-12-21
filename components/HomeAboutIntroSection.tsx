@@ -67,21 +67,13 @@ export default function HomeAboutIntroSection({
 
         {/* Left Floating Transparent Interior Element (Gambar 1) */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="order-2 col-span-1 w-full max-w-[240px] justify-self-center sm:max-w-[280px] lg:order-1 lg:max-w-[350px]"
         >
-          <motion.div
-            animate={{ y: [-8, 8, -8] }}
-            transition={{
-              duration: 5.6,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            className="relative aspect-[3/4] w-full"
-          >
+          <div className="archterior-float-left relative aspect-[3/4] w-full">
             <Image
               src={LEFT_FLOATING_IMAGE.src}
               alt={LEFT_FLOATING_IMAGE.alt}
@@ -90,27 +82,18 @@ export default function HomeAboutIntroSection({
               referrerPolicy="no-referrer"
               className="object-contain object-center"
             />
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Right Floating Transparent Interior Element (Gambar 2) */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="order-3 col-span-1 w-full max-w-[225px] justify-self-center sm:max-w-[260px] lg:order-3 lg:max-w-[320px]"
         >
-          <motion.div
-            animate={{ y: [8, -8, 8] }}
-            transition={{
-              duration: 6.2,
-              delay: 0.4,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            className="relative aspect-[3/4] w-full"
-          >
+          <div className="archterior-float-right relative aspect-[3/4] w-full">
             <Image
               src={RIGHT_FLOATING_IMAGE.src}
               alt={RIGHT_FLOATING_IMAGE.alt}
@@ -119,7 +102,7 @@ export default function HomeAboutIntroSection({
               referrerPolicy="no-referrer"
               className="object-contain object-center"
             />
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

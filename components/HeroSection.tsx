@@ -30,18 +30,25 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
       id="home"
       className="relative flex min-h-[85vh] w-full items-center justify-center overflow-hidden bg-[#1A1816] md:min-h-[92vh]"
     >
-      {/* Full-Bleed Cinematic Background Video */}
-      <video
-        ref={videoRef}
-        src={HERO_VIDEO_SRC}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-      />
+      {/* Full-Bleed Cinematic Background Video with Subtle Ken Burns */}
+      <motion.div
+        initial={{ scale: 1.07 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <video
+          ref={videoRef}
+          src={HERO_VIDEO_SRC}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="h-full w-full object-cover object-center"
+        />
+      </motion.div>
 
       {/* Soft Dark Gradient Overlay for Cinematic Legibility */}
       <div
@@ -50,25 +57,49 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
       />
 
       {/* Centered Editorial Heading & Single CTA */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-6 text-center"
-      >
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-6 text-center">
         <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-[#FAF8F5] drop-shadow-sm text-balance sm:text-5xl md:text-6xl lg:text-7xl">
-          <span className="block">Temukan Desainer Interior</span>
-          <span className="block italic">Tepat untuk Ruang Anda</span>
+          <motion.span
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.65,
+              delay: 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="block"
+          >
+            Temukan Desainer Interior
+          </motion.span>
+          <motion.span
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.65,
+              delay: 0.22,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="block italic"
+          >
+            Tepat untuk Ruang Anda
+          </motion.span>
         </h1>
 
-        <button
+        <motion.button
           type="button"
           onClick={onExploreDirectory}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.6,
+            delay: 0.34,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           className="mt-8 inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#FAF8F5] px-8 py-3.5 font-sans text-sm font-medium tracking-wide text-[#1A1816] shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF8F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1816] md:mt-10"
         >
           Jelajahi Desainer
-        </button>
-      </motion.div>
+        </motion.button>
+      </div>
     </section>
   );
 }

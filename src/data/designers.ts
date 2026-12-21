@@ -211,7 +211,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
     studio: 'AlvinT',
     city: 'Jakarta',
     featuredOnHome: false,
-    projectBudget: 'Rp 600 Jt – Rp 2 M',
+    projectBudget: 'Rp 750 Jt – Rp 2,5 M',
     designFee: 'Mulai Rp 550 rb / m²',
     feeNote: '8% – 12% RAB',
     budgetFilter: 'Rp 750 Jt – Rp 3 M',

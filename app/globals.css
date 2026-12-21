@@ -41,3 +41,31 @@
     scroll-behavior: auto;
   }
 }
+
+@keyframes archteriorFloatLeft {
+  0%, 100% {
+    transform: translate3d(0, -16px, 0) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(0, 16px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes archteriorFloatRight {
+  0%, 100% {
+    transform: translate3d(0, 16px, 0) rotate(1.4deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(-1.4deg);
+  }
+}
+
+.archterior-float-left {
+  animation: archteriorFloatLeft 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.archterior-float-right {
+  animation: archteriorFloatRight 5s ease-in-out infinite;
+  will-change: transform;
+}

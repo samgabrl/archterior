@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import DesignerCard from '@/components/DesignerCard';
 import HomeAboutTeaser from '@/components/HomeAboutTeaser';
@@ -120,6 +121,9 @@ const FEATURED_BENTO_COLUMNS: {
   ],
 ];
 
+const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+const SCROLL_VIEWPORT = { once: true, amount: 0.2 } as const;
+
 export default function StudioSections({
   onSelectStyleCategory,
   onViewDirectory,
@@ -139,7 +143,13 @@ export default function StudioSections({
       >
         <div className="mx-auto max-w-7xl">
           {/* Split Editorial Header */}
-          <div className="mb-12 flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={SCROLL_VIEWPORT}
+            transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+            className="mb-12 flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between"
+          >
             <div className="text-left">
               <h2 className="max-w-xl font-serif text-[36px] leading-[1.12] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
                 Karya &amp; Desainer Pilihan
@@ -160,24 +170,40 @@ export default function StudioSections({
               <span>Lihat Semua</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
-          </div>
+          </motion.div>
 
           {/* Staggered 3-Column Bento Grid (Flush Top & Bottom) */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {FEATURED_BENTO_COLUMNS.map((column, colIdx) => (
               <div key={colIdx} className="flex flex-col gap-5">
-                {column.map(({ designer, heightClass, styleId, styleLabel }) => (
-                  <DesignerCard
-                    key={designer.id}
-                    designer={designer}
-                    onSelect={() => onSelectStyleCategory(styleId)}
-                    onClickAction={() => onSelectStyleCategory(styleId)}
-                    styleLabel={styleLabel}
-                    variant="bento"
-                    sizeClass={heightClass}
-                    imageSizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                ))}
+                {column.map(
+                  ({ designer, heightClass, styleId, styleLabel }, rowIdx) => {
+                    const cardIdx = rowIdx * 3 + colIdx;
+                    return (
+                      <motion.div
+                        key={designer.id}
+                        initial={{ opacity: 0, y: 22 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={SCROLL_VIEWPORT}
+                        transition={{
+                          duration: 0.6,
+                          delay: cardIdx * 0.08,
+                          ease: EDITORIAL_EASE,
+                        }}
+                      >
+                        <DesignerCard
+                          designer={designer}
+                          onSelect={() => onSelectStyleCategory(styleId)}
+                          onClickAction={() => onSelectStyleCategory(styleId)}
+                          styleLabel={styleLabel}
+                          variant="bento"
+                          sizeClass={heightClass}
+                          imageSizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      </motion.div>
+                    );
+                  }
+                )}
               </div>
             ))}
           </div>
@@ -195,11 +221,17 @@ export default function StudioSections({
           {/* Open Panel With Hairline Outer Left/Right Lines */}
           <div className="border-x border-[#DFDBD4]/60">
             {/* Centered Editorial Section Title */}
-            <div className="px-6 pb-12 pt-4 text-center sm:px-10 sm:pb-14 sm:pt-6">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={SCROLL_VIEWPORT}
+              transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+              className="px-6 pb-12 pt-4 text-center sm:px-10 sm:pb-14 sm:pt-6"
+            >
               <h2 className="mx-auto max-w-2xl font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]">
                 Dari Pilih Gaya hingga Kontrak Studio
               </h2>
-            </div>
+            </motion.div>
 
             {/* 4-Column Grid With Hairline Vertical Dividers */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
@@ -221,8 +253,16 @@ export default function StudioSections({
                   .join(' ');
 
                 return (
-                  <article
+                  <motion.article
                     key={step.id}
+                    initial={{ opacity: 0, y: 22 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={SCROLL_VIEWPORT}
+                    transition={{
+                      duration: 0.6,
+                      delay: index * 0.1,
+                      ease: EDITORIAL_EASE,
+                    }}
                     onMouseEnter={() => setActiveStepIndex(index)}
                     onClick={() => setActiveStepIndex(index)}
                     className={`group flex h-full cursor-pointer flex-col justify-between px-6 pb-8 pt-2 transition-colors duration-300 sm:px-7 sm:pb-10 lg:px-8 ${borderClasses} ${
@@ -259,12 +299,12 @@ export default function StudioSections({
                         height={864}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         referrerPolicy="no-referrer"
-                        className={`h-full w-full object-contain mix-blend-multiply brightness-[1.06] contrast-[1.05] transition-transform duration-300 ${
+                        className={`h-full w-full object-contain mix-blend-multiply brightness-[1.06] contrast-[1.05] transition-transform duration-300 group-hover:-translate-y-1 ${
                           isActive ? 'scale-[1.02]' : 'scale-100'
                         }`}
                       />
                     </div>
-                  </article>
+                  </motion.article>
                 );
               })}
             </div>

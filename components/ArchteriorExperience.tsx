@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import Header, { type PageId } from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import HomeAboutIntroSection from '@/components/HomeAboutIntroSection';
@@ -39,6 +39,13 @@ const PAGE_TO_HASH: Record<PageId, string> = {
   designer: '#designer',
   services: '#service',
   contact: '#pengaduan',
+};
+
+const PAGE_MOTION = {
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -6 },
+  transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
 };
 
 export default function ArchteriorExperience() {
@@ -118,89 +125,92 @@ export default function ArchteriorExperience() {
     currentPage === 'contact';
 
   return (
-    <div
-      className={`min-h-screen w-full overflow-x-clip ${
-        isLightHeader ? 'bg-[#FAF8F5]' : 'bg-[#1A1816]'
-      }`}
-    >
-      <Header
-        activeSection={currentPage}
-        onNavigate={handleNavigate}
-        onSelectStyleCategory={handleSelectStyleCategory}
-      />
+    <MotionConfig reducedMotion="user">
+      <div
+        className={`min-h-screen w-full overflow-x-clip ${
+          isLightHeader ? 'bg-[#FAF8F5]' : 'bg-[#1A1816]'
+        }`}
+      >
+        <Header
+          activeSection={currentPage}
+          onNavigate={handleNavigate}
+          onSelectStyleCategory={handleSelectStyleCategory}
+        />
 
-      <main>
-        <AnimatePresence mode="wait">
-          {currentPage === 'designer' ? (
-            <PortfolioPage
-              key={`designer-page-${initialStyleCategory ?? 'overview'}`}
-              initialCategory={initialStyleCategory}
-              onNavigate={handleNavigate}
-              onSelectDesigner={(designer) => setSelectedDesigner(designer)}
-              onOpenGallery={(designer) => setGalleryDesigner(designer)}
-            />
-          ) : currentPage === 'services' ? (
-            <ServicesPage key="cara-kerja-page" onNavigate={handleNavigate} />
-          ) : currentPage === 'about' ? (
-            <AboutUsPage key="tentang-kami-page" onNavigate={handleNavigate} />
-          ) : currentPage === 'contact' ? (
-            <ConsultationPage
-              key="pengaduan-saran-page"
-              onNavigate={handleNavigate}
-            />
-          ) : (
-            <motion.div
-              key="home-page"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <HeroSection
-                onExploreDirectory={() => handleNavigate('designer')}
-              />
+        <main>
+          <AnimatePresence mode="wait">
+            {currentPage === 'designer' ? (
+              <motion.div
+                key={`designer-page-${initialStyleCategory ?? 'overview'}`}
+                {...PAGE_MOTION}
+              >
+                <PortfolioPage
+                  initialCategory={initialStyleCategory}
+                  onNavigate={handleNavigate}
+                  onSelectDesigner={(designer) => setSelectedDesigner(designer)}
+                  onOpenGallery={(designer) => setGalleryDesigner(designer)}
+                />
+              </motion.div>
+            ) : currentPage === 'services' ? (
+              <motion.div key="cara-kerja-page" {...PAGE_MOTION}>
+                <ServicesPage onNavigate={handleNavigate} />
+              </motion.div>
+            ) : currentPage === 'about' ? (
+              <motion.div key="tentang-kami-page" {...PAGE_MOTION}>
+                <AboutUsPage onNavigate={handleNavigate} />
+              </motion.div>
+            ) : currentPage === 'contact' ? (
+              <motion.div key="pengaduan-saran-page" {...PAGE_MOTION}>
+                <ConsultationPage onNavigate={handleNavigate} />
+              </motion.div>
+            ) : (
+              <motion.div key="home-page" {...PAGE_MOTION}>
+                <HeroSection
+                  onExploreDirectory={() => handleNavigate('designer')}
+                />
 
-              <HomeAboutIntroSection
-                onMoreAboutUs={() => handleNavigate('about')}
-              />
+                <HomeAboutIntroSection
+                  onMoreAboutUs={() => handleNavigate('about')}
+                />
 
-              <StudioSections
-                onSelectStyleCategory={handleSelectStyleCategory}
-                onViewDirectory={() => handleNavigate('designer')}
-                onViewHowItWorks={() => handleNavigate('services')}
-                onViewAbout={() => handleNavigate('about')}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </main>
+                <StudioSections
+                  onSelectStyleCategory={handleSelectStyleCategory}
+                  onViewDirectory={() => handleNavigate('designer')}
+                  onViewHowItWorks={() => handleNavigate('services')}
+                  onViewAbout={() => handleNavigate('about')}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
 
-      <Footer onNavigate={handleNavigate} />
+        <Footer onNavigate={handleNavigate} />
 
-      <DesignerDetailModal
-        designer={selectedDesigner}
-        onClose={() => setSelectedDesigner(null)}
-        onRequestConsultation={handleOpenDesignerBrief}
-      />
+        <DesignerDetailModal
+          designer={selectedDesigner}
+          onClose={() => setSelectedDesigner(null)}
+          onRequestConsultation={handleOpenDesignerBrief}
+        />
 
-      <PortfolioGalleryModal
-        designer={galleryDesigner}
-        onClose={() => setGalleryDesigner(null)}
-        onOpenProfile={(designer) => {
-          setGalleryDesigner(null);
-          setSelectedDesigner(designer);
-        }}
-        onRequestConsultation={handleOpenDesignerBrief}
-      />
+        <PortfolioGalleryModal
+          designer={galleryDesigner}
+          onClose={() => setGalleryDesigner(null)}
+          onOpenProfile={(designer) => {
+            setGalleryDesigner(null);
+            setSelectedDesigner(designer);
+          }}
+          onRequestConsultation={handleOpenDesignerBrief}
+        />
 
-      <DesignerBriefModal
-        designer={briefDesigner}
-        onClose={() => setBriefDesigner(null)}
-        onBackToProfile={(designer) => {
-          setBriefDesigner(null);
-          setSelectedDesigner(designer);
-        }}
-      />
-    </div>
+        <DesignerBriefModal
+          designer={briefDesigner}
+          onClose={() => setBriefDesigner(null)}
+          onBackToProfile={(designer) => {
+            setBriefDesigner(null);
+            setSelectedDesigner(designer);
+          }}
+        />
+      </div>
+    </MotionConfig>
   );
 }

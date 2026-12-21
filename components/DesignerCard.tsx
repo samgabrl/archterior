@@ -56,7 +56,7 @@ export default function DesignerCard({
               : `Karya desain interior ${designer.name} · ${designer.studio}`
           }
           sizes={imageSizes}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
 
         {styleLabel && (
@@ -84,7 +84,7 @@ export default function DesignerCard({
 
         <span
           aria-hidden="true"
-          className="absolute bottom-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1816]/10 bg-[#FFFFFF] text-[#1A1816] shadow-[0_4px_14px_rgba(26,24,22,0.18)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#EAE6DF] md:bottom-5 md:right-5"
+          className="absolute bottom-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1816]/10 bg-[#FFFFFF] text-[#1A1816] shadow-[0_4px_14px_rgba(26,24,22,0.18)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:bg-[#EAE6DF] md:bottom-5 md:right-5"
         >
           <ArrowUpRight className="h-4 w-4 stroke-[1.8]" />
         </span>

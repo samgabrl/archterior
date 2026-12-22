@@ -8,20 +8,28 @@ interface SmoothScrollProviderProps {
 }
 
 export const SCROLL_RESET_EVENT = 'archterior-scroll-reset';
+export const SCROLL_LOCK_EVENT = 'archterior-scroll-lock';
+export const SCROLL_UNLOCK_EVENT = 'archterior-scroll-unlock';
 
 export default function SmoothScrollProvider({
   isLocked = false,
 }: SmoothScrollProviderProps) {
   const lenisRef = useRef<Lenis | null>(null);
   const isLockedRef = useRef(isLocked);
+  const externalLockCountRef = useRef(0);
 
-  useEffect(() => {
-    isLockedRef.current = isLocked;
-    if (isLocked) {
+  const syncLockState = () => {
+    const shouldLock = isLockedRef.current || externalLockCountRef.current > 0;
+    if (shouldLock) {
       lenisRef.current?.stop();
     } else {
       lenisRef.current?.start();
     }
+  };
+
+  useEffect(() => {
+    isLockedRef.current = isLocked;
+    syncLockState();
   }, [isLocked]);
 
   useEffect(() => {
@@ -42,10 +50,7 @@ export default function SmoothScrollProvider({
     });
 
     lenisRef.current = lenis;
-
-    if (isLockedRef.current) {
-      lenis.stop();
-    }
+    syncLockState();
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -57,10 +62,26 @@ export default function SmoothScrollProvider({
     const handleScrollReset = () => {
       lenis.scrollTo(0, { immediate: true });
     };
+    const handleScrollLock = () => {
+      externalLockCountRef.current += 1;
+      syncLockState();
+    };
+    const handleScrollUnlock = () => {
+      externalLockCountRef.current = Math.max(
+        0,
+        externalLockCountRef.current - 1
+      );
+      syncLockState();
+    };
+
     window.addEventListener(SCROLL_RESET_EVENT, handleScrollReset);
+    window.addEventListener(SCROLL_LOCK_EVENT, handleScrollLock);
+    window.addEventListener(SCROLL_UNLOCK_EVENT, handleScrollUnlock);
 
     return () => {
       window.removeEventListener(SCROLL_RESET_EVENT, handleScrollReset);
+      window.removeEventListener(SCROLL_LOCK_EVENT, handleScrollLock);
+      window.removeEventListener(SCROLL_UNLOCK_EVENT, handleScrollUnlock);
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;

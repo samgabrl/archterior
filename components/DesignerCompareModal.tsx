@@ -14,6 +14,10 @@ import {
   DesignerAvatar,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
+import {
+  SCROLL_LOCK_EVENT,
+  SCROLL_UNLOCK_EVENT,
+} from '@/components/SmoothScrollProvider';
 import type { Designer } from '@/src/data/designers';
 
 interface DesignerCompareModalProps {
@@ -328,6 +332,7 @@ function DesignerCompareOverlay({
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    window.dispatchEvent(new Event(SCROLL_LOCK_EVENT));
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -337,6 +342,7 @@ function DesignerCompareOverlay({
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      window.dispatchEvent(new Event(SCROLL_UNLOCK_EVENT));
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [onClose]);
@@ -527,7 +533,10 @@ function DesignerCompareOverlay({
           ? 'Bandingkan Desainer Interior'
           : 'Formulir Pengajuan Proyek'
       }
-      className="fixed inset-0 z-[95] overflow-y-auto bg-[#FAF8F5] text-[#1A1816]"
+      data-lenis-prevent
+      data-lenis-prevent-wheel
+      data-lenis-prevent-touch
+      className="fixed inset-0 z-[95] overflow-y-auto overscroll-contain bg-[#FAF8F5] text-[#1A1816]"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 12 }}

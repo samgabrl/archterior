@@ -1,18 +1,28 @@
 import type { Metadata } from 'next';
-import { DM_Serif_Text, Jost } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const dmSerifText = DM_Serif_Text({
-  subsets: ['latin'],
-  weight: ['400'],
-  style: ['normal', 'italic'],
+const dmSerifText = localFont({
+  src: [
+    {
+      path: './fonts/dm-serif-text-normal-latin.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: './fonts/dm-serif-text-italic-latin.woff2',
+      weight: '400',
+      style: 'italic',
+    },
+  ],
   variable: '--font-dm-serif',
   display: 'swap',
 });
 
-const jost = Jost({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+const jost = localFont({
+  src: './fonts/jost-variable-latin.woff2',
+  weight: '100 900',
+  style: 'normal',
   variable: '--font-jost',
   display: 'swap',
 });

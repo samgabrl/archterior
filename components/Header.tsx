@@ -31,6 +31,12 @@ export default function Header({
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [designersDropdownOpen, setDesignersDropdownOpen] = useState(false);
+  const [mobileDesignersOpen, setMobileDesignersOpen] = useState(false);
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    setMobileDesignersOpen(false);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,6 +51,7 @@ export default function Header({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        setMobileDesignersOpen(false);
         setDesignersDropdownOpen(false);
       }
     };
@@ -53,13 +60,13 @@ export default function Header({
   }, []);
 
   const handleLinkClick = (page: PageId) => {
-    setMobileMenuOpen(false);
+    closeMobileMenu();
     setDesignersDropdownOpen(false);
     onNavigate(page);
   };
 
   const handleStyleClick = (styleId: DesignStyleId) => {
-    setMobileMenuOpen(false);
+    closeMobileMenu();
     setDesignersDropdownOpen(false);
     if (onSelectStyleCategory) {
       onSelectStyleCategory(styleId);
@@ -254,7 +261,7 @@ export default function Header({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="absolute inset-0 bg-[#1A1816]/45 backdrop-blur-sm"
             />
 
@@ -270,7 +277,7 @@ export default function Header({
                   <ArchteriorLogo variant="dark" size="sm" />
                   <button
                     type="button"
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={closeMobileMenu}
                     aria-label="Tutup menu"
                     className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] transition-colors hover:border-[#1A1816]"
                   >
@@ -288,37 +295,95 @@ export default function Header({
                         key={link.id}
                         className="border-b border-[#E5E1DA]"
                       >
-                        <a
-                          href={link.href}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleLinkClick(link.id);
-                          }}
-                          className={`flex items-center justify-between py-4 font-sans text-[16px] transition-colors ${
-                            isActive
-                              ? 'font-medium text-[#1A1816]'
-                              : 'text-[#635F5A] hover:text-[#1A1816]'
-                          }`}
-                        >
-                          <span>{link.label}</span>
-                          {isActive && (
-                            <span className="h-[1.5px] w-5 bg-[#1A1816]" />
-                          )}
-                        </a>
-
-                        {isDesignersLink && (
-                          <div className="flex flex-col gap-1 pb-3 pl-4">
-                            {DESIGNER_STYLE_SUBMENU.map((styleItem) => (
-                              <button
-                                key={styleItem.id}
-                                type="button"
-                                onClick={() => handleStyleClick(styleItem.id)}
-                                className="cursor-pointer rounded-lg py-2 text-left font-sans text-[13.5px] text-[#635F5A] transition-colors hover:text-[#1A1816]"
+                        {isDesignersLink ? (
+                          <>
+                            <div className="flex items-center justify-between">
+                              <a
+                                href={link.href}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleLinkClick(link.id);
+                                }}
+                                className={`flex flex-1 items-center gap-3 py-4 font-sans text-[16px] transition-colors ${
+                                  isActive
+                                    ? 'font-medium text-[#1A1816]'
+                                    : 'text-[#635F5A] hover:text-[#1A1816]'
+                                }`}
                               >
-                                {styleItem.label}
+                                <span>{link.label}</span>
+                                {isActive && (
+                                  <span className="h-[1.5px] w-5 bg-[#1A1816]" />
+                                )}
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setMobileDesignersOpen((prev) => !prev)
+                                }
+                                aria-expanded={mobileDesignersOpen}
+                                aria-controls="mobile-designers-submenu"
+                                aria-label={
+                                  mobileDesignersOpen
+                                    ? 'Tutup sub-menu gaya desain'
+                                    : 'Buka sub-menu gaya desain'
+                                }
+                                className="-mr-2 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#635F5A] transition-colors hover:bg-[#EFECE6] hover:text-[#1A1816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                              >
+                                <ChevronDown
+                                  aria-hidden="true"
+                                  className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                                    mobileDesignersOpen ? 'rotate-180' : ''
+                                  }`}
+                                />
                               </button>
-                            ))}
-                          </div>
+                            </div>
+
+                            <div
+                              id="mobile-designers-submenu"
+                              aria-hidden={!mobileDesignersOpen}
+                              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                                mobileDesignersOpen
+                                  ? 'grid-rows-[1fr] opacity-100'
+                                  : 'grid-rows-[0fr] opacity-0'
+                              }`}
+                            >
+                              <div className="overflow-hidden">
+                                <div className="flex flex-col gap-1 pb-3 pl-4">
+                                  {DESIGNER_STYLE_SUBMENU.map((styleItem) => (
+                                    <button
+                                      key={styleItem.id}
+                                      type="button"
+                                      tabIndex={mobileDesignersOpen ? 0 : -1}
+                                      onClick={() =>
+                                        handleStyleClick(styleItem.id)
+                                      }
+                                      className="cursor-pointer rounded-lg py-2 text-left font-sans text-[13.5px] text-[#635F5A] transition-colors hover:text-[#1A1816]"
+                                    >
+                                      {styleItem.label}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </>
+                        ) : (
+                          <a
+                            href={link.href}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleLinkClick(link.id);
+                            }}
+                            className={`flex items-center justify-between py-4 font-sans text-[16px] transition-colors ${
+                              isActive
+                                ? 'font-medium text-[#1A1816]'
+                                : 'text-[#635F5A] hover:text-[#1A1816]'
+                            }`}
+                          >
+                            <span>{link.label}</span>
+                            {isActive && (
+                              <span className="h-[1.5px] w-5 bg-[#1A1816]" />
+                            )}
+                          </a>
                         )}
                       </div>
                     );

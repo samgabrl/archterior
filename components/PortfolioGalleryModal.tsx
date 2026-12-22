@@ -158,7 +158,8 @@ function PortfolioGalleryContent({
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#1A1816] p-4 text-[#FFFFFF] shadow-2xl sm:p-6"
+        data-lenis-prevent
+        className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#1A1816] p-4 text-[#FFFFFF] shadow-2xl sm:p-6"
       >
         {/* ================================================================
             MODAL HEADER
@@ -239,7 +240,7 @@ function PortfolioGalleryContent({
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="relative aspect-[4/3] w-full select-none touch-pan-y overflow-hidden rounded-xl bg-[#141210] sm:aspect-[16/10]"
+          className="relative w-full shrink-0 aspect-[4/3] sm:h-[58vh] sm:min-h-[380px] sm:max-h-[580px] sm:aspect-auto select-none touch-pan-y overflow-hidden rounded-xl bg-[#141210]"
         >
           <AnimatePresence mode="wait">
             <motion.div

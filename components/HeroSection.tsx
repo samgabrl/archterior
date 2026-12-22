@@ -28,7 +28,7 @@ export default function HeroSection({ onExploreDirectory }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#1A1816] supports-[min-height:100dvh]:min-h-[100dvh] md:min-h-[92vh]"
+      className="relative flex h-screen min-h-screen w-full items-center justify-center overflow-hidden bg-[#1A1816] supports-[height:100dvh]:h-[100dvh] supports-[min-height:100dvh]:min-h-[100dvh]"
     >
       {/* Full-Bleed Cinematic Background Video with Subtle Ken Burns */}
       <motion.div

@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import type { PageId } from '@/components/Header';
 import {
   MATCHMAKING_FAQS,
@@ -47,6 +47,33 @@ const INTERMEDIARY_BENEFITS = [
     title: 'Rincian Proyek Terstruktur Sebelum Konsultasi Awal',
     description:
       'Tim kami membantu merapikan kebutuhan properti, preferensi gaya, dan target jadwal Anda menjadi ringkasan kebutuhan proyek yang jelas agar obrolan awal dengan desainer jadi lebih terarah.',
+  },
+] as const;
+
+const SERVICE_TIERS = [
+  {
+    id: 'cs-gratis',
+    title: 'Layanan CS Archterior',
+    surfaceClass: 'border-[#E5E1DA] bg-[#FFFFFF]',
+    dividerClass: 'border-[#E5E1DA]',
+    points: [
+      'Tanya-tanya kebutuhan ruang dan anggaran proyek Anda.',
+      'Rekomendasi desainer interior yang paling sesuai dengan karakter gaya pilihan.',
+      'Penjadwalan meeting awal bersama tim CS Archterior.',
+    ],
+    note: 'Gratis tanpa biaya komitmen di awal.',
+  },
+  {
+    id: 'desainer-berbayar',
+    title: 'Konsultasi Langsung dengan Desainer',
+    surfaceClass: 'border-[#DFDBD4] bg-[#F2EFEA]',
+    dividerClass: 'border-[#DFDBD4]',
+    points: [
+      'Sesi konsultasi profesional langsung dengan prinsipal atau desainer interior pilihan.',
+      'Pembahasan mendalam mengenai konsep ruang sesuai kebutuhan proyek.',
+      'Penyusunan estimasi RAB dan penawaran resmi studio.',
+    ],
+    note: 'Berbayar sesuai tarif konsultasi dan skema penawaran masing-masing desainer.',
   },
 ] as const;
 
@@ -649,6 +676,64 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
             </button>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          SEKSI SKEMA LAYANAN: 2 TAHAP (GRATIS VS BERBAYAR)
+      ==================================================================== */}
+      <section className="w-full border-t border-[#E5E1DA] bg-[#FAF8F5] py-20 text-[#1A1816] sm:py-24 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 md:px-10">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
+            className="text-center font-serif text-[32px] font-normal leading-[1.18] tracking-[0.01em] text-[#1A1816] text-balance sm:text-[42px] lg:text-[46px]"
+          >
+            Skema Layanan Archterior
+          </motion.h2>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:gap-8">
+            {SERVICE_TIERS.map((tier, index) => (
+              <motion.article
+                key={tier.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.65,
+                  delay: index * 0.1,
+                  ease: EASE_OUT_EXPO,
+                }}
+                className={`flex flex-col rounded-[24px] border p-7 sm:p-9 lg:p-10 ${tier.surfaceClass}`}
+              >
+                <h3 className="font-serif text-[25px] font-normal leading-[1.24] text-[#1A1816] sm:text-[28px]">
+                  {tier.title}
+                </h3>
+
+                <ul
+                  className={`mt-6 flex-1 space-y-4 border-t pt-6 font-sans text-[15px] leading-relaxed text-[#4A4642] sm:text-[15.5px] ${tier.dividerClass}`}
+                >
+                  {tier.points.map((point) => (
+                    <li key={point} className="flex items-start gap-3">
+                      <Check
+                        aria-hidden="true"
+                        className="mt-1 h-4 w-4 shrink-0 stroke-[1.75] text-[#1A1816]"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p
+                  className={`mt-7 border-t pt-5 font-sans text-[14px] font-medium leading-relaxed text-[#1A1816] sm:text-[14.5px] ${tier.dividerClass}`}
+                >
+                  {tier.note}
+                </p>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
 

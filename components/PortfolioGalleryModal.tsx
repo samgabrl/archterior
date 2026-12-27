@@ -12,8 +12,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
-  Instagram,
-  Linkedin,
   UserRound,
   X,
 } from 'lucide-react';
@@ -166,45 +164,12 @@ function PortfolioGalleryContent({
         ================================================================ */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.12] pb-4">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-              <h2 className="font-serif text-xl leading-tight text-[#FFFFFF] sm:text-2xl">
-                {designer.name}
-              </h2>
-              <span className="font-sans text-xs text-[#D4D0CA] sm:text-sm">
-                {designer.studio}
-              </span>
-            </div>
-
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <a
-                href={designer.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DFDBD4] bg-[#FAF8F5] px-3 py-1 font-sans text-[11px] font-medium text-[#1A1816] transition-colors duration-200 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
-              >
-                <Instagram className="h-3 w-3 shrink-0" />
-                <span>Instagram</span>
-              </a>
-
-              {designer.linkedinUrl && (
-                <a
-                  href={designer.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DFDBD4] bg-[#FAF8F5] px-3 py-1 font-sans text-[11px] font-medium text-[#1A1816] transition-colors duration-200 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
-                >
-                  <Linkedin className="h-3 w-3 shrink-0" />
-                  <span>LinkedIn</span>
-                </a>
-              )}
-            </div>
+            <h2 className="font-serif text-xl leading-tight text-[#FFFFFF] sm:text-2xl">
+              {designer.name}
+            </h2>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <span className="hidden rounded-full border border-white/15 bg-white/10 px-3 py-1 font-sans text-[11px] font-medium text-[#FFFFFF] tabular-nums sm:inline-flex">
-              {designer.projectBudget}
-            </span>
-
             <span
               aria-live="polite"
               className="rounded-full border border-white/15 bg-white/10 px-3 py-1 font-sans text-xs font-medium text-[#FFFFFF] tabular-nums"
@@ -221,16 +186,6 @@ function PortfolioGalleryContent({
               <X className="h-4 w-4" />
             </button>
           </div>
-        </div>
-
-        {/* Mobile Budget Pill Row */}
-        <div className="mb-3 flex items-center justify-between sm:hidden">
-          <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 font-sans text-[11px] font-medium text-[#FFFFFF] tabular-nums">
-            {designer.projectBudget}
-          </span>
-          <span className="font-sans text-[11px] text-[#A6A19C]">
-            Geser foto untuk melihat proyek lain
-          </span>
         </div>
 
         {/* ================================================================

@@ -31,6 +31,11 @@ export const metadata: Metadata = {
   title: 'ARCHTERIOR - Pemilihan & Rekomendasi Desainer Interior Indonesia',
   description:
     'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 9 interior desainer terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
+  icons: {
+    icon: '/assets/aistudio/archterior-favicon-dark_65ca353e.png',
+    shortcut: '/assets/aistudio/archterior-favicon-dark_65ca353e.png',
+    apple: '/assets/aistudio/archterior-favicon-dark_65ca353e.png',
+  },
   openGraph: {
     title: 'ARCHTERIOR - Pemilihan & Rekomendasi Desainer Interior Indonesia',
     description:

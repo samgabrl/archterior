@@ -165,6 +165,9 @@ function DesignerModalContent({
       role="dialog"
       aria-modal="true"
       aria-label={`Profil Desainer ${designer.name}`}
+      data-lenis-prevent
+      data-lenis-prevent-wheel
+      data-lenis-prevent-touch
     >
       <motion.div
         initial={{ opacity: 0 }}
@@ -180,7 +183,10 @@ function DesignerModalContent({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-[24px] bg-[#FAF8F5] text-[#1A1816] shadow-2xl"
+        data-lenis-prevent
+        data-lenis-prevent-wheel
+        data-lenis-prevent-touch
+        className="relative z-10 max-h-[92vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-[24px] bg-[#FAF8F5] text-[#1A1816] shadow-2xl"
       >
         {/* 1. TOP DYNAMIC PORTFOLIO SLIDER */}
         <div

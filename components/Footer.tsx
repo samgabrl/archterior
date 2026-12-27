@@ -315,7 +315,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
             <div className="mt-6 border-t border-white/[0.12] pt-4">
               <p className="font-sans text-[12.5px] text-[#D4CFC7]">
-                © 2026 Archterior. Seluruh Hak Cipta Dilindungi.
+                © 2027 Archterior. Seluruh Hak Cipta Dilindungi.
               </p>
             </div>
           </div>

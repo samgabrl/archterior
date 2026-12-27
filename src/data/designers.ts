@@ -99,6 +99,7 @@ export const HEADER_NAV_LINKS = [
   { id: 'about', label: 'About Us', href: '#about' },
   { id: 'designer', label: 'Designers', href: '#designer' },
   { id: 'services', label: 'Our Services', href: '#service' },
+  { id: 'kontak', label: 'Contact', href: '#contact' },
   { id: 'contact', label: 'Support & Feedback', href: '#pengaduan' },
 ] as const;
 
@@ -769,7 +770,7 @@ export const MATCHMAKING_FAQS: FaqItem[] = [
     question:
       'Apakah layanan rekomendasi dan konsultasi awal di Archterior berbayar?',
     answer:
-      'Tidak. Mulai dari pengisian rincian proyek, penyusunan daftar rekomendasi desainer, hingga sesi Konsultasi Awal semuanya gratis tanpa kewajiban langsung menandatangani kontrak.',
+      'Layanan di Archterior terbagi menjadi dua tahap. Tahap pertama melalui tim CS Archterior—mulai dari tanya-tanya kebutuhan ruang dan anggaran, penyusunan rekomendasi desainer, hingga penjadwalan meeting awal—sepenuhnya gratis tanpa biaya komitmen. Tahap kedua, yaitu konsultasi langsung dengan prinsipal atau desainer interior pilihan untuk pembahasan konsep ruang, estimasi RAB, dan penawaran resmi, bersifat berbayar sesuai tarif konsultasi dan skema penawaran masing-masing studio.',
   },
   {
     id: 'faq-transparansi-kontrak',

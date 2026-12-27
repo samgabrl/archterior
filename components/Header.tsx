@@ -7,15 +7,13 @@ import ArchteriorLogo from '@/components/ArchteriorLogo';
 import type { DesignStyleId } from '@/components/PortfolioPage';
 import { HEADER_NAV_LINKS } from '@/src/data/designers';
 
-export type PageId = 'home' | 'designer' | 'services' | 'about' | 'contact';
+export type PageId = 'home' | 'designer' | 'services' | 'about' | 'kontak' | 'contact';
 
 interface HeaderProps {
   activeSection: PageId;
   onNavigate: (page: PageId) => void;
   onSelectStyleCategory?: (styleId: DesignStyleId) => void;
 }
-
-const ARCHTERIOR_WHATSAPP_URL = `https://wa.me/6285713647127?text=${encodeURIComponent('Halo Tim Archterior, saya ingin berkonsultasi mengenai rencana proyek interior saya dan mencari rekomendasi desainer yang sesuai.')}`;
 
 const DESIGNER_STYLE_SUBMENU: readonly { id: DesignStyleId; label: string }[] = [
   { id: 'mid-century-contemporary', label: 'Mid-Century & Contemporary' },
@@ -225,13 +223,15 @@ export default function Header({
           {/* Right Column: Desktop Consultation Action / Mobile Hamburger */}
           <div className="flex items-center justify-end">
             <a
-              href={ARCHTERIOR_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contact Us melalui WhatsApp Archterior"
+              href="#designer"
+              onClick={(e) => {
+                e.preventDefault();
+                handleLinkClick('designer');
+              }}
+              aria-label="Buka Katalog Design Archterior"
               className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-5 py-2.5 font-sans text-[12.5px] font-medium text-[#FFFFFF] transition-[background-color,transform] duration-200 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 lg:inline-flex"
             >
-              Contact Us
+              Katalog Design
             </a>
 
             <button

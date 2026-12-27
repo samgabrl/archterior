@@ -10,6 +10,7 @@ import PortfolioPage, { type DesignStyleId } from '@/components/PortfolioPage';
 import ServicesPage from '@/components/ServicesPage';
 import AboutUsPage from '@/components/AboutUsPage';
 import ConsultationPage from '@/components/ConsultationPage';
+import ContactCsPage from '@/components/ContactCsPage';
 import DesignerDetailModal from '@/components/DesignerDetailModal';
 import DesignerBriefModal from '@/components/DesignerBriefModal';
 import PortfolioGalleryModal from '@/components/PortfolioGalleryModal';
@@ -29,9 +30,9 @@ const HASH_TO_PAGE: Record<string, PageId> = {
   '#gaya-desain': 'designer',
   '#service': 'services',
   '#cara-kerja': 'services',
-  '#contact': 'contact',
-  '#konsultasi': 'contact',
-  '#konsultasi-gratis': 'contact',
+  '#contact': 'kontak',
+  '#konsultasi': 'kontak',
+  '#konsultasi-gratis': 'kontak',
   '#pengaduan': 'contact',
   '#pengaduan-saran': 'contact',
   '#customer-care': 'contact',
@@ -42,6 +43,7 @@ const PAGE_TO_HASH: Record<PageId, string> = {
   about: '#about',
   designer: '#designer',
   services: '#service',
+  kontak: '#contact',
   contact: '#pengaduan',
 };
 
@@ -144,6 +146,7 @@ export default function ArchteriorExperience() {
     currentPage === 'about' ||
     currentPage === 'designer' ||
     currentPage === 'services' ||
+    currentPage === 'kontak' ||
     currentPage === 'contact';
 
   return (
@@ -210,6 +213,10 @@ export default function ArchteriorExperience() {
             ) : currentPage === 'about' ? (
               <motion.div key="tentang-kami-page" {...PAGE_MOTION}>
                 <AboutUsPage onNavigate={handleNavigate} />
+              </motion.div>
+            ) : currentPage === 'kontak' ? (
+              <motion.div key="kontak-cs-page" {...PAGE_MOTION}>
+                <ContactCsPage />
               </motion.div>
             ) : currentPage === 'contact' ? (
               <motion.div key="pengaduan-saran-page" {...PAGE_MOTION}>

@@ -165,7 +165,9 @@ const QUICK_SWITCHER_ITEMS: readonly {
 
 const COMPARE_STORAGE_KEY = 'archterior_compare_shortlist_v1';
 const COMPARE_CHANGE_EVENT = 'archterior-compare-shortlist-change';
-const TOTAL_DESIGNERS = DESIGNERS.length;
+const MAX_COMPARE_DESIGNERS = 3;
+const COMPARE_LIMIT_MESSAGE =
+  'Anda bisa membandingkan hingga 3 desainer. Hapus salah satu untuk mengganti pilihan.';
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export const STYLE_LABEL_BY_DESIGNER_ID: Record<string, string> =
@@ -227,6 +229,9 @@ export default function PortfolioPage({
     setActiveCategory(initialCategory ?? null);
   }
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+  const [compareLimitMessage, setCompareLimitMessage] = useState<string | null>(
+    null
+  );
   const directorySectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -250,11 +255,20 @@ export default function PortfolioPage({
     try {
       const parsed: unknown = JSON.parse(compareRawSnapshot);
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter(
-        (id): id is string =>
+      const seen = new Set<string>();
+      const validIds: string[] = [];
+      for (const id of parsed) {
+        if (
           typeof id === 'string' &&
+          !seen.has(id) &&
           DESIGNERS.some((designer) => designer.id === id)
-      );
+        ) {
+          seen.add(id);
+          validIds.push(id);
+          if (validIds.length >= MAX_COMPARE_DESIGNERS) break;
+        }
+      }
+      return validIds;
     } catch {
       return [];
     }
@@ -263,25 +277,35 @@ export default function PortfolioPage({
   const handleToggleCompare = (designer: Designer) => {
     if (compareIds.includes(designer.id)) {
       const next = compareIds.filter((id) => id !== designer.id);
+      setCompareLimitMessage(null);
       writeCompareStorage(next);
       return;
     }
 
+    if (compareIds.length >= MAX_COMPARE_DESIGNERS) {
+      setCompareLimitMessage(COMPARE_LIMIT_MESSAGE);
+      return;
+    }
+
+    setCompareLimitMessage(null);
     const next = [...compareIds, designer.id];
     writeCompareStorage(next);
   };
 
   const handleRemoveCompare = (designerId: string) => {
     const next = compareIds.filter((id) => id !== designerId);
+    setCompareLimitMessage(null);
     writeCompareStorage(next);
   };
 
   const handleClearCompareSelections = () => {
+    setCompareLimitMessage(null);
     writeCompareStorage([]);
   };
 
   const handleResetCompare = () => {
     setIsCompareModalOpen(false);
+    setCompareLimitMessage(null);
     writeCompareStorage([]);
   };
 
@@ -600,6 +624,15 @@ export default function PortfolioPage({
                     </div>
                   </>
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('kontak')}
+                  className="mt-5 inline-flex cursor-pointer items-center gap-1.5 border-b border-[#1A1816]/40 pb-1 font-sans text-[13px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:text-[#635F5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                >
+                  <span>Bantu saya memilih</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
               </div>
 
               {/* Designer Cards Grid or Temporary Empty State */}
@@ -684,7 +717,7 @@ export default function PortfolioPage({
         </motion.div>
       </section>
       {/* ====================================================================
-          4. FLOATING COMPARE BAR (1 TO 18 DESIGNERS)
+          4. FLOATING COMPARE BAR (1 TO 3 DESIGNERS)
       ==================================================================== */}
       <AnimatePresence>
         {comparedDesigners.length > 0 && (
@@ -694,13 +727,31 @@ export default function PortfolioPage({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-            className="fixed bottom-5 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-white/15 bg-[#1A1816] px-4 py-3 text-[#FAF8F5] shadow-[0_18px_45px_rgba(26,24,22,0.38)] sm:rounded-full sm:px-5 sm:py-3"
+            className={`fixed bottom-5 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-white/15 bg-[#1A1816] px-4 py-3 text-[#FAF8F5] shadow-[0_18px_45px_rgba(26,24,22,0.38)] sm:px-5 sm:py-3 ${
+              compareLimitMessage ? 'sm:rounded-2xl' : 'sm:rounded-full'
+            }`}
           >
+            {compareLimitMessage && (
+              <div
+                role="alert"
+                className="mb-2.5 flex items-center justify-between gap-3 border-b border-white/10 pb-2 font-sans text-xs text-[#F2EFEA]"
+              >
+                <span>{compareLimitMessage}</span>
+                <button
+                  type="button"
+                  onClick={() => setCompareLimitMessage(null)}
+                  aria-label="Tutup pesan batas perbandingan"
+                  className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#D4D0CA] transition-colors hover:bg-white/15 hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </div>
+            )}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               {/* Left Side: Dynamic Count Indicator + Horizontally Scrollable Designer Chips */}
               <div className="flex min-w-0 flex-1 items-center gap-2.5">
                 <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-sans text-xs font-medium text-[#FAF8F5] tabular-nums">
-                  {comparedDesigners.length}/{TOTAL_DESIGNERS}
+                  {comparedDesigners.length}/{MAX_COMPARE_DESIGNERS}
                 </span>
 
                 <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
@@ -768,7 +819,7 @@ export default function PortfolioPage({
       <DesignerCompareModal
         isOpen={isCompareModalOpen}
         designers={comparedDesigners}
-        totalDesignerCount={TOTAL_DESIGNERS}
+        totalDesignerCount={MAX_COMPARE_DESIGNERS}
         styleLabelByDesignerId={STYLE_LABEL_BY_DESIGNER_ID}
         onClose={() => setIsCompareModalOpen(false)}
         onRemoveDesigner={handleRemoveCompare}
@@ -776,6 +827,10 @@ export default function PortfolioPage({
         onOpenPortfolio={(designer) => {
           setIsCompareModalOpen(false);
           onOpenGallery(designer);
+        }}
+        onHelpMeChoose={() => {
+          setIsCompareModalOpen(false);
+          onNavigate('kontak');
         }}
       />
     </div>

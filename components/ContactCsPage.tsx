@@ -8,11 +8,12 @@ import {
 } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  ArrowLeft,
   ArrowRight,
   Check,
-  CheckCircle2,
   ChevronDown,
   Clock,
+  Copy,
   Mail,
   MapPin,
   MessageCircle,
@@ -25,7 +26,16 @@ import {
   DesignerAvatar,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
+import SubmissionPricingSummary from '@/components/SubmissionPricingSummary';
+import { ARCHTERIOR_WA_NUMBER } from '@/src/config/consultation';
 import { DESIGNERS } from '@/src/data/designers';
+import {
+  CONSIDERED_CONSULTATION_METHODS,
+  MEETING_CITY_NOTE,
+  buildProjectWhatsAppDraft,
+  copyTextToClipboard,
+  type ConsideredConsultationMethod,
+} from '@/src/utils/projectSubmission';
 import {
   VALIDATION_MESSAGES,
   hasInvalidNameChars,
@@ -42,7 +52,7 @@ import {
 } from '@/src/utils/formValidation';
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
-const ARCHTERIOR_WHATSAPP_NUMBER = '6285713647127';
+const ARCHTERIOR_WHATSAPP_NUMBER = ARCHTERIOR_WA_NUMBER;
 
 const PROPERTY_TYPE_OPTIONS = [
   'Rumah',
@@ -99,12 +109,6 @@ const TARGET_START_OPTIONS = [
   'Belum pasti',
 ] as const;
 
-const CONSULTATION_METHOD_OPTIONS = [
-  'WhatsApp',
-  'Video call',
-  'Tatap muka',
-] as const;
-
 const REFERRAL_SOURCE_OPTIONS = [
   'Instagram',
   'Google',
@@ -138,7 +142,8 @@ interface ContactFormState {
   targetStart: string;
   story: string;
   referenceLinks: ReferenceLinkItem[];
-  consultationMethod: string;
+  consultationMethod: ConsideredConsultationMethod;
+  meetingCity: string;
   preferredSchedule: string;
   referralSources: string[];
   consent: boolean;
@@ -185,7 +190,8 @@ const INITIAL_FORM_STATE: ContactFormState = {
   targetStart: '',
   story: '',
   referenceLinks: createInitialReferenceLinks(),
-  consultationMethod: 'WhatsApp',
+  consultationMethod: 'Belum menentukan',
+  meetingCity: '',
   preferredSchedule: '',
   referralSources: [],
   consent: false,
@@ -208,78 +214,46 @@ function getFilledReferenceLinks(links: ReferenceLinkItem[]): string[] {
     .filter((value) => value.length > 0 && isValidHttpUrl(value));
 }
 
-function buildWhatsAppSummaryUrl(data: ContactFormState): string {
-  const lines = [
-    'Halo Tim CS Archterior,',
-    '',
-    'Saya baru saja mengajukan formulir konsultasi awal gratis melalui website Archterior dengan rincian berikut:',
-    '',
-    'DATA DIRI',
-    `- Nama Lengkap: ${data.fullName.trim()}`,
-    `- WhatsApp: +62 ${data.whatsapp.trim()}`,
-  ];
-
-  if (data.email.trim()) lines.push(`- Email: ${data.email.trim()}`);
-  if (data.domicileCity.trim()) {
-    lines.push(`- Kota Domisili: ${data.domicileCity.trim()}`);
-  }
-
-  lines.push(
-    '',
-    'PROPERTI & PROYEK',
-    `- Jenis Properti: ${data.propertyType}`,
-    `- Jenis Proyek: ${data.projectType}`,
-    `- Lokasi Proyek: ${data.projectLocation.trim()}`
+function findDesignerByLabel(label: string) {
+  if (!label || label === DEFAULT_DESIGNER_OPTION) return null;
+  return (
+    DESIGNERS.find(
+      (designer) => `${designer.name} (${designer.studio})` === label
+    ) ?? null
   );
+}
 
-  if (data.landArea.trim()) lines.push(`- Luas Tanah: ${data.landArea.trim()}`);
-  lines.push(`- Luas Bangunan / Area: ${data.buildingArea.trim()}`);
-  if (data.floors.trim()) lines.push(`- Jumlah Lantai: ${data.floors.trim()}`);
-  if (data.currentCondition) {
-    lines.push(`- Kondisi Saat Ini: ${data.currentCondition}`);
-  }
-  if (data.rooms.length > 0) {
-    lines.push(`- Ruangan & Fasilitas: ${data.rooms.join(', ')}`);
-  }
-
-  lines.push(
-    '',
-    'DESAIN & ANGGARAN',
-    `- Gaya Pilihan: ${data.style || 'Belum tahu'}`,
-    `- Desainer Pilihan: ${data.preferredDesigner}`,
-    `- Kisaran Anggaran: ${data.budgetRange}`,
-    `- Target Mulai: ${data.targetStart}`
-  );
-
-  if (data.story.trim()) lines.push(`- Cerita Kebutuhan: ${data.story.trim()}`);
-  const filledLinks = getFilledReferenceLinks(data.referenceLinks);
-  if (filledLinks.length > 0) {
-    lines.push('- Link Denah / Foto / Referensi:');
-    filledLinks.forEach((link, idx) => {
-      lines.push(`  ${idx + 1}. ${link}`);
-    });
-  }
-
-  lines.push(
-    '',
-    'JADWAL KONSULTASI',
-    `- Cara Konsultasi: ${data.consultationMethod}`
-  );
-  if (data.preferredSchedule.trim()) {
-    lines.push(`- Hari & Jam: ${data.preferredSchedule.trim()}`);
-  }
-  if (data.referralSources.length > 0) {
-    lines.push(`- Tahu Archterior dari: ${data.referralSources.join(', ')}`);
-  }
-
-  lines.push(
-    '',
-    'Mohon bantuannya untuk rekomendasi desainer dan penjadwalan meeting awal. Terima kasih!'
-  );
-
-  return `https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    lines.join('\n')
-  )}`;
+function getContactDraft(data: ContactFormState) {
+  const designer = findDesignerByLabel(data.preferredDesigner);
+  return buildProjectWhatsAppDraft({
+    fullName: data.fullName,
+    phoneDisplay: data.whatsapp.trim() ? `+62 ${data.whatsapp.trim()}` : '',
+    email: data.email,
+    domicileCity: data.domicileCity,
+    propertyType: data.propertyType,
+    projectType: data.projectType,
+    projectLocation: data.projectLocation,
+    landArea: data.landArea.trim() ? `${data.landArea.trim()} m²` : '',
+    buildingArea: data.buildingArea.trim()
+      ? `${data.buildingArea.trim()} m²`
+      : '',
+    floors: data.floors,
+    currentCondition: data.currentCondition,
+    roomsOrFacilities: data.rooms,
+    style: data.style || 'Belum tahu',
+    budgetRange: data.budgetRange,
+    targetStart: data.targetStart,
+    notes: data.story,
+    referenceLinks: getFilledReferenceLinks(data.referenceLinks),
+    consideredMethod: data.consultationMethod,
+    meetingCity:
+      data.consultationMethod === 'Tatap muka di studio'
+        ? data.meetingCity
+        : '',
+    preferredSchedule: data.preferredSchedule,
+    referralSources: data.referralSources,
+    designers: designer ? [designer] : [],
+  });
 }
 
 export default function ContactCsPage() {
@@ -290,8 +264,24 @@ export default function ContactCsPage() {
   const [submittedData, setSubmittedData] = useState<ContactFormState | null>(
     null
   );
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
+    'idle'
+  );
   const nextLinkIdRef = useRef(2);
   const cardTopRef = useRef<HTMLDivElement | null>(null);
+
+  const submittedDraft = useMemo(
+    () => (submittedData ? getContactDraft(submittedData) : null),
+    [submittedData]
+  );
+
+  const submittedDesignerObj = useMemo(
+    () =>
+      submittedData
+        ? findDesignerByLabel(submittedData.preferredDesigner)
+        : null,
+    [submittedData]
+  );
 
   const submittedReferenceLinks = useMemo(
     () =>
@@ -561,13 +551,38 @@ export default function ContactCsPage() {
     }
 
     setErrors({});
+    setCopyStatus('idle');
     setSubmittedData(formData);
     cardTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleBackToForm = () => {
+    setSubmittedData(null);
+    setCopyStatus('idle');
+    cardTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleRemoveSubmittedCandidate = () => {
+    setFormData((prev) => ({
+      ...prev,
+      preferredDesigner: DEFAULT_DESIGNER_OPTION,
+    }));
+    setSubmittedData((prev) =>
+      prev ? { ...prev, preferredDesigner: DEFAULT_DESIGNER_OPTION } : prev
+    );
+    setCopyStatus('idle');
+  };
+
+  const handleCopyDraft = async () => {
+    if (!submittedDraft) return;
+    const ok = await copyTextToClipboard(submittedDraft.message);
+    setCopyStatus(ok ? 'copied' : 'error');
   };
 
   const handleReset = () => {
     nextLinkIdRef.current = 2;
     setSubmittedData(null);
+    setCopyStatus('idle');
     setFormData({
       ...INITIAL_FORM_STATE,
       referenceLinks: createInitialReferenceLinks(),
@@ -619,34 +634,45 @@ export default function ContactCsPage() {
               className="w-full max-w-none rounded-[28px] bg-[#EDE7DF] p-6 sm:p-10"
             >
               <AnimatePresence mode="wait">
-                {submittedData ? (
+                {submittedData && submittedDraft ? (
                   <motion.div
-                    key="cs-form-success"
+                    key="cs-form-summary"
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
                     className="space-y-6"
                   >
-                    <div className="flex items-start gap-3.5">
-                      <CheckCircle2
-                        aria-hidden="true"
-                        className="mt-0.5 h-6 w-6 shrink-0 stroke-[1.75] text-[#1A1816]"
-                      />
-                      <div>
-                        <h2 className="font-serif text-[26px] leading-tight text-[#1A1816] sm:text-[30px]">
-                          Terima Kasih, {submittedData.fullName.trim()}
-                        </h2>
-                        <p className="mt-2 font-sans text-sm leading-relaxed text-[#635F5A]">
-                          Rincian kebutuhan ruang Anda telah siap ditinjau oleh
-                          tim CS Archterior. Kami akan merespon dalam 1–2 hari
-                          kerja atau Anda dapat langsung melanjutkan chat ke
-                          WhatsApp CS di bawah ini.
-                        </p>
-                      </div>
+                    <div>
+                      <h2 className="font-serif text-[26px] leading-tight text-[#1A1816] sm:text-[30px]">
+                        Ringkasan Pengajuan
+                      </h2>
+                      <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A]">
+                        Periksa kembali rincian Anda sebelum membuka WhatsApp.
+                        Membuka tautan WhatsApp hanya menyiapkan draf pesan —
+                        pesan belum terkirim dan jadwal belum terkunci sampai
+                        Anda mengirimnya dan dikonfirmasi tim Archterior.
+                      </p>
                     </div>
 
+                    <SubmissionPricingSummary
+                      designers={
+                        submittedDesignerObj ? [submittedDesignerObj] : []
+                      }
+                      consideredMethod={submittedData.consultationMethod}
+                      budgetText={submittedData.budgetRange}
+                      onRemoveDesigner={handleRemoveSubmittedCandidate}
+                      variant="soft"
+                      title="Kandidat & Estimasi Konsultasi"
+                    />
+
                     <dl className="divide-y divide-[#1A1816]/10 rounded-2xl bg-[#FAF8F5] px-5 py-2 font-sans text-[13.5px]">
+                      <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
+                        <dt className="text-[#635F5A]">Nama Lengkap</dt>
+                        <dd className="font-medium text-[#1A1816]">
+                          {submittedData.fullName.trim()}
+                        </dd>
+                      </div>
                       <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
                         <dt className="text-[#635F5A]">WhatsApp</dt>
                         <dd className="font-medium text-[#1A1816] tabular-nums">
@@ -685,29 +711,32 @@ export default function ContactCsPage() {
                       <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
                         <dt className="text-[#635F5A]">Luas Area</dt>
                         <dd className="font-medium text-[#1A1816] tabular-nums">
-                          {submittedData.buildingArea.trim()}
+                          {submittedData.buildingArea.trim()} m²
                           {submittedData.landArea.trim()
-                            ? ` (Tanah: ${submittedData.landArea.trim()})`
+                            ? ` (Tanah: ${submittedData.landArea.trim()} m²)`
                             : ''}
                         </dd>
                       </div>
                       {submittedData.rooms.length > 0 && (
                         <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
-                          <dt className="text-[#635F5A]">Ruangan &amp; Fasilitas</dt>
+                          <dt className="text-[#635F5A]">
+                            Ruangan &amp; Fasilitas
+                          </dt>
                           <dd className="font-medium text-[#1A1816]">
                             {submittedData.rooms.join(', ')}
                           </dd>
                         </div>
                       )}
                       <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
-                        <dt className="text-[#635F5A]">Gaya &amp; Desainer</dt>
+                        <dt className="text-[#635F5A]">Gaya</dt>
                         <dd className="font-medium text-[#1A1816]">
-                          {submittedData.style || 'Belum tahu'} ·{' '}
-                          {submittedData.preferredDesigner}
+                          {submittedData.style || 'Belum tahu'}
                         </dd>
                       </div>
                       <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
-                        <dt className="text-[#635F5A]">Anggaran &amp; Target</dt>
+                        <dt className="text-[#635F5A]">
+                          Anggaran &amp; Target
+                        </dt>
                         <dd className="font-medium text-[#1A1816] tabular-nums">
                           {submittedData.budgetRange} ·{' '}
                           {submittedData.targetStart}
@@ -717,6 +746,11 @@ export default function ContactCsPage() {
                         <dt className="text-[#635F5A]">Konsultasi</dt>
                         <dd className="font-medium text-[#1A1816]">
                           {submittedData.consultationMethod}
+                          {submittedData.consultationMethod ===
+                            'Tatap muka di studio' &&
+                          submittedData.meetingCity.trim()
+                            ? ` · ${submittedData.meetingCity.trim()}`
+                            : ''}
                           {submittedData.preferredSchedule.trim()
                             ? ` · ${submittedData.preferredSchedule.trim()}`
                             : ''}
@@ -751,25 +785,77 @@ export default function ContactCsPage() {
                       )}
                     </dl>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
-                      <a
-                        href={buildWhatsAppSummaryUrl(submittedData)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-[#1A1816] px-7 py-3.5 font-sans text-sm font-medium text-[#FFFFFF] transition-all duration-200 hover:bg-[#33302D] active:scale-[0.98]"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        <span>Lanjutkan ke WhatsApp CS</span>
-                      </a>
+                    <div className="rounded-2xl border border-[#1A1816]/10 bg-[#FAF8F5] p-5">
+                      <p className={LABEL_CLASS}>Pratinjau Pesan WhatsApp</p>
+                      <pre className="mt-2.5 max-h-64 overflow-y-auto whitespace-pre-wrap break-words font-sans text-[12.5px] leading-relaxed text-[#1A1816]">
+                        {submittedDraft.message}
+                      </pre>
+                    </div>
 
-                      <button
-                        type="button"
-                        onClick={handleReset}
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#1A1816]/25 bg-transparent px-5 py-3.5 font-sans text-sm font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#FAF8F5]"
-                      >
-                        <RotateCcw className="h-4 w-4" />
-                        <span>Kirim Formulir Baru</span>
-                      </button>
+                    <div className="space-y-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <a
+                          href={submittedDraft.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#1A1816] px-7 py-3.5 font-sans text-sm font-medium text-[#FFFFFF] transition-all duration-200 hover:bg-[#33302D] active:scale-[0.98]"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          <span>Lanjut ke WhatsApp</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={handleCopyDraft}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#1A1816]/25 bg-[#FAF8F5] px-5 py-3.5 font-sans text-sm font-medium text-[#1A1816] transition-colors hover:border-[#1A1816]"
+                        >
+                          <Copy className="h-4 w-4" />
+                          <span>Salin rincian</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleBackToForm}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#1A1816]/25 bg-transparent px-5 py-3.5 font-sans text-sm font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#FAF8F5]"
+                        >
+                          <ArrowLeft className="h-4 w-4" />
+                          <span>Kembali ke Formulir</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleReset}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-transparent px-4 py-3.5 font-sans text-sm font-medium text-[#635F5A] transition-colors hover:text-[#1A1816]"
+                        >
+                          <RotateCcw className="h-4 w-4" />
+                          <span>Kirim Formulir Baru</span>
+                        </button>
+                      </div>
+
+                      {copyStatus === 'copied' && (
+                        <p className="font-sans text-xs font-medium text-[#1A1816]">
+                          Rincian berhasil disalin ke clipboard.
+                        </p>
+                      )}
+                      {copyStatus === 'error' && (
+                        <p className="font-sans text-xs text-red-600">
+                          Gagal menyalin otomatis. Silakan blok dan salin teks
+                          dari pratinjau di atas.
+                        </p>
+                      )}
+
+                      <p className="font-sans text-[12.5px] text-[#635F5A]">
+                        Jika tombol WhatsApp tidak terbuka otomatis,{' '}
+                        <a
+                          href={submittedDraft.plainChatUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-[#1A1816] underline underline-offset-4 hover:text-[#8A6B52]"
+                        >
+                          buka chat WhatsApp biasa
+                        </a>{' '}
+                        lalu tempel rincian yang telah disalin.
+                      </p>
                     </div>
                   </motion.div>
                 ) : (
@@ -1766,13 +1852,15 @@ export default function ContactCsPage() {
 
                       <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
                         <div>
-                          <span className={LABEL_CLASS}>Cara Konsultasi</span>
+                          <span className={LABEL_CLASS}>
+                            Metode konsultasi yang Anda pertimbangkan
+                          </span>
                           <div
                             role="radiogroup"
-                            aria-label="Cara konsultasi"
+                            aria-label="Metode konsultasi yang Anda pertimbangkan"
                             className="mt-2.5 flex flex-wrap gap-2"
                           >
-                            {CONSULTATION_METHOD_OPTIONS.map((method) => {
+                            {CONSIDERED_CONSULTATION_METHODS.map((method) => {
                               const isSelected =
                                 formData.consultationMethod === method;
                               return (
@@ -1823,6 +1911,34 @@ export default function ContactCsPage() {
                         </div>
                       </div>
 
+                      {formData.consultationMethod ===
+                        'Tatap muka di studio' && (
+                        <div>
+                          <label
+                            htmlFor="cs-meeting-city"
+                            className={LABEL_CLASS}
+                          >
+                            Kota pertemuan yang diinginkan
+                          </label>
+                          <input
+                            id="cs-meeting-city"
+                            type="text"
+                            value={formData.meetingCity}
+                            onChange={(e) =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                meetingCity: e.target.value,
+                              }))
+                            }
+                            placeholder="Contoh: Jakarta Selatan atau Surakarta"
+                            className={INPUT_CLASS}
+                          />
+                          <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#635F5A]">
+                            {MEETING_CITY_NOTE}
+                          </p>
+                        </div>
+                      )}
+
                       <div>
                         <span className={LABEL_CLASS}>
                           Tahu Archterior dari mana? (Opsional)
@@ -1853,9 +1969,25 @@ export default function ContactCsPage() {
                     </section>
 
                     {/* ------------------------------------------------
-                        BAGIAN 5: KONFIRMASI & SUBMIT
+                        BAGIAN 5: RINGKASAN & KONFIRMASI
                     ------------------------------------------------ */}
                     <section className="space-y-5 border-t border-[#1A1816]/10 pt-7">
+                      <SubmissionPricingSummary
+                        designers={
+                          selectedDesignerObj ? [selectedDesignerObj] : []
+                        }
+                        consideredMethod={formData.consultationMethod}
+                        budgetText={formData.budgetRange}
+                        onRemoveDesigner={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            preferredDesigner: DEFAULT_DESIGNER_OPTION,
+                          }))
+                        }
+                        variant="soft"
+                        title="Ringkasan Pengajuan"
+                      />
+
                       <div id="cs-field-consent">
                         <label className="flex cursor-pointer items-start gap-3 font-sans text-[13.5px] leading-relaxed text-[#1A1816]">
                           <input
@@ -1888,14 +2020,14 @@ export default function ContactCsPage() {
                           type="submit"
                           className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#1A1816] px-7 py-3.5 font-sans text-sm font-medium text-[#FFFFFF] transition-all duration-200 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EDE7DF]"
                         >
-                          <span>Ajukan Konsultasi Gratis</span>
+                          <span>Lihat Ringkasan Pengajuan</span>
                           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                         </button>
 
                         <p className="mt-3.5 max-w-2xl font-sans text-[12.5px] leading-relaxed text-[#635F5A]">
-                          Gratis untuk rekomendasi dan konsultasi awal. Biaya
-                          desain dan pengerjaan diinformasikan terpisah dalam
-                          penawaran.
+                          Pengajuan proyek dan diskusi awal gratis. Biaya
+                          konsultasi desainer, desain, dan pengerjaan
+                          diinformasikan terpisah sebelum Anda menyetujuinya.
                         </p>
                       </div>
                     </section>

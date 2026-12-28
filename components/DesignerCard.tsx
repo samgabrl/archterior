@@ -5,7 +5,9 @@ import {
   DesignerPolaroidPortrait,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
+import { IS_CONSULTATION_DEMO_MODE } from '@/src/config/consultation';
 import type { Designer } from '@/src/data/designers';
+import { getMethodPriceDisplay } from '@/src/utils/consultationPricing';
 
 interface DesignerCardProps {
   designer: Designer;
@@ -127,6 +129,23 @@ export default function DesignerCard({
           </h3>
           <p className="mt-0.5 font-sans text-xs leading-tight text-[#635F5A] sm:text-sm">
             {designer.studio}
+          </p>
+          <p className="mt-2 font-sans text-[11px] leading-snug text-[#1A1816] tabular-nums sm:text-[11.5px]">
+            <span className="inline-block whitespace-nowrap">
+              Online {getMethodPriceDisplay(designer.consultation?.online)}
+            </span>
+            <span className="mx-1 text-[#85807A]" aria-hidden="true">
+              ·
+            </span>
+            <span className="inline-block whitespace-nowrap">
+              Tatap muka{' '}
+              {getMethodPriceDisplay(designer.consultation?.inStudio)}
+            </span>
+          </p>
+          <p className="mt-0.5 font-sans text-[10.5px] leading-tight text-[#7A746C]">
+            {IS_CONSULTATION_DEMO_MODE
+              ? `Simulasi tarif per sesi • ${designer.consultation?.durationMinutes ?? 60} menit`
+              : `Tarif per sesi • ${designer.consultation?.durationMinutes ?? 60} menit`}
           </p>
         </div>
       </button>

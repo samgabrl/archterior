@@ -20,7 +20,9 @@ import {
   DesignerAvatar,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
+import { IS_CONSULTATION_DEMO_MODE } from '@/src/config/consultation';
 import type { Designer } from '@/src/data/designers';
+import { getMethodPriceDisplay } from '@/src/utils/consultationPricing';
 
 interface DesignerDetailModalProps {
   designer: Designer | null;
@@ -391,6 +393,53 @@ function DesignerModalContent({
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" />
             </a>
           </div>
+
+          {/* 6. CONSULTATION SESSION PRICING */}
+          <div className="mt-5 rounded-2xl border border-[#E6E2DC] bg-[#F2EFEA] p-4">
+            <p className="font-sans text-[12px] font-medium text-[#1A1816]">
+              {IS_CONSULTATION_DEMO_MODE
+                ? `Simulasi tarif per sesi • ${designer.consultation?.durationMinutes ?? 60} menit`
+                : `Tarif per sesi • ${designer.consultation?.durationMinutes ?? 60} menit`}
+            </p>
+
+            <div className="mt-3 divide-y divide-[#E5E1DA]">
+              <div className="flex items-start justify-between gap-4 pb-2.5">
+                <div className="min-w-0">
+                  <p className="font-sans text-[13px] font-medium text-[#1A1816]">
+                    Online · {designer.consultation?.durationMinutes ?? 60}{' '}
+                    menit
+                  </p>
+                  <p className="mt-0.5 font-sans text-[11.5px] text-[#7A746C]">
+                    Panggilan video
+                  </p>
+                </div>
+                <p className="shrink-0 font-sans text-sm font-semibold text-[#1A1816] tabular-nums">
+                  {getMethodPriceDisplay(designer.consultation?.online)}
+                </p>
+              </div>
+
+              <div className="flex items-start justify-between gap-4 pt-2.5">
+                <div className="min-w-0">
+                  <p className="font-sans text-[13px] font-medium text-[#1A1816]">
+                    Tatap muka di studio ·{' '}
+                    {designer.consultation?.durationMinutes ?? 60} menit
+                  </p>
+                  <p className="mt-0.5 font-sans text-[11.5px] text-[#7A746C]">
+                    Berdasarkan kesepakatan lokasi
+                  </p>
+                </div>
+                <p className="shrink-0 font-sans text-sm font-semibold text-[#1A1816] tabular-nums">
+                  {getMethodPriceDisplay(designer.consultation?.inStudio)}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-2.5 font-sans text-[11.5px] leading-relaxed text-[#7A746C]">
+            Tarif dan ketersediaan akan dikonfirmasi oleh tim Archterior.
+            Diskusi awal dengan tim Archterior gratis. Anda hanya membayar jika
+            sepakat berkonsultasi dengan desainer.
+          </p>
 
           <button
             type="button"

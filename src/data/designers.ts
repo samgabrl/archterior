@@ -23,6 +23,25 @@ export interface PortfolioProject {
   roomType: string;
 }
 
+export type ConsultationPriceStatus =
+  | 'simulation'
+  | 'confirmed'
+  | 'on_request'
+  | 'unavailable';
+
+export type ConsultationMethod = 'online' | 'inStudio';
+
+export interface ConsultationMethodPricing {
+  priceIdr: number | null;
+  status: ConsultationPriceStatus;
+}
+
+export interface DesignerConsultation {
+  durationMinutes: number;
+  online: ConsultationMethodPricing;
+  inStudio: ConsultationMethodPricing;
+}
+
 export interface Designer {
   id: string;
   prefix: string;
@@ -43,6 +62,7 @@ export interface Designer {
   avatar: string;
   portfolioProjects: PortfolioProject[];
   portfolioImages: string[];
+  consultation: DesignerConsultation;
 }
 
 export interface MatchmakingStep {
@@ -155,7 +175,7 @@ export const CONSULTATION_BUDGET_RANGES = [
 export const DEFAULT_ARCHITECT_OPTION =
   'Rekomendasikan Arsitek Paling Cocok untuk Saya';
 
-const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
+const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
   {
     id: 'agatha-carolina',
     prefix: 'agatha',
@@ -1231,9 +1251,111 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
   },
 ];
 
+const DEFAULT_UNCONFIRMED_CONSULTATION: DesignerConsultation = {
+  durationMinutes: 60,
+  online: { priceIdr: null, status: 'on_request' },
+  inStudio: { priceIdr: null, status: 'on_request' },
+};
+
+const DESIGNER_CONSULTATION_BY_ID: Record<string, DesignerConsultation> = {
+  'shirley-gouw': {
+    durationMinutes: 60,
+    online: { priceIdr: 1500000, status: 'simulation' },
+    inStudio: { priceIdr: 1750000, status: 'simulation' },
+  },
+  'roland-adam': {
+    durationMinutes: 60,
+    online: { priceIdr: 750000, status: 'simulation' },
+    inStudio: { priceIdr: 1000000, status: 'simulation' },
+  },
+  'vivianne-faye': {
+    durationMinutes: 60,
+    online: { priceIdr: 1500000, status: 'simulation' },
+    inStudio: { priceIdr: 1750000, status: 'simulation' },
+  },
+  'denny-gondo': {
+    durationMinutes: 60,
+    online: { priceIdr: 1000000, status: 'simulation' },
+    inStudio: { priceIdr: 1250000, status: 'simulation' },
+  },
+  'eko-priharseno': {
+    durationMinutes: 60,
+    online: { priceIdr: 1000000, status: 'simulation' },
+    inStudio: { priceIdr: 1250000, status: 'simulation' },
+  },
+  'revano-satria': {
+    durationMinutes: 60,
+    online: { priceIdr: 1000000, status: 'simulation' },
+    inStudio: { priceIdr: 1250000, status: 'simulation' },
+  },
+  'agatha-carolina': {
+    durationMinutes: 60,
+    online: { priceIdr: 500000, status: 'simulation' },
+    inStudio: { priceIdr: 750000, status: 'simulation' },
+  },
+  'alvin-tjitrowirjo': {
+    durationMinutes: 60,
+    online: { priceIdr: 750000, status: 'simulation' },
+    inStudio: { priceIdr: 1000000, status: 'simulation' },
+  },
+  'santi-alaysius': {
+    durationMinutes: 60,
+    online: { priceIdr: 1000000, status: 'simulation' },
+    inStudio: { priceIdr: 1250000, status: 'simulation' },
+  },
+  'nadia-clarissa': {
+    durationMinutes: 60,
+    online: { priceIdr: 500000, status: 'simulation' },
+    inStudio: { priceIdr: 750000, status: 'simulation' },
+  },
+  'kelvin-thengono': {
+    durationMinutes: 60,
+    online: { priceIdr: 1000000, status: 'simulation' },
+    inStudio: { priceIdr: 1250000, status: 'simulation' },
+  },
+  'adianto-salim': {
+    durationMinutes: 60,
+    online: { priceIdr: 500000, status: 'simulation' },
+    inStudio: { priceIdr: 750000, status: 'simulation' },
+  },
+  'glenn-hajadi': {
+    durationMinutes: 60,
+    online: { priceIdr: 1000000, status: 'simulation' },
+    inStudio: { priceIdr: 1250000, status: 'simulation' },
+  },
+  'yanuar-pratama-firdaus': {
+    durationMinutes: 60,
+    online: { priceIdr: 500000, status: 'simulation' },
+    inStudio: { priceIdr: 750000, status: 'simulation' },
+  },
+  'rafael-arsono': {
+    durationMinutes: 60,
+    online: { priceIdr: 750000, status: 'simulation' },
+    inStudio: { priceIdr: 1000000, status: 'simulation' },
+  },
+  'kezia-karin': {
+    durationMinutes: 60,
+    online: { priceIdr: 1500000, status: 'simulation' },
+    inStudio: { priceIdr: 1750000, status: 'simulation' },
+  },
+  'randy-halim': {
+    durationMinutes: 60,
+    online: { priceIdr: 1500000, status: 'simulation' },
+    inStudio: { priceIdr: 1750000, status: 'simulation' },
+  },
+  'helen-agustine': {
+    durationMinutes: 60,
+    online: { priceIdr: 1000000, status: 'simulation' },
+    inStudio: { priceIdr: 1250000, status: 'simulation' },
+  },
+};
+
 export const DESIGNERS: Designer[] = RAW_DESIGNERS.map((designer) => ({
   ...designer,
   portfolioImages: designer.portfolioProjects.map((p) => p.imageUrl),
+  consultation:
+    DESIGNER_CONSULTATION_BY_ID[designer.id] ??
+    DEFAULT_UNCONFIRMED_CONSULTATION,
 }));
 
 export function getDesignerInitials(name: string): string {

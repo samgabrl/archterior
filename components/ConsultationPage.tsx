@@ -24,6 +24,7 @@ import {
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
 import type { PageId } from '@/components/Header';
+import { ARCHTERIOR_WA_NUMBER } from '@/src/config/consultation';
 import {
   DESIGNERS,
   type Designer,
@@ -95,7 +96,7 @@ const COMPLAINT_STYLE_OPTIONS = [
   DEFAULT_COMPLAINT_STYLE,
 ];
 
-const ARCHTERIOR_WHATSAPP_NUMBER = '6285713647127';
+const ARCHTERIOR_WHATSAPP_NUMBER = ARCHTERIOR_WA_NUMBER;
 const ARCHTERIOR_WHATSAPP_BASE_URL = `https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}`;
 const ILLUSTRATION_SRC = '/assets/aistudio/126384_5aa4263d.png';
 

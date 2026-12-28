@@ -1,0 +1,5 @@
+export const IS_CONSULTATION_DEMO_MODE = true;
+
+export const ARCHTERIOR_WA_NUMBER = '6285713647127';
+
+export const CONSULTATION_DURATION_MINUTES = 60;

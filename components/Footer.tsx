@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import ArchteriorLogo from '@/components/ArchteriorLogo';
 import type { PageId } from '@/components/Header';
+import { ARCHTERIOR_WA_NUMBER } from '@/src/config/consultation';
 import {
   sanitizeEmailInput,
   scrollAndFocusElement,
@@ -119,7 +120,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                   aria-hidden="true"
                 />
                 <a
-                  href="https://wa.me/6285713647127"
+                  href={`https://wa.me/${ARCHTERIOR_WA_NUMBER}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block tabular-nums transition-all duration-200 hover:translate-x-1 hover:text-[#FFFFFF]"

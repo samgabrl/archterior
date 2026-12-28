@@ -9,7 +9,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, Check, X } from 'lucide-react';
+import { ArrowLeft, Check, Copy, MessageCircle, X } from 'lucide-react';
 import {
   DesignerAvatar,
   DesignerPortfolioImage,
@@ -18,7 +18,21 @@ import {
   SCROLL_LOCK_EVENT,
   SCROLL_UNLOCK_EVENT,
 } from '@/components/SmoothScrollProvider';
+import SubmissionPricingSummary from '@/components/SubmissionPricingSummary';
+import { IS_CONSULTATION_DEMO_MODE } from '@/src/config/consultation';
 import type { Designer } from '@/src/data/designers';
+import {
+  CONSULTATION_PRICE_PENDING_TEXT,
+  getConsultationSummaryRange,
+  getMethodPriceDisplay,
+} from '@/src/utils/consultationPricing';
+import {
+  CONSIDERED_CONSULTATION_METHODS,
+  MEETING_CITY_NOTE,
+  buildProjectWhatsAppDraft,
+  copyTextToClipboard,
+  type ConsideredConsultationMethod,
+} from '@/src/utils/projectSubmission';
 import {
   VALIDATION_MESSAGES,
   hasInvalidNameChars,
@@ -42,12 +56,11 @@ interface DesignerCompareModalProps {
   onRemoveDesigner: (designerId: string) => void;
   onResetSelections: () => void;
   onOpenPortfolio: (designer: Designer) => void;
+  onHelpMeChoose?: () => void;
   initialView?: 'compare' | 'brief';
   briefBackLabel?: string;
   onBriefBack?: () => void;
 }
-
-const ARCHTERIOR_WHATSAPP_NUMBER = '6285713647127';
 
 const ORDERED_STYLE_CATEGORIES = [
   'Mid-Century & Contemporary',
@@ -63,7 +76,7 @@ const BRIEF_PROPERTY_TYPES = [
   'Ruang Komersial / Kantor',
 ] as const;
 
-const BUDGET_PRESETS = ['500 Jt', '1 M', '2,5 M', '5 M+'] as const;
+const BUDGET_PRESETS = ['500 Jt', '1 M', '2,5 M', '5 M+', 'Belum tahu'] as const;
 
 const FACILITY_PRESETS = [
   'Kolam Renang',
@@ -91,6 +104,8 @@ interface BriefFormState {
   facilities: string[];
   customFacilities: string[];
   notes: string;
+  consultationMethod: ConsideredConsultationMethod;
+  meetingCity: string;
 }
 
 interface BriefFormErrors {
@@ -210,67 +225,31 @@ function isValidBudgetValue(rawValue: string): boolean {
   return Number.isFinite(numeric) && numeric > 0;
 }
 
-function buildBriefWhatsAppUrl(
+function getBriefWhatsAppDraft(
   designers: Designer[],
-  styleLabelByDesignerId: Record<string, string>,
-  formData: BriefFormState,
-  isDirectSingleBrief = false
-): string {
-  const designerLines = designers.map((designer, index) => {
-    const category =
-      styleLabelByDesignerId[designer.id] ?? designer.styleCategory;
-    return [
-      `${index + 1}. ${designer.name} (${designer.studio})`,
-      `   - Aliran Gaya: ${category}`,
-      `   - Estimasi Total Proyek: ${designer.projectBudget}`,
-    ].join('\n');
-  });
-
-  const budgetText = formData.budget.trim();
-  const formattedBudget = /^rp\s/i.test(budgetText)
-    ? budgetText
-    : `Rp ${budgetText}`;
-
+  formData: BriefFormState
+) {
   const allFacilities = [...formData.facilities, ...formData.customFacilities];
-  const facilitiesText =
-    allFacilities.length > 0 ? allFacilities.join(', ') : '-';
-
-  const lines = [
-    'Halo Tim Archterior,',
-    '',
-    isDirectSingleBrief
-      ? 'Saya ingin mengajukan rincian proyek interior untuk desainer pilihan di Archterior dengan rincian sebagai berikut:'
-      : 'Saya ingin mengajukan rincian proyek interior berdasarkan hasil perbandingan desainer di Archterior dengan rincian sebagai berikut:',
-    '',
-    'DATA PEMOHON & PROYEK',
-    `- Nama Lengkap: ${formData.fullName.trim()}`,
-    `- Nomor Telepon: ${formData.phone.trim()}`,
-    `- Email: ${formData.email.trim()}`,
-    `- Lokasi Proyek / Kota: ${formData.city.trim()}`,
-    `- Tipe Properti: ${formData.propertyType}`,
-    '',
-    'SPESIFIKASI PROPERTI & ANGGARAN',
-    `- Estimasi Anggaran Proyek: ${formattedBudget}`,
-    `- Luas Tanah: ${formData.landArea.trim()} m²`,
-    `- Luas Bangunan: ${formData.buildingArea.trim()} m²`,
-    `- Fasilitas yang Diinginkan: ${facilitiesText}`,
-  ];
-
-  if (formData.notes.trim()) {
-    lines.push(`- Catatan Khusus Proyek: ${formData.notes.trim()}`);
-  }
-
-  lines.push(
-    '',
-    `DAFTAR DESAINER PILIHAN (${designers.length} Desainer)`,
-    ...designerLines,
-    '',
-    'Mohon bantuan Tim Archterior untuk mengecek ketersediaan jadwal konsultasi serta kesesuaian dengan estimasi proyek kami. Terima kasih.'
-  );
-
-  return `https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    lines.join('\n')
-  )}`;
+  return buildProjectWhatsAppDraft({
+    fullName: formData.fullName,
+    phoneDisplay: formData.phone.trim(),
+    email: formData.email,
+    propertyType: formData.propertyType,
+    projectLocation: formData.city,
+    landArea: formData.landArea.trim() ? `${formData.landArea.trim()} m²` : '',
+    buildingArea: formData.buildingArea.trim()
+      ? `${formData.buildingArea.trim()} m²`
+      : '',
+    roomsOrFacilities: allFacilities,
+    budgetRange: formData.budget.trim(),
+    notes: formData.notes,
+    consideredMethod: formData.consultationMethod,
+    meetingCity:
+      formData.consultationMethod === 'Tatap muka di studio'
+        ? formData.meetingCity
+        : '',
+    designers,
+  });
 }
 
 export default function DesignerCompareModal({
@@ -282,14 +261,12 @@ export default function DesignerCompareModal({
   onRemoveDesigner,
   onResetSelections,
   onOpenPortfolio,
+  onHelpMeChoose,
   initialView = 'compare',
   briefBackLabel = 'Kembali ke Bandingkan',
   onBriefBack,
 }: DesignerCompareModalProps) {
-  const overlayKey =
-    initialView === 'brief' && designers.length === 1
-      ? `brief-${designers[0].id}`
-      : 'compare';
+  const overlayKey = initialView === 'brief' ? 'brief-single' : 'compare';
 
   return (
     <AnimatePresence>
@@ -303,6 +280,7 @@ export default function DesignerCompareModal({
           onRemoveDesigner={onRemoveDesigner}
           onResetSelections={onResetSelections}
           onOpenPortfolio={onOpenPortfolio}
+          onHelpMeChoose={onHelpMeChoose}
           initialView={initialView}
           briefBackLabel={briefBackLabel}
           onBriefBack={onBriefBack}
@@ -320,16 +298,19 @@ function DesignerCompareOverlay({
   onRemoveDesigner,
   onResetSelections,
   onOpenPortfolio,
+  onHelpMeChoose,
   initialView = 'compare',
   briefBackLabel = 'Kembali ke Bandingkan',
   onBriefBack,
 }: Omit<DesignerCompareModalProps, 'isOpen'>) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
-  const [view, setView] = useState<'compare' | 'brief'>(initialView);
+  const [view, setView] = useState<'compare' | 'brief' | 'summary'>(
+    initialView
+  );
   const [customFacilityInput, setCustomFacilityInput] = useState('');
-  const [submittedWhatsappUrl, setSubmittedWhatsappUrl] = useState<
-    string | null
-  >(null);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
+    'idle'
+  );
   const [errors, setErrors] = useState<BriefFormErrors>({});
   const [formData, setFormData] = useState<BriefFormState>({
     fullName: '',
@@ -343,6 +324,8 @@ function DesignerCompareOverlay({
     facilities: [],
     customFacilities: [],
     notes: '',
+    consultationMethod: 'Belum menentukan',
+    meetingCity: '',
   });
 
   useEffect(() => {
@@ -369,16 +352,21 @@ function DesignerCompareOverlay({
 
   const handleGoToBrief = () => {
     setErrors({});
-    setSubmittedWhatsappUrl(null);
+    setCopyStatus('idle');
     setView('brief');
     scrollToTop();
   };
 
   const handleBackToCompare = () => {
     setErrors({});
-    setSubmittedWhatsappUrl(null);
+    setCopyStatus('idle');
     setView('compare');
     scrollToTop();
+  };
+
+  const handleCopyDraft = async (text: string) => {
+    const ok = await copyTextToClipboard(text);
+    setCopyStatus(ok ? 'copied' : 'error');
   };
 
   const categoryBreakdown = useMemo(() => {
@@ -408,6 +396,21 @@ function DesignerCompareOverlay({
   const projectBudgetRange = useMemo(
     () => getProjectBudgetRange(designers),
     [designers]
+  );
+
+  const onlineConsultationSummary = useMemo(
+    () => getConsultationSummaryRange(designers, 'online'),
+    [designers]
+  );
+
+  const inStudioConsultationSummary = useMemo(
+    () => getConsultationSummaryRange(designers, 'inStudio'),
+    [designers]
+  );
+
+  const briefDraft = useMemo(
+    () => getBriefWhatsAppDraft(designers, formData),
+    [designers, formData]
   );
 
   const togglePresetFacility = (facility: string) => {
@@ -511,7 +514,6 @@ function DesignerCompareOverlay({
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      setSubmittedWhatsappUrl(null);
       const fieldOrder: { key: keyof BriefFormErrors; elementId: string }[] = [
         { key: 'fullName', elementId: 'brief-full-name' },
         { key: 'phone', elementId: 'brief-phone' },
@@ -529,23 +531,9 @@ function DesignerCompareOverlay({
     }
 
     setErrors({});
-    const whatsappUrl = buildBriefWhatsAppUrl(
-      designers,
-      styleLabelByDesignerId,
-      formData,
-      initialView === 'brief' && designers.length === 1
-    );
-    setSubmittedWhatsappUrl(whatsappUrl);
-
-    if (typeof document !== 'undefined') {
-      const anchor = document.createElement('a');
-      anchor.href = whatsappUrl;
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-    }
+    setCopyStatus('idle');
+    setView('summary');
+    scrollToTop();
   };
 
   return (
@@ -560,7 +548,9 @@ function DesignerCompareOverlay({
       aria-label={
         view === 'compare'
           ? 'Bandingkan Desainer Interior'
-          : 'Formulir Pengajuan Proyek'
+          : view === 'summary'
+            ? 'Ringkasan Pengajuan'
+            : 'Formulir Pengajuan Proyek'
       }
       data-lenis-prevent
       data-lenis-prevent-wheel
@@ -581,7 +571,9 @@ function DesignerCompareOverlay({
             onClick={
               view === 'compare'
                 ? onClose
-                : (onBriefBack ?? handleBackToCompare)
+                : view === 'summary'
+                  ? handleGoToBrief
+                  : (onBriefBack ?? handleBackToCompare)
             }
             className="inline-flex cursor-pointer items-center gap-2 font-sans text-xs font-medium text-[#1A1816] transition-colors hover:text-[#8C6244] focus-visible:outline-none focus-visible:underline sm:text-[13px]"
           >
@@ -589,7 +581,9 @@ function DesignerCompareOverlay({
             <span>
               {view === 'compare'
                 ? 'Kembali ke Daftar Desainer'
-                : briefBackLabel}
+                : view === 'summary'
+                  ? 'Kembali ke Formulir'
+                  : briefBackLabel}
             </span>
           </button>
 
@@ -599,7 +593,9 @@ function DesignerCompareOverlay({
             aria-label={
               view === 'compare'
                 ? 'Tutup halaman Bandingkan'
-                : 'Tutup Formulir Pengajuan Proyek'
+                : view === 'summary'
+                  ? 'Tutup Ringkasan Pengajuan'
+                  : 'Tutup Formulir Pengajuan Proyek'
             }
             className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-[#DFDBD4] bg-[#FFFFFF] text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
           >
@@ -610,11 +606,15 @@ function DesignerCompareOverlay({
         {/* Centered Editorial Title */}
         <div className="mt-4 border-b border-[#DFDBD4] pb-6 text-center">
           <h2 className="font-serif text-[32px] font-normal leading-tight tracking-[0.02em] text-[#1A1816] sm:text-[40px]">
-            {view === 'compare' ? 'Bandingkan' : 'Formulir Pengajuan Proyek'}
+            {view === 'compare'
+              ? 'Bandingkan'
+              : view === 'summary'
+                ? 'Ringkasan Pengajuan'
+                : 'Formulir Pengajuan Proyek'}
           </h2>
         </div>
 
-        {designers.length === 0 ? (
+        {view === 'compare' && designers.length === 0 ? (
           /* Empty State */
           <div className="mx-auto mt-10 max-w-lg border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-12 text-center sm:px-10">
             <p className="font-serif text-2xl text-[#1A1816]">
@@ -625,13 +625,24 @@ function DesignerCompareOverlay({
               untuk membandingkan karakter ruang, estimasi proyek, dan
               mengajukan proyek sekaligus.
             </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-6 inline-flex cursor-pointer items-center justify-center bg-[#1A1816] px-7 py-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
-            >
-              Pilih Desainer
-            </button>
+            <div className="mt-6 flex flex-col items-center gap-3">
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex cursor-pointer items-center justify-center bg-[#1A1816] px-7 py-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+              >
+                Pilih Desainer
+              </button>
+              {onHelpMeChoose && (
+                <button
+                  type="button"
+                  onClick={onHelpMeChoose}
+                  className="cursor-pointer font-sans text-xs font-medium text-[#1A1816] underline underline-offset-4 transition-colors hover:text-[#8C6244] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                >
+                  Bantu saya memilih
+                </button>
+              )}
+            </div>
           </div>
         ) : view === 'compare' ? (
           /* ================================================================
@@ -690,14 +701,14 @@ function DesignerCompareOverlay({
 
                         {/* 2-Column Specification Rows */}
                         <dl className="mt-4 space-y-2 border-t border-[#DFDBD4]/70 pt-3.5 font-sans text-[13px]">
-                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[190px_minmax(0,1fr)]">
                             <dt className="text-[#5C5752]">Aliran Gaya:</dt>
                             <dd className="font-medium text-[#1A1816]">
                               {styleLabel}
                             </dd>
                           </div>
 
-                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[190px_minmax(0,1fr)]">
                             <dt className="text-[#5C5752]">
                               Estimasi Total Proyek:
                             </dt>
@@ -706,7 +717,7 @@ function DesignerCompareOverlay({
                             </dd>
                           </div>
 
-                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[190px_minmax(0,1fr)]">
                             <dt className="text-[#5C5752]">
                               Estimasi Jasa Desain:
                             </dt>
@@ -715,10 +726,36 @@ function DesignerCompareOverlay({
                             </dd>
                           </div>
 
-                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[190px_minmax(0,1fr)]">
                             <dt className="text-[#5C5752]">Tipe Ruang:</dt>
                             <dd className="text-[#1A1816]">
                               {designer.specialty}
+                            </dd>
+                          </div>
+
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[190px_minmax(0,1fr)]">
+                            <dt className="text-[#5C5752]">
+                              Online ·{' '}
+                              {designer.consultation?.durationMinutes ?? 60}{' '}
+                              menit:
+                            </dt>
+                            <dd className="font-medium text-[#1A1816] tabular-nums">
+                              {getMethodPriceDisplay(
+                                designer.consultation?.online
+                              )}
+                            </dd>
+                          </div>
+
+                          <div className="grid grid-cols-[140px_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[190px_minmax(0,1fr)]">
+                            <dt className="text-[#5C5752]">
+                              Tatap muka di studio ·{' '}
+                              {designer.consultation?.durationMinutes ?? 60}{' '}
+                              menit:
+                            </dt>
+                            <dd className="font-medium text-[#1A1816] tabular-nums">
+                              {getMethodPriceDisplay(
+                                designer.consultation?.inStudio
+                              )}
                             </dd>
                           </div>
                         </dl>
@@ -793,6 +830,48 @@ function DesignerCompareOverlay({
                       {projectBudgetRange}
                     </span>
                   </div>
+
+                  <div className="border-t border-[#DFDBD4]/70 pt-2.5">
+                    <p className="text-[11.5px] text-[#7A746C]">
+                      {IS_CONSULTATION_DEMO_MODE
+                        ? 'Simulasi tarif per sesi • 60 menit'
+                        : 'Tarif per sesi • 60 menit'}
+                    </p>
+                    <div className="mt-2 space-y-1.5">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[#5C5752]">
+                          Online · 60 menit
+                        </span>
+                        <span className="text-right font-medium text-[#1A1816] tabular-nums">
+                          {onlineConsultationSummary.rangeText ??
+                            CONSULTATION_PRICE_PENDING_TEXT}
+                        </span>
+                      </div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[#5C5752]">
+                          Tatap muka di studio · 60 menit
+                        </span>
+                        <span className="text-right font-medium text-[#1A1816] tabular-nums">
+                          {inStudioConsultationSummary.rangeText ??
+                            CONSULTATION_PRICE_PENDING_TEXT}
+                        </span>
+                      </div>
+                    </div>
+                    {(onlineConsultationSummary.label ||
+                      inStudioConsultationSummary.label) && (
+                      <p className="mt-1.5 text-[11px] text-[#7A746C]">
+                        {onlineConsultationSummary.label ??
+                          inStudioConsultationSummary.label}
+                      </p>
+                    )}
+                    {(onlineConsultationSummary.hasPendingConfirmation ||
+                      inStudioConsultationSummary.hasPendingConfirmation) && (
+                      <p className="mt-1 text-[11px] text-[#7A746C]">
+                        {onlineConsultationSummary.note ??
+                          inStudioConsultationSummary.note}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 {/* Full-Width Primary CTA Opening Formulir Pengajuan Brief */}
@@ -805,9 +884,10 @@ function DesignerCompareOverlay({
                 </button>
 
                 <p className="mt-3 font-sans text-[12px] leading-relaxed text-[#5C5752]">
-                  Pengajuan proyek gratis dan tidak mengikat. Tim Archterior
-                  akan membantu mencocokkan kebutuhan ruang dan jadwal
-                  konsultasi dengan seluruh desainer pilihan Anda.
+                  Anda bisa memilih satu atau beberapa desainer setelah
+                  berdiskusi dengan tim kami. Kandidat yang dibandingkan belum
+                  dipesan, dan Anda tetap bisa menghapus kandidat sebelum
+                  mengirim.
                 </p>
 
                 {/* Secondary Action Links */}
@@ -819,6 +899,16 @@ function DesignerCompareOverlay({
                   >
                     Tambah Desainer Lain
                   </button>
+
+                  {onHelpMeChoose && (
+                    <button
+                      type="button"
+                      onClick={onHelpMeChoose}
+                      className="cursor-pointer font-medium text-[#1A1816] underline-offset-4 transition-colors hover:text-[#8C6244] hover:underline focus-visible:outline-none focus-visible:underline"
+                    >
+                      Bantu saya memilih
+                    </button>
+                  )}
 
                   <button
                     type="button"
@@ -871,45 +961,160 @@ function DesignerCompareOverlay({
               </div>
             </aside>
           </div>
+        ) : view === 'summary' ? (
+          /* ================================================================
+             VIEW 3: RINGKASAN PENGAJUAN & PRATINJAU WHATSAPP
+          ================================================================ */
+          <div className="mx-auto mt-8 max-w-3xl space-y-6">
+            <SubmissionPricingSummary
+              designers={designers}
+              consideredMethod={formData.consultationMethod}
+              budgetText={formData.budget}
+              onRemoveDesigner={onRemoveDesigner}
+              variant="bordered"
+              title="Kandidat & Estimasi Konsultasi"
+            />
+
+            <section className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+              <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1816]">
+                Rincian Proyek
+              </h3>
+              <dl className="mt-4 divide-y divide-[#DFDBD4]/70 font-sans text-[13.5px]">
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                  <dt className="text-[#5C5752]">Nama Lengkap</dt>
+                  <dd className="font-medium text-[#1A1816]">
+                    {formData.fullName.trim()}
+                  </dd>
+                </div>
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                  <dt className="text-[#5C5752]">Nomor Telepon</dt>
+                  <dd className="font-medium text-[#1A1816] tabular-nums">
+                    {formData.phone.trim()}
+                  </dd>
+                </div>
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                  <dt className="text-[#5C5752]">Email</dt>
+                  <dd className="font-medium text-[#1A1816]">
+                    {formData.email.trim()}
+                  </dd>
+                </div>
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                  <dt className="text-[#5C5752]">Lokasi &amp; Properti</dt>
+                  <dd className="font-medium text-[#1A1816]">
+                    {formData.city.trim()} · {formData.propertyType}
+                  </dd>
+                </div>
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                  <dt className="text-[#5C5752]">Anggaran Proyek</dt>
+                  <dd className="font-medium text-[#1A1816] tabular-nums">
+                    {formData.budget.trim()}
+                  </dd>
+                </div>
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                  <dt className="text-[#5C5752]">Luas Tanah / Bangunan</dt>
+                  <dd className="font-medium text-[#1A1816] tabular-nums">
+                    {formData.landArea.trim()} m² /{' '}
+                    {formData.buildingArea.trim()} m²
+                  </dd>
+                </div>
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                  <dt className="text-[#5C5752]">Metode Konsultasi</dt>
+                  <dd className="font-medium text-[#1A1816]">
+                    {formData.consultationMethod}
+                    {formData.consultationMethod === 'Tatap muka di studio' &&
+                    formData.meetingCity.trim()
+                      ? ` · ${formData.meetingCity.trim()}`
+                      : ''}
+                  </dd>
+                </div>
+              </dl>
+            </section>
+
+            <section className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+              <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1816]">
+                Pratinjau Pesan WhatsApp
+              </p>
+              <p className="mt-1.5 font-sans text-[12.5px] leading-relaxed text-[#5C5752]">
+                Membuka tautan WhatsApp hanya menyiapkan draf pesan. Pesan belum
+                terkirim dan jadwal belum terkunci sampai Anda mengirimkannya
+                dan dikonfirmasi oleh tim Archterior.
+              </p>
+              <pre className="mt-3 max-h-64 overflow-y-auto whitespace-pre-wrap break-words border border-[#DFDBD4]/70 bg-[#FAF8F5] p-4 font-sans text-[12.5px] leading-relaxed text-[#1A1816]">
+                {briefDraft.message}
+              </pre>
+            </section>
+
+            <div className="space-y-3 border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+              <a
+                href={briefDraft.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 bg-[#1A1816] px-6 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Lanjut ke WhatsApp</span>
+              </a>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => handleCopyDraft(briefDraft.message)}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-3 font-sans text-[13px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                >
+                  <Copy className="h-4 w-4" />
+                  <span>Salin rincian</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleGoToBrief}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 border border-[#DFDBD4] bg-[#FFFFFF] px-5 py-3 font-sans text-[13px] font-medium text-[#1A1816] transition-colors hover:border-[#1A1816] hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Kembali ke Formulir</span>
+                </button>
+              </div>
+
+              {copyStatus === 'copied' && (
+                <p className="text-center font-sans text-xs font-medium text-[#1A1816]">
+                  Rincian berhasil disalin ke clipboard.
+                </p>
+              )}
+              {copyStatus === 'error' && (
+                <p className="text-center font-sans text-xs text-red-600">
+                  Gagal menyalin otomatis. Silakan blok dan salin teks dari
+                  pratinjau di atas.
+                </p>
+              )}
+
+              <p className="pt-1 text-center font-sans text-[12.5px] text-[#5C5752]">
+                Jika tautan tidak terbuka otomatis,{' '}
+                <a
+                  href={briefDraft.plainChatUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#1A1816] underline underline-offset-4 hover:text-[#8C6244]"
+                >
+                  buka chat WhatsApp biasa
+                </a>{' '}
+                lalu tempel rincian yang telah disalin.
+              </p>
+            </div>
+          </div>
         ) : (
           /* ================================================================
              VIEW 2: FORMULIR PENGAJUAN BRIEF (KONSEP SPESIFIKASI PROPERTI)
           ================================================================ */
           <div className="mx-auto mt-8 max-w-3xl space-y-6">
-            {/* Bagian Atas: Read-only Ringkasan Pilihan Desainer */}
-            <section className="border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFDBD4]/70 pb-3">
-                <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1816]">
-                  RINGKASAN PILIHAN DESAINER
-                </h3>
-                <span className="font-sans text-[13px] font-semibold text-[#1A1816] tabular-nums">
-                  {designers.length} Desainer Dipilih
-                </span>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {designers.map((designer) => (
-                  <div
-                    key={designer.id}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FAF8F5] py-1 pl-1.5 pr-3"
-                  >
-                    <DesignerAvatar
-                      src={designer.avatar}
-                      name={designer.name}
-                      sizeClass="h-6 w-6"
-                      textSizeClass="text-[10px]"
-                      borderClass="border border-[#DFDBD4]"
-                    />
-                    <span className="font-sans text-xs font-medium text-[#1A1816]">
-                      {designer.name}
-                    </span>
-                    <span className="font-sans text-[11px] text-[#5C5752]">
-                      · {designer.studio}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {/* Bagian Atas: Ringkasan Kandidat & Tarif */}
+            <SubmissionPricingSummary
+              designers={designers}
+              consideredMethod={formData.consultationMethod}
+              budgetText={formData.budget}
+              onRemoveDesigner={onRemoveDesigner}
+              variant="bordered"
+              title="Ringkasan Pengajuan"
+            />
 
             {/* Brief Submission Form */}
             <form
@@ -1512,6 +1717,71 @@ function DesignerCompareOverlay({
                       className="mt-1.5 w-full resize-y border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
                     />
                   </div>
+
+                  {/* Metode Konsultasi yang Dipertimbangkan */}
+                  <div>
+                    <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]">
+                      Metode konsultasi yang Anda pertimbangkan
+                    </span>
+                    <div
+                      role="radiogroup"
+                      aria-label="Metode konsultasi yang Anda pertimbangkan"
+                      className="mt-2 flex flex-wrap gap-2"
+                    >
+                      {CONSIDERED_CONSULTATION_METHODS.map((method) => {
+                        const isSelected =
+                          formData.consultationMethod === method;
+                        return (
+                          <button
+                            key={method}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            onClick={() =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                consultationMethod: method,
+                              }))
+                            }
+                            className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
+                              isSelected
+                                ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                                : 'border-[#DFDBD4] bg-[#FAF8F5] text-[#1A1816] hover:border-[#8C6244]'
+                            }`}
+                          >
+                            {method}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {formData.consultationMethod === 'Tatap muka di studio' && (
+                    <div>
+                      <label
+                        htmlFor="brief-meeting-city"
+                        className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
+                      >
+                        Kota pertemuan yang diinginkan
+                      </label>
+                      <input
+                        id="brief-meeting-city"
+                        type="text"
+                        value={formData.meetingCity}
+                        onChange={(e) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            meetingCity: e.target.value,
+                          }))
+                        }
+                        placeholder="Contoh: Jakarta Selatan atau Surakarta"
+                        className="mt-1.5 w-full border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
+                      />
+                      <p className="mt-1.5 text-[12px] leading-relaxed text-[#5C5752]">
+                        {MEETING_CITY_NOTE}
+                      </p>
+                    </div>
+                  )}
                 </div>
               </section>
 
@@ -1521,7 +1791,7 @@ function DesignerCompareOverlay({
                   type="submit"
                   className="flex w-full cursor-pointer items-center justify-center bg-[#1A1816] px-6 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
                 >
-                  KIRIM BRIEF KE WHATSAPP
+                  LIHAT RINGKASAN PENGAJUAN
                 </button>
 
                 <button
@@ -1531,21 +1801,6 @@ function DesignerCompareOverlay({
                 >
                   {briefBackLabel}
                 </button>
-
-                {submittedWhatsappUrl && (
-                  <p className="pt-1 text-center font-sans text-[12.5px] text-[#5C5752]">
-                    Brief siap dikirim. Jika WhatsApp tidak terbuka otomatis,{' '}
-                    <a
-                      href={submittedWhatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[#1A1816] underline underline-offset-4 hover:text-[#8C6244]"
-                    >
-                      klik di sini untuk membuka WhatsApp
-                    </a>
-                    .
-                  </p>
-                )}
               </div>
             </form>
           </div>

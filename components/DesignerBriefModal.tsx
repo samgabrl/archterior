@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import DesignerCompareModal from '@/components/DesignerCompareModal';
 import { STYLE_LABEL_BY_DESIGNER_ID } from '@/components/PortfolioPage';
 import { DESIGNERS, type Designer } from '@/src/data/designers';
@@ -21,17 +22,33 @@ export default function DesignerBriefModal({
   onClose,
   onBackToProfile,
 }: DesignerBriefModalProps) {
+  const [removedDesignerId, setRemovedDesignerId] = useState<string | null>(
+    null
+  );
+  const [prevDesignerId, setPrevDesignerId] = useState<string | null>(
+    designer?.id ?? null
+  );
+
+  const currentDesignerId = designer?.id ?? null;
+  if (currentDesignerId !== prevDesignerId) {
+    setPrevDesignerId(currentDesignerId);
+    setRemovedDesignerId(null);
+  }
+
+  const activeDesigners =
+    designer && removedDesignerId !== designer.id ? [designer] : [];
+
   return (
     <DesignerCompareModal
       isOpen={Boolean(designer)}
-      designers={designer ? [designer] : []}
+      designers={activeDesigners}
       totalDesignerCount={DESIGNERS.length}
       styleLabelByDesignerId={STYLE_LABEL_BY_DESIGNER_ID}
       initialView="brief"
       briefBackLabel="Kembali ke Profil"
       onBriefBack={designer ? () => onBackToProfile(designer) : undefined}
       onClose={onClose}
-      onRemoveDesigner={NOOP}
+      onRemoveDesigner={(id) => setRemovedDesignerId(id)}
       onResetSelections={NOOP}
       onOpenPortfolio={onBackToProfile}
     />

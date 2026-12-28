@@ -18,8 +18,12 @@ import {
   SCROLL_LOCK_EVENT,
   SCROLL_UNLOCK_EVENT,
 } from '@/components/SmoothScrollProvider';
+import ConsultationSchedulePicker, {
+  CONSULTATION_TIME_ERROR,
+  formatSchedulePreference,
+  isValidConsultationTime,
+} from '@/components/ConsultationSchedulePicker';
 import SubmissionPricingSummary from '@/components/SubmissionPricingSummary';
-import { IS_CONSULTATION_DEMO_MODE } from '@/src/config/consultation';
 import type { Designer } from '@/src/data/designers';
 import {
   CONSULTATION_PRICE_PENDING_TEXT,
@@ -37,6 +41,7 @@ import {
   VALIDATION_MESSAGES,
   hasInvalidNameChars,
   hasNonDigitChars,
+  isValidHttpUrl,
   sanitizeDigitsInput,
   sanitizeEmailInput,
   sanitizeNameInput,
@@ -92,6 +97,21 @@ const FACILITY_PRESETS = [
   'Kamar ART',
 ] as const;
 
+interface ReferenceLinkItem {
+  id: string;
+  value: string;
+}
+
+function createInitialReferenceLinks(): ReferenceLinkItem[] {
+  return [{ id: 'brief-link-1', value: '' }];
+}
+
+function getFilledReferenceLinks(links: ReferenceLinkItem[]): string[] {
+  return links
+    .map((item) => item.value.trim())
+    .filter((value) => value.length > 0 && isValidHttpUrl(value));
+}
+
 interface BriefFormState {
   fullName: string;
   phone: string;
@@ -104,8 +124,11 @@ interface BriefFormState {
   facilities: string[];
   customFacilities: string[];
   notes: string;
+  referenceLinks: ReferenceLinkItem[];
   consultationMethod: ConsideredConsultationMethod;
   meetingCity: string;
+  preferredDate: string;
+  preferredTime: string;
 }
 
 interface BriefFormErrors {
@@ -116,6 +139,8 @@ interface BriefFormErrors {
   budget?: string;
   landArea?: string;
   buildingArea?: string;
+  referenceLinks?: Record<string, string>;
+  preferredTime?: string;
 }
 
 interface ParsedBudgetBound {
@@ -243,11 +268,16 @@ function getBriefWhatsAppDraft(
     roomsOrFacilities: allFacilities,
     budgetRange: formData.budget.trim(),
     notes: formData.notes,
+    referenceLinks: getFilledReferenceLinks(formData.referenceLinks),
     consideredMethod: formData.consultationMethod,
     meetingCity:
       formData.consultationMethod === 'Tatap muka di studio'
         ? formData.meetingCity
         : '',
+    preferredSchedule: formatSchedulePreference(
+      formData.preferredDate,
+      formData.preferredTime
+    ),
     designers,
   });
 }
@@ -304,6 +334,7 @@ function DesignerCompareOverlay({
   onBriefBack,
 }: Omit<DesignerCompareModalProps, 'isOpen'>) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
+  const nextLinkIdRef = useRef(2);
   const [view, setView] = useState<'compare' | 'brief' | 'summary'>(
     initialView
   );
@@ -324,8 +355,11 @@ function DesignerCompareOverlay({
     facilities: [],
     customFacilities: [],
     notes: '',
+    referenceLinks: createInitialReferenceLinks(),
     consultationMethod: 'Belum menentukan',
     meetingCity: '',
+    preferredDate: '',
+    preferredTime: '',
   });
 
   useEffect(() => {
@@ -476,6 +510,79 @@ function DesignerCompareOverlay({
     }
   };
 
+  const handleReferenceLinkChange = (id: string, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      referenceLinks: prev.referenceLinks.map((item) =>
+        item.id === id ? { ...item, value } : item
+      ),
+    }));
+    setErrors((prev) => {
+      if (!prev.referenceLinks?.[id]) return prev;
+      if (isValidHttpUrl(value)) {
+        const nextLinkErrors = { ...prev.referenceLinks };
+        delete nextLinkErrors[id];
+        return {
+          ...prev,
+          referenceLinks:
+            Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+        };
+      }
+      return prev;
+    });
+  };
+
+  const handleReferenceLinkBlur = (id: string, value: string) => {
+    if (!isValidHttpUrl(value)) {
+      setErrors((prev) => ({
+        ...prev,
+        referenceLinks: {
+          ...prev.referenceLinks,
+          [id]: VALIDATION_MESSAGES.url,
+        },
+      }));
+    } else {
+      setErrors((prev) => {
+        if (!prev.referenceLinks?.[id]) return prev;
+        const nextLinkErrors = { ...prev.referenceLinks };
+        delete nextLinkErrors[id];
+        return {
+          ...prev,
+          referenceLinks:
+            Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+        };
+      });
+    }
+  };
+
+  const handleAddReferenceLink = () => {
+    const newId = `brief-link-${nextLinkIdRef.current++}`;
+    setFormData((prev) => ({
+      ...prev,
+      referenceLinks: [...prev.referenceLinks, { id: newId, value: '' }],
+    }));
+  };
+
+  const handleRemoveReferenceLink = (id: string) => {
+    setFormData((prev) => {
+      if (prev.referenceLinks.length <= 1) return prev;
+      return {
+        ...prev,
+        referenceLinks: prev.referenceLinks.filter((item) => item.id !== id),
+      };
+    });
+    setErrors((prev) => {
+      if (!prev.referenceLinks?.[id]) return prev;
+      const nextLinkErrors = { ...prev.referenceLinks };
+      delete nextLinkErrors[id];
+      return {
+        ...prev,
+        referenceLinks:
+          Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+      };
+    });
+  };
+
   const handleSubmitBrief = (e: FormEvent) => {
     e.preventDefault();
 
@@ -512,6 +619,23 @@ function DesignerCompareOverlay({
     });
     if (buildingAreaError) nextErrors.buildingArea = buildingAreaError;
 
+    const linkErrors: Record<string, string> = {};
+    formData.referenceLinks.forEach((item) => {
+      if (!isValidHttpUrl(item.value)) {
+        linkErrors[item.id] = VALIDATION_MESSAGES.url;
+      }
+    });
+    if (Object.keys(linkErrors).length > 0) {
+      nextErrors.referenceLinks = linkErrors;
+    }
+
+    if (
+      formData.preferredTime.trim() &&
+      !isValidConsultationTime(formData.preferredTime)
+    ) {
+      nextErrors.preferredTime = CONSULTATION_TIME_ERROR;
+    }
+
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       const fieldOrder: { key: keyof BriefFormErrors; elementId: string }[] = [
@@ -522,8 +646,15 @@ function DesignerCompareOverlay({
         { key: 'budget', elementId: 'brief-budget' },
         { key: 'landArea', elementId: 'brief-land-area' },
         { key: 'buildingArea', elementId: 'brief-building-area' },
+        { key: 'referenceLinks', elementId: '' },
+        { key: 'preferredTime', elementId: 'brief-preferred-time' },
       ];
       const firstInvalid = fieldOrder.find((item) => nextErrors[item.key]);
+      if (firstInvalid?.key === 'referenceLinks' && nextErrors.referenceLinks) {
+        const firstLinkId = Object.keys(nextErrors.referenceLinks)[0];
+        scrollAndFocusElement(`brief-reference-link-${firstLinkId}`);
+        return;
+      }
       if (firstInvalid) {
         scrollAndFocusElement(firstInvalid.elementId);
       }
@@ -833,9 +964,7 @@ function DesignerCompareOverlay({
 
                   <div className="border-t border-[#DFDBD4]/70 pt-2.5">
                     <p className="text-[11.5px] text-[#7A746C]">
-                      {IS_CONSULTATION_DEMO_MODE
-                        ? 'Simulasi tarif per sesi • 60 menit'
-                        : 'Tarif per sesi • 60 menit'}
+                      Tarif per sesi • 60 menit
                     </p>
                     <div className="mt-2 space-y-1.5">
                       <div className="flex items-baseline justify-between gap-3">
@@ -1027,6 +1156,50 @@ function DesignerCompareOverlay({
                       : ''}
                   </dd>
                 </div>
+                {formatSchedulePreference(
+                  formData.preferredDate,
+                  formData.preferredTime
+                ) && (
+                  <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                    <dt className="text-[#5C5752]">Preferensi Jadwal</dt>
+                    <dd className="font-medium text-[#1A1816] tabular-nums">
+                      {formatSchedulePreference(
+                        formData.preferredDate,
+                        formData.preferredTime
+                      )}
+                    </dd>
+                  </div>
+                )}
+                {getFilledReferenceLinks(formData.referenceLinks).length >
+                  0 && (
+                  <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
+                    <dt className="text-[#5C5752]">Link Referensi</dt>
+                    <dd className="min-w-0 font-medium text-[#1A1816]">
+                      <ol className="space-y-1.5">
+                        {getFilledReferenceLinks(formData.referenceLinks).map(
+                          (link, idx) => (
+                            <li
+                              key={`${link}-${idx}`}
+                              className="flex items-start gap-1.5"
+                            >
+                              <span className="shrink-0 text-[#5C5752] tabular-nums">
+                                {idx + 1}.
+                              </span>
+                              <a
+                                href={link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="break-all underline decoration-[#1A1816]/30 underline-offset-2 transition-colors hover:text-[#8C6244] hover:decoration-[#8C6244]"
+                              >
+                                {link}
+                              </a>
+                            </li>
+                          )
+                        )}
+                      </ol>
+                    </dd>
+                  </div>
+                )}
               </dl>
             </section>
 
@@ -1718,6 +1891,81 @@ function DesignerCompareOverlay({
                     />
                   </div>
 
+                  {/* Link Referensi, Denah, atau Foto Ruangan (Opsional) */}
+                  <div id="brief-field-referenceLinks">
+                    <label
+                      htmlFor={`brief-reference-link-${formData.referenceLinks[0]?.id ?? 'brief-link-1'}`}
+                      className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
+                    >
+                      Link Referensi, Denah, atau Foto Ruangan{' '}
+                      <span className="font-normal normal-case tracking-normal text-[#5C5752]">
+                        (Opsional)
+                      </span>
+                    </label>
+
+                    <div className="mt-2 space-y-2.5">
+                      {formData.referenceLinks.map((item, index) => {
+                        const linkError = errors.referenceLinks?.[item.id];
+                        return (
+                          <div key={item.id}>
+                            <div className="flex items-center gap-2">
+                              <input
+                                id={`brief-reference-link-${item.id}`}
+                                type="url"
+                                value={item.value}
+                                onChange={(e) =>
+                                  handleReferenceLinkChange(
+                                    item.id,
+                                    e.target.value
+                                  )
+                                }
+                                onBlur={(e) =>
+                                  handleReferenceLinkBlur(
+                                    item.id,
+                                    e.target.value
+                                  )
+                                }
+                                placeholder="https://pinterest.com/... atau https://drive.google.com/..."
+                                aria-label={`Link referensi ${index + 1}`}
+                                aria-invalid={Boolean(linkError)}
+                                className={`min-w-0 flex-1 border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
+                                  linkError
+                                    ? 'border-red-500'
+                                    : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                                }`}
+                              />
+                              {formData.referenceLinks.length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleRemoveReferenceLink(item.id)
+                                  }
+                                  aria-label={`Hapus link referensi ${index + 1}`}
+                                  className="flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center border border-[#DFDBD4] bg-[#FAF8F5] text-[#5C5752] transition-colors hover:border-red-500/40 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+                                >
+                                  <X className="h-4 w-4" />
+                                </button>
+                              )}
+                            </div>
+                            {linkError && (
+                              <p className="mt-1.5 text-[12px] text-red-600">
+                                {linkError}
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleAddReferenceLink}
+                      className="mt-2.5 inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-[#1A1816] underline-offset-4 transition-colors hover:text-[#8C6244] hover:underline focus-visible:outline-none focus-visible:underline"
+                    >
+                      + Tambah Link Referensi
+                    </button>
+                  </div>
+
                   {/* Metode Konsultasi yang Dipertimbangkan */}
                   <div>
                     <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]">
@@ -1782,6 +2030,27 @@ function DesignerCompareOverlay({
                       </p>
                     </div>
                   )}
+
+                  {/* Preferensi Jadwal Konsultasi (Kalender Kustom & Slot Jam WIB) */}
+                  <ConsultationSchedulePicker
+                    selectedDate={formData.preferredDate}
+                    selectedTime={formData.preferredTime}
+                    onDateChange={(preferredDate) =>
+                      setFormData((prev) => ({ ...prev, preferredDate }))
+                    }
+                    onTimeChange={(preferredTime) => {
+                      setFormData((prev) => ({ ...prev, preferredTime }));
+                      if (errors.preferredTime) {
+                        setErrors((prev) => ({
+                          ...prev,
+                          preferredTime: undefined,
+                        }));
+                      }
+                    }}
+                    variant="bordered"
+                    timeError={errors.preferredTime}
+                    timeTriggerId="brief-preferred-time"
+                  />
                 </div>
               </section>
 

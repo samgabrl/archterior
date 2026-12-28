@@ -1,10 +1,7 @@
 'use client';
 
 import { X } from 'lucide-react';
-import {
-  CONSULTATION_DURATION_MINUTES,
-  IS_CONSULTATION_DEMO_MODE,
-} from '@/src/config/consultation';
+import { CONSULTATION_DURATION_MINUTES } from '@/src/config/consultation';
 import type { Designer } from '@/src/data/designers';
 import {
   CONSULTATION_PRICE_PENDING_TEXT,
@@ -55,9 +52,7 @@ export default function SubmissionPricingSummary({
     variant === 'bordered' ? 'border-[#DFDBD4]/70' : 'border-[#1A1816]/10';
 
   const durationLabel = `${CONSULTATION_DURATION_MINUTES} menit`;
-  const pricePrefix = IS_CONSULTATION_DEMO_MODE
-    ? `Simulasi tarif per sesi • ${durationLabel}`
-    : `Tarif per sesi • ${durationLabel}`;
+  const pricePrefix = `Tarif per sesi • ${durationLabel}`;
 
   return (
     <div className={containerClass}>

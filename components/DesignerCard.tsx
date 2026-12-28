@@ -5,7 +5,6 @@ import {
   DesignerPolaroidPortrait,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
-import { IS_CONSULTATION_DEMO_MODE } from '@/src/config/consultation';
 import type { Designer } from '@/src/data/designers';
 import { getMethodPriceDisplay } from '@/src/utils/consultationPricing';
 
@@ -143,9 +142,8 @@ export default function DesignerCard({
             </span>
           </p>
           <p className="mt-0.5 font-sans text-[10.5px] leading-tight text-[#7A746C]">
-            {IS_CONSULTATION_DEMO_MODE
-              ? `Simulasi tarif per sesi • ${designer.consultation?.durationMinutes ?? 60} menit`
-              : `Tarif per sesi • ${designer.consultation?.durationMinutes ?? 60} menit`}
+            Tarif per sesi • {designer.consultation?.durationMinutes ?? 60}{' '}
+            menit
           </p>
         </div>
       </button>

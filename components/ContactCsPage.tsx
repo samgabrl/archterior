@@ -26,6 +26,11 @@ import {
   DesignerAvatar,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
+import ConsultationSchedulePicker, {
+  CONSULTATION_TIME_ERROR,
+  formatSchedulePreference,
+  isValidConsultationTime,
+} from '@/components/ConsultationSchedulePicker';
 import SubmissionPricingSummary from '@/components/SubmissionPricingSummary';
 import { ARCHTERIOR_WA_NUMBER } from '@/src/config/consultation';
 import { DESIGNERS } from '@/src/data/designers';
@@ -144,7 +149,8 @@ interface ContactFormState {
   referenceLinks: ReferenceLinkItem[];
   consultationMethod: ConsideredConsultationMethod;
   meetingCity: string;
-  preferredSchedule: string;
+  preferredDate: string;
+  preferredTime: string;
   referralSources: string[];
   consent: boolean;
 }
@@ -162,6 +168,7 @@ interface FormErrors {
   budgetRange?: string;
   targetStart?: string;
   referenceLinks?: Record<string, string>;
+  preferredTime?: string;
   consent?: string;
 }
 
@@ -192,7 +199,8 @@ const INITIAL_FORM_STATE: ContactFormState = {
   referenceLinks: createInitialReferenceLinks(),
   consultationMethod: 'Belum menentukan',
   meetingCity: '',
-  preferredSchedule: '',
+  preferredDate: '',
+  preferredTime: '',
   referralSources: [],
   consent: false,
 };
@@ -250,7 +258,10 @@ function getContactDraft(data: ContactFormState) {
       data.consultationMethod === 'Tatap muka di studio'
         ? data.meetingCity
         : '',
-    preferredSchedule: data.preferredSchedule,
+    preferredSchedule: formatSchedulePreference(
+      data.preferredDate,
+      data.preferredTime
+    ),
     referralSources: data.referralSources,
     designers: designer ? [designer] : [],
   });
@@ -511,6 +522,12 @@ export default function ContactCsPage() {
     if (Object.keys(linkErrors).length > 0) {
       next.referenceLinks = linkErrors;
     }
+    if (
+      formData.preferredTime.trim() &&
+      !isValidConsultationTime(formData.preferredTime)
+    ) {
+      next.preferredTime = CONSULTATION_TIME_ERROR;
+    }
     if (!formData.consent) {
       next.consent =
         'Centang persetujuan terlebih dahulu sebelum mengirim formulir.';
@@ -536,12 +553,17 @@ export default function ContactCsPage() {
         'budgetRange',
         'targetStart',
         'referenceLinks',
+        'preferredTime',
         'consent',
       ];
       const firstField = orderedKeys.find((key) => validationErrors[key]);
       if (firstField === 'referenceLinks' && validationErrors.referenceLinks) {
         const firstLinkId = Object.keys(validationErrors.referenceLinks)[0];
         scrollAndFocusElement(`cs-reference-link-${firstLinkId}`);
+        return;
+      }
+      if (firstField === 'preferredTime') {
+        scrollAndFocusElement('cs-preferred-time');
         return;
       }
       if (firstField) {
@@ -751,11 +773,22 @@ export default function ContactCsPage() {
                           submittedData.meetingCity.trim()
                             ? ` · ${submittedData.meetingCity.trim()}`
                             : ''}
-                          {submittedData.preferredSchedule.trim()
-                            ? ` · ${submittedData.preferredSchedule.trim()}`
-                            : ''}
                         </dd>
                       </div>
+                      {formatSchedulePreference(
+                        submittedData.preferredDate,
+                        submittedData.preferredTime
+                      ) && (
+                        <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
+                          <dt className="text-[#635F5A]">Preferensi Jadwal</dt>
+                          <dd className="font-medium text-[#1A1816] tabular-nums">
+                            {formatSchedulePreference(
+                              submittedData.preferredDate,
+                              submittedData.preferredTime
+                            )}
+                          </dd>
+                        </div>
+                      )}
                       {submittedReferenceLinks.length > 0 && (
                         <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
                           <dt className="text-[#635F5A]">Link Referensi</dt>
@@ -1775,7 +1808,7 @@ export default function ContactCsPage() {
                           htmlFor={`cs-reference-link-${formData.referenceLinks[0]?.id ?? 'link-1'}`}
                           className={LABEL_CLASS}
                         >
-                          LINK DENAH, FOTO RUANGAN, ATAU REFERENSI (OPSIONAL)
+                          LINK REFERENSI, DENAH, ATAU FOTO RUANGAN (OPSIONAL)
                         </label>
 
                         <div className="mt-2 space-y-2.5">
@@ -1800,7 +1833,7 @@ export default function ContactCsPage() {
                                         e.target.value
                                       )
                                     }
-                                    placeholder="https://drive.google.com/... atau https://pinterest.com/..."
+                                    placeholder="https://pinterest.com/... atau https://drive.google.com/..."
                                     aria-label={`Link referensi ${index + 1}`}
                                     aria-invalid={Boolean(linkError)}
                                     className={`w-full min-w-0 flex-1 rounded-xl border bg-[#FAF8F5] px-4 py-3 font-sans text-sm text-[#1A1816] placeholder:text-[#85807A]/75 transition-colors focus:outline-none ${
@@ -1850,66 +1883,62 @@ export default function ContactCsPage() {
                         Jadwal Konsultasi
                       </h2>
 
-                      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
-                        <div>
-                          <span className={LABEL_CLASS}>
-                            Metode konsultasi yang Anda pertimbangkan
-                          </span>
-                          <div
-                            role="radiogroup"
-                            aria-label="Metode konsultasi yang Anda pertimbangkan"
-                            className="mt-2.5 flex flex-wrap gap-2"
-                          >
-                            {CONSIDERED_CONSULTATION_METHODS.map((method) => {
-                              const isSelected =
-                                formData.consultationMethod === method;
-                              return (
-                                <button
-                                  key={method}
-                                  type="button"
-                                  role="radio"
-                                  aria-checked={isSelected}
-                                  onClick={() =>
-                                    setFormData((prev) => ({
-                                      ...prev,
-                                      consultationMethod: method,
-                                    }))
-                                  }
-                                  className={`cursor-pointer rounded-full border px-4 py-2 font-sans text-[13px] font-medium transition-colors ${
-                                    isSelected
-                                      ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
-                                      : 'border-[#1A1816]/15 bg-[#FAF8F5] text-[#1A1816] hover:border-[#1A1816]/45'
-                                  }`}
-                                >
-                                  {method}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="cs-preferred-schedule"
-                            className={LABEL_CLASS}
-                          >
-                            Hari dan Jam yang Diinginkan
-                          </label>
-                          <input
-                            id="cs-preferred-schedule"
-                            type="text"
-                            value={formData.preferredSchedule}
-                            onChange={(e) =>
-                              setFormData((prev) => ({
-                                ...prev,
-                                preferredSchedule: e.target.value,
-                              }))
-                            }
-                            placeholder="Contoh: Rabu sore pukul 15.00 WIB atau Sabtu pagi"
-                            className={INPUT_CLASS}
-                          />
+                      <div>
+                        <span className={LABEL_CLASS}>
+                          Metode konsultasi yang Anda pertimbangkan
+                        </span>
+                        <div
+                          role="radiogroup"
+                          aria-label="Metode konsultasi yang Anda pertimbangkan"
+                          className="mt-2.5 flex flex-wrap gap-2"
+                        >
+                          {CONSIDERED_CONSULTATION_METHODS.map((method) => {
+                            const isSelected =
+                              formData.consultationMethod === method;
+                            return (
+                              <button
+                                key={method}
+                                type="button"
+                                role="radio"
+                                aria-checked={isSelected}
+                                onClick={() =>
+                                  setFormData((prev) => ({
+                                    ...prev,
+                                    consultationMethod: method,
+                                  }))
+                                }
+                                className={`cursor-pointer rounded-full border px-4 py-2 font-sans text-[13px] font-medium transition-colors ${
+                                  isSelected
+                                    ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                                    : 'border-[#1A1816]/15 bg-[#FAF8F5] text-[#1A1816] hover:border-[#1A1816]/45'
+                                }`}
+                              >
+                                {method}
+                              </button>
+                            );
+                          })}
                         </div>
                       </div>
+
+                      <ConsultationSchedulePicker
+                        selectedDate={formData.preferredDate}
+                        selectedTime={formData.preferredTime}
+                        onDateChange={(preferredDate) =>
+                          setFormData((prev) => ({ ...prev, preferredDate }))
+                        }
+                        onTimeChange={(preferredTime) => {
+                          setFormData((prev) => ({ ...prev, preferredTime }));
+                          if (errors.preferredTime) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              preferredTime: undefined,
+                            }));
+                          }
+                        }}
+                        variant="soft"
+                        timeError={errors.preferredTime}
+                        timeTriggerId="cs-preferred-time"
+                      />
 
                       {formData.consultationMethod ===
                         'Tatap muka di studio' && (

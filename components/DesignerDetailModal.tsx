@@ -20,7 +20,6 @@ import {
   DesignerAvatar,
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
-import { IS_CONSULTATION_DEMO_MODE } from '@/src/config/consultation';
 import type { Designer } from '@/src/data/designers';
 import { getMethodPriceDisplay } from '@/src/utils/consultationPricing';
 
@@ -397,9 +396,8 @@ function DesignerModalContent({
           {/* 6. CONSULTATION SESSION PRICING */}
           <div className="mt-5 rounded-2xl border border-[#E6E2DC] bg-[#F2EFEA] p-4">
             <p className="font-sans text-[12px] font-medium text-[#1A1816]">
-              {IS_CONSULTATION_DEMO_MODE
-                ? `Simulasi tarif per sesi • ${designer.consultation?.durationMinutes ?? 60} menit`
-                : `Tarif per sesi • ${designer.consultation?.durationMinutes ?? 60} menit`}
+              Tarif per sesi • {designer.consultation?.durationMinutes ?? 60}{' '}
+              menit
             </p>
 
             <div className="mt-3 divide-y divide-[#E5E1DA]">

@@ -1,7 +1,6 @@
 import {
   ARCHTERIOR_WA_NUMBER,
   CONSULTATION_DURATION_MINUTES,
-  IS_CONSULTATION_DEMO_MODE,
 } from '@/src/config/consultation';
 import type {
   ConsultationMethod,
@@ -260,7 +259,7 @@ export function buildProjectWhatsAppDraft(
   }
   pushIfPresent(
     consultationLines,
-    'Preferensi hari & jam',
+    'Preferensi jadwal',
     input.preferredSchedule
   );
   if (input.referralSources && input.referralSources.length > 0) {
@@ -271,12 +270,12 @@ export function buildProjectWhatsAppDraft(
   sections.push(['KONSULTASI', ...consultationLines].join('\n'));
 
   const candidateLines: string[] = [];
-  const priceLabelPrefix = IS_CONSULTATION_DEMO_MODE ? 'Simulasi ' : '';
 
   if (input.designers.length === 0) {
     candidateLines.push(
       '- Belum memilih desainer (minta bantuan tim Archterior untuk memilih)'
     );
+    sections.push(['KANDIDAT DESAINER', ...candidateLines].join('\n'));
   } else {
     input.designers.forEach((designer, idx) => {
       const duration =
@@ -284,23 +283,28 @@ export function buildProjectWhatsAppDraft(
       candidateLines.push(`${idx + 1}. ${designer.name} (${designer.studio})`);
       if (input.consideredMethod === 'Online') {
         candidateLines.push(
-          `   - ${priceLabelPrefix}Online (${duration} menit): ${getMethodPriceDisplay(designer.consultation?.online)}`
+          `   - Online (${duration} menit): ${getMethodPriceDisplay(designer.consultation?.online)}`
         );
       } else if (input.consideredMethod === 'Tatap muka di studio') {
         candidateLines.push(
-          `   - ${priceLabelPrefix}Tatap muka di studio (${duration} menit): ${getMethodPriceDisplay(designer.consultation?.inStudio)}`
+          `   - Tatap muka di studio (${duration} menit): ${getMethodPriceDisplay(designer.consultation?.inStudio)}`
         );
       } else {
         candidateLines.push(
-          `   - ${priceLabelPrefix}Online (${duration} menit): ${getMethodPriceDisplay(designer.consultation?.online)}`
+          `   - Online (${duration} menit): ${getMethodPriceDisplay(designer.consultation?.online)}`
         );
         candidateLines.push(
-          `   - ${priceLabelPrefix}Tatap muka di studio (${duration} menit): ${getMethodPriceDisplay(designer.consultation?.inStudio)}`
+          `   - Tatap muka di studio (${duration} menit): ${getMethodPriceDisplay(designer.consultation?.inStudio)}`
         );
       }
     });
+    sections.push(
+      [
+        `Desainer yang saya pertimbangkan (tarif per sesi ${CONSULTATION_DURATION_MINUTES} menit):`,
+        ...candidateLines,
+      ].join('\n')
+    );
   }
-  sections.push(['KANDIDAT DESAINER', ...candidateLines].join('\n'));
 
   sections.push(
     [

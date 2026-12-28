@@ -17,6 +17,7 @@ import {
   Phone,
   RotateCcw,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import {
   DesignerAvatar,
@@ -31,6 +32,7 @@ import {
   VALIDATION_MESSAGES,
   hasInvalidNameChars,
   hasNonDigitChars,
+  isValidHttpUrl,
   sanitizeDigitsInput,
   sanitizeEmailInput,
   sanitizeNameInput,
@@ -97,6 +99,21 @@ const ARCHTERIOR_WHATSAPP_NUMBER = '6285713647127';
 const ARCHTERIOR_WHATSAPP_BASE_URL = `https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}`;
 const ILLUSTRATION_SRC = '/assets/aistudio/126384_5aa4263d.png';
 
+interface EvidenceLinkItem {
+  id: string;
+  value: string;
+}
+
+function createInitialEvidenceLinks(): EvidenceLinkItem[] {
+  return [{ id: 'evidence-1', value: '' }];
+}
+
+function getFilledEvidenceLinks(links: EvidenceLinkItem[]): string[] {
+  return links
+    .map((item) => item.value.trim())
+    .filter((value) => value.length > 0 && isValidHttpUrl(value));
+}
+
 interface CareFormState {
   reportType: ReportType;
   category: string;
@@ -107,7 +124,7 @@ interface CareFormState {
   phone: string;
   email: string;
   details: string;
-  inspoLink: string;
+  evidenceLinks: EvidenceLinkItem[];
 }
 
 interface CareFormErrors {
@@ -117,7 +134,7 @@ interface CareFormErrors {
   phone?: string;
   email?: string;
   details?: string;
-  inspoLink?: string;
+  evidenceLinks?: Record<string, string>;
 }
 
 interface SubmittedReport extends CareFormState {
@@ -155,9 +172,17 @@ function buildCustomerCareWhatsAppUrl(params: {
   email: string;
   incidentDate: string;
   details: string;
-  inspoLink: string;
+  evidenceLinks: EvidenceLinkItem[];
 }): string {
-  const trimmedInspo = params.inspoLink.trim();
+  const filledLinks = getFilledEvidenceLinks(params.evidenceLinks);
+  const linkLines =
+    filledLinks.length > 0
+      ? [
+          'Link Bukti / Lampiran:',
+          ...filledLinks.map((link, idx) => `${idx + 1}. ${link}`),
+        ]
+      : [];
+
   const lines = [
     'Halo Tim Customer Care Archterior,',
     '',
@@ -172,7 +197,7 @@ function buildCustomerCareWhatsAppUrl(params: {
     `Nomor Telepon / WhatsApp: ${normalizePhoneForDisplay(params.phone)}`,
     `Email: ${params.email.trim()}`,
     `Tanggal Kejadian / Proyek: ${formatDateDisplay(params.incidentDate)}`,
-    ...(trimmedInspo ? [`Link Inspo / Referensi: ${trimmedInspo}`] : []),
+    ...linkLines,
     '',
     'Detail Pengaduan / Saran:',
     params.details.trim(),
@@ -211,12 +236,21 @@ export default function ConsultationPage({
     phone: '',
     email: '',
     details: '',
-    inspoLink: '',
+    evidenceLinks: createInitialEvidenceLinks(),
   });
   const [errors, setErrors] = useState<CareFormErrors>({});
   const [submittedReport, setSubmittedReport] =
     useState<SubmittedReport | null>(null);
+  const nextEvidenceIdRef = useRef(2);
   const formTopRef = useRef<HTMLDivElement | null>(null);
+
+  const submittedEvidenceLinks = useMemo(
+    () =>
+      submittedReport
+        ? getFilledEvidenceLinks(submittedReport.evidenceLinks)
+        : [],
+    [submittedReport]
+  );
 
   const filteredDesigners = useMemo<Designer[]>(() => {
     if (formData.designType === DEFAULT_COMPLAINT_STYLE) {
@@ -272,6 +306,80 @@ export default function ConsultationPage({
     }));
   };
 
+  const handleEvidenceLinkChange = (id: string, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      evidenceLinks: prev.evidenceLinks.map((item) =>
+        item.id === id ? { ...item, value } : item
+      ),
+    }));
+    setErrors((prev) => {
+      if (!prev.evidenceLinks?.[id]) return prev;
+      if (isValidHttpUrl(value)) {
+        const nextLinkErrors = { ...prev.evidenceLinks };
+        delete nextLinkErrors[id];
+        return {
+          ...prev,
+          evidenceLinks:
+            Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+        };
+      }
+      return prev;
+    });
+  };
+
+  const handleEvidenceLinkBlur = (id: string, value: string) => {
+    const urlError = validateOptionalUrl(value);
+    if (urlError) {
+      setErrors((prev) => ({
+        ...prev,
+        evidenceLinks: {
+          ...prev.evidenceLinks,
+          [id]: urlError,
+        },
+      }));
+    } else {
+      setErrors((prev) => {
+        if (!prev.evidenceLinks?.[id]) return prev;
+        const nextLinkErrors = { ...prev.evidenceLinks };
+        delete nextLinkErrors[id];
+        return {
+          ...prev,
+          evidenceLinks:
+            Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+        };
+      });
+    }
+  };
+
+  const handleAddEvidenceLink = () => {
+    const newId = `evidence-${nextEvidenceIdRef.current++}`;
+    setFormData((prev) => ({
+      ...prev,
+      evidenceLinks: [...prev.evidenceLinks, { id: newId, value: '' }],
+    }));
+  };
+
+  const handleRemoveEvidenceLink = (id: string) => {
+    setFormData((prev) => {
+      if (prev.evidenceLinks.length <= 1) return prev;
+      return {
+        ...prev,
+        evidenceLinks: prev.evidenceLinks.filter((item) => item.id !== id),
+      };
+    });
+    setErrors((prev) => {
+      if (!prev.evidenceLinks?.[id]) return prev;
+      const nextLinkErrors = { ...prev.evidenceLinks };
+      delete nextLinkErrors[id];
+      return {
+        ...prev,
+        evidenceLinks:
+          Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+      };
+    });
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
@@ -299,8 +407,16 @@ export default function ConsultationPage({
     );
     if (detailsError) nextErrors.details = detailsError;
 
-    const urlError = validateOptionalUrl(formData.inspoLink);
-    if (urlError) nextErrors.inspoLink = urlError;
+    const evidenceErrors: Record<string, string> = {};
+    formData.evidenceLinks.forEach((item) => {
+      const urlError = validateOptionalUrl(item.value);
+      if (urlError) {
+        evidenceErrors[item.id] = urlError;
+      }
+    });
+    if (Object.keys(evidenceErrors).length > 0) {
+      nextErrors.evidenceLinks = evidenceErrors;
+    }
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -311,11 +427,13 @@ export default function ConsultationPage({
         { key: 'phone', elementId: 'care-phone' },
         { key: 'email', elementId: 'care-email' },
         { key: 'details', elementId: 'care-details' },
-        { key: 'inspoLink', elementId: 'care-inspo-link' },
       ];
       const firstInvalid = fieldOrder.find((item) => nextErrors[item.key]);
       if (firstInvalid) {
         scrollAndFocusElement(firstInvalid.elementId);
+      } else if (nextErrors.evidenceLinks) {
+        const firstInvalidLinkId = Object.keys(nextErrors.evidenceLinks)[0];
+        scrollAndFocusElement(`care-evidence-link-${firstInvalidLinkId}`);
       }
       return;
     }
@@ -336,7 +454,7 @@ export default function ConsultationPage({
       email: formData.email,
       incidentDate: formData.incidentDate,
       details: formData.details,
-      inspoLink: formData.inspoLink,
+      evidenceLinks: formData.evidenceLinks,
     });
 
     setErrors({});
@@ -351,6 +469,7 @@ export default function ConsultationPage({
   };
 
   const handleReset = () => {
+    nextEvidenceIdRef.current = 2;
     setErrors({});
     setSubmittedReport(null);
     setFormData({
@@ -363,7 +482,7 @@ export default function ConsultationPage({
       phone: '',
       email: '',
       details: '',
-      inspoLink: '',
+      evidenceLinks: createInitialEvidenceLinks(),
     });
     formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -508,20 +627,32 @@ export default function ConsultationPage({
                         </dd>
                       </div>
                     )}
-                    {submittedReport.inspoLink.trim() && (
+                    {submittedEvidenceLinks.length > 0 && (
                       <div className="grid grid-cols-1 gap-1 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-3">
                         <dt className="text-[#5C5752]">
-                          Link Inspo / Referensi
+                          Link Bukti / Lampiran
                         </dt>
-                        <dd className="min-w-0 break-all text-[#1A1816]">
-                          <a
-                            href={submittedReport.inspoLink.trim()}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-[#8C6244]/50 underline-offset-4 hover:text-[#8C6244]"
-                          >
-                            {submittedReport.inspoLink.trim()}
-                          </a>
+                        <dd className="min-w-0 text-[#1A1816]">
+                          <ol className="space-y-1.5">
+                            {submittedEvidenceLinks.map((link, idx) => (
+                              <li
+                                key={`${link}-${idx}`}
+                                className="flex items-start gap-1.5"
+                              >
+                                <span className="shrink-0 text-[#5C5752] tabular-nums">
+                                  {idx + 1}.
+                                </span>
+                                <a
+                                  href={link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="break-all underline decoration-[#8C6244]/50 underline-offset-4 hover:text-[#8C6244]"
+                                >
+                                  {link}
+                                </a>
+                              </li>
+                            ))}
+                          </ol>
                         </dd>
                       </div>
                     )}
@@ -1031,50 +1162,79 @@ export default function ConsultationPage({
                     )}
                   </div>
 
-                  {/* 7. Link Inspo / Referensi (Opsional) */}
+                  {/* 7. Link Bukti / Lampiran (Opsional) */}
                   <div>
                     <label
-                      htmlFor="care-inspo-link"
+                      htmlFor={`care-evidence-link-${formData.evidenceLinks[0]?.id ?? 'evidence-1'}`}
                       className="block text-[12px] font-medium text-[#1A1816]"
                     >
-                      Link Inspo / Referensi{' '}
+                      Link Bukti / Lampiran{' '}
                       <span className="font-normal text-[#5C5752]">
                         (Opsional)
                       </span>
                     </label>
-                    <input
-                      id="care-inspo-link"
-                      type="url"
-                      value={formData.inspoLink}
-                      onChange={(e) => {
-                        const value = e.target.value;
-                        setFormData((prev) => ({ ...prev, inspoLink: value }));
-                        if (errors.inspoLink) {
-                          setErrors((prev) => ({
-                            ...prev,
-                            inspoLink: validateOptionalUrl(value),
-                          }));
-                        }
-                      }}
-                      onBlur={(e) =>
-                        setErrors((prev) => ({
-                          ...prev,
-                          inspoLink: validateOptionalUrl(e.target.value),
-                        }))
-                      }
-                      aria-invalid={Boolean(errors.inspoLink)}
-                      placeholder="https://..."
-                      className={`mt-2 w-full rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:outline-none ${
-                        errors.inspoLink
-                          ? 'border-red-500'
-                          : 'border-[#DFDBD4] focus:border-[#1A1816]'
-                      }`}
-                    />
-                    {errors.inspoLink && (
-                      <p className="mt-1.5 text-[12px] text-red-600">
-                        {errors.inspoLink}
-                      </p>
-                    )}
+
+                    <div className="mt-2 space-y-2.5">
+                      {formData.evidenceLinks.map((item, index) => {
+                        const linkError = errors.evidenceLinks?.[item.id];
+                        return (
+                          <div key={item.id}>
+                            <div className="flex items-center gap-2">
+                              <input
+                                id={`care-evidence-link-${item.id}`}
+                                type="url"
+                                value={item.value}
+                                onChange={(e) =>
+                                  handleEvidenceLinkChange(
+                                    item.id,
+                                    e.target.value
+                                  )
+                                }
+                                onBlur={(e) =>
+                                  handleEvidenceLinkBlur(
+                                    item.id,
+                                    e.target.value
+                                  )
+                                }
+                                aria-label={`Link bukti atau lampiran ${index + 1}`}
+                                aria-invalid={Boolean(linkError)}
+                                placeholder="https://drive.google.com/... atau tautan screenshot/bukti"
+                                className={`w-full min-w-0 flex-1 rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:outline-none ${
+                                  linkError
+                                    ? 'border-red-500'
+                                    : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                                }`}
+                              />
+                              {formData.evidenceLinks.length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleRemoveEvidenceLink(item.id)
+                                  }
+                                  aria-label={`Hapus link bukti atau lampiran ${index + 1}`}
+                                  className="flex h-[46px] w-[46px] shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#DFDBD4] bg-[#FFFFFF] text-[#5C5752] transition-colors hover:border-red-500/40 hover:text-red-600"
+                                >
+                                  <X className="h-4 w-4" />
+                                </button>
+                              )}
+                            </div>
+                            {linkError && (
+                              <p className="mt-1.5 text-[12px] text-red-600">
+                                {linkError}
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleAddEvidenceLink}
+                      className="mt-3 inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-[#1A1816] underline-offset-4 transition-colors hover:text-[#8C6244] hover:underline"
+                    >
+                      + Tambah Link Bukti / Lampiran
+                    </button>
                   </div>
 
                   {/* 8. Submit Pill Button */}

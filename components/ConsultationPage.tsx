@@ -27,6 +27,20 @@ import {
   DESIGNERS,
   type Designer,
 } from '@/src/data/designers';
+import {
+  VALIDATION_MESSAGES,
+  hasInvalidNameChars,
+  hasNonDigitChars,
+  sanitizeDigitsInput,
+  sanitizeEmailInput,
+  sanitizeNameInput,
+  scrollAndFocusElement,
+  validateEmail,
+  validateMinLength,
+  validateName,
+  validateOptionalUrl,
+  validatePhone,
+} from '@/src/utils/formValidation';
 
 interface ConsultationPageProps {
   onNavigate: (page: PageId) => void;
@@ -97,6 +111,8 @@ interface CareFormState {
 }
 
 interface CareFormErrors {
+  designType?: string;
+  architectId?: string;
   fullName?: string;
   phone?: string;
   email?: string;
@@ -116,22 +132,6 @@ function formatDateDisplay(rawDate: string): string {
   if (parts.length !== 3) return rawDate;
   const [year, month, day] = parts;
   return `${day}/${month}/${year}`;
-}
-
-function hasDigits(rawName: string): boolean {
-  return /[0-9]/.test(rawName);
-}
-
-function isDigitsOnly(rawPhone: string): boolean {
-  return /^[0-9]+$/.test(rawPhone);
-}
-
-function isValidHttpUrl(rawUrl: string): boolean {
-  return /^https?:\/\/\S+$/i.test(rawUrl.trim());
-}
-
-function isValidEmail(rawEmail: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEmail.trim());
 }
 
 function normalizePhoneForDisplay(rawPhone: string): string {
@@ -276,39 +276,47 @@ export default function ConsultationPage({
     e.preventDefault();
 
     const nextErrors: CareFormErrors = {};
-    if (!formData.fullName.trim()) {
-      nextErrors.fullName = 'Nama lengkap wajib diisi.';
-    } else if (hasDigits(formData.fullName)) {
-      nextErrors.fullName =
-        'Nama hanya boleh berisi huruf dan simbol, tanpa angka.';
+    if (!formData.designType.trim()) {
+      nextErrors.designType = 'Pilih tipe desain terlebih dahulu.';
+    }
+    if (!formData.architectId.trim()) {
+      nextErrors.architectId = 'Pilih arsitek terkait terlebih dahulu.';
     }
 
-    if (!formData.phone.trim()) {
-      nextErrors.phone = 'Nomor telepon / WhatsApp wajib diisi.';
-    } else if (!isDigitsOnly(formData.phone)) {
-      nextErrors.phone = 'Nomor HP hanya boleh berisi angka.';
-    } else if (formData.phone.length < 8) {
-      nextErrors.phone =
-        'Masukkan nomor HP yang valid (minimal 8 digit angka setelah +62).';
-    }
+    const nameError = validateName(formData.fullName);
+    if (nameError) nextErrors.fullName = nameError;
 
-    if (!formData.email.trim()) {
-      nextErrors.email = 'Email klien wajib diisi.';
-    } else if (!isValidEmail(formData.email)) {
-      nextErrors.email = 'Masukkan format email yang valid (nama@email.com).';
-    }
+    const phoneError = validatePhone(formData.phone);
+    if (phoneError) nextErrors.phone = phoneError;
 
-    if (!formData.details.trim()) {
-      nextErrors.details = 'Detail pengaduan atau saran wajib diisi.';
-    }
+    const emailError = validateEmail(formData.email);
+    if (emailError) nextErrors.email = emailError;
 
-    if (formData.inspoLink.trim() && !isValidHttpUrl(formData.inspoLink)) {
-      nextErrors.inspoLink =
-        'Link harus diawali dengan http:// atau https:// (contoh: https://...).';
-    }
+    const detailsError = validateMinLength(
+      formData.details,
+      10,
+      VALIDATION_MESSAGES.minDetails
+    );
+    if (detailsError) nextErrors.details = detailsError;
+
+    const urlError = validateOptionalUrl(formData.inspoLink);
+    if (urlError) nextErrors.inspoLink = urlError;
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      const fieldOrder: { key: keyof CareFormErrors; elementId: string }[] = [
+        { key: 'designType', elementId: 'care-design-type' },
+        { key: 'architectId', elementId: 'care-architect' },
+        { key: 'fullName', elementId: 'care-full-name' },
+        { key: 'phone', elementId: 'care-phone' },
+        { key: 'email', elementId: 'care-email' },
+        { key: 'details', elementId: 'care-details' },
+        { key: 'inspoLink', elementId: 'care-inspo-link' },
+      ];
+      const firstInvalid = fieldOrder.find((item) => nextErrors[item.key]);
+      if (firstInvalid) {
+        scrollAndFocusElement(firstInvalid.elementId);
+      }
       return;
     }
 
@@ -655,8 +663,20 @@ export default function ConsultationPage({
                     <select
                       id="care-design-type"
                       value={formData.designType}
-                      onChange={(e) => handleDesignTypeChange(e.target.value)}
-                      className="mt-2 w-full rounded-lg border border-[#DFDBD4] bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] transition-colors focus:border-[#1A1816] focus:outline-none"
+                      onChange={(e) => {
+                        handleDesignTypeChange(e.target.value);
+                        if (errors.designType && e.target.value.trim()) {
+                          setErrors((prev) => ({
+                            ...prev,
+                            designType: undefined,
+                          }));
+                        }
+                      }}
+                      className={`mt-2 w-full rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] transition-colors focus:outline-none ${
+                        errors.designType
+                          ? 'border-red-500'
+                          : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                      }`}
                     >
                       {COMPLAINT_STYLE_OPTIONS.map((styleOption) => (
                         <option key={styleOption} value={styleOption}>
@@ -664,6 +684,11 @@ export default function ConsultationPage({
                         </option>
                       ))}
                     </select>
+                    {errors.designType && (
+                      <p className="mt-1.5 text-[12px] text-red-600">
+                        {errors.designType}
+                      </p>
+                    )}
                   </div>
 
                   {/* 4. Pilih Arsitek Terkait + Preview 1-2 Foto Contoh Desain */}
@@ -677,13 +702,23 @@ export default function ConsultationPage({
                     <select
                       id="care-architect"
                       value={formData.architectId}
-                      onChange={(e) =>
+                      onChange={(e) => {
                         setFormData((prev) => ({
                           ...prev,
                           architectId: e.target.value,
-                        }))
-                      }
-                      className="mt-2 w-full rounded-lg border border-[#DFDBD4] bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] transition-colors focus:border-[#1A1816] focus:outline-none"
+                        }));
+                        if (errors.architectId && e.target.value.trim()) {
+                          setErrors((prev) => ({
+                            ...prev,
+                            architectId: undefined,
+                          }));
+                        }
+                      }}
+                      className={`mt-2 w-full rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] transition-colors focus:outline-none ${
+                        errors.architectId
+                          ? 'border-red-500'
+                          : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                      }`}
                     >
                       {formData.designType === DEFAULT_COMPLAINT_STYLE && (
                         <option value={GENERAL_ARCHITECT_OPTION}>
@@ -696,6 +731,11 @@ export default function ConsultationPage({
                         </option>
                       ))}
                     </select>
+                    {errors.architectId && (
+                      <p className="mt-1.5 text-[12px] text-red-600">
+                        {errors.architectId}
+                      </p>
+                    )}
 
                     {/* Preview Card when one of the architects is selected */}
                     {selectedArchitect && (
@@ -766,21 +806,31 @@ export default function ConsultationPage({
                         required
                         value={formData.fullName}
                         onChange={(e) => {
-                          const value = e.target.value;
-                          setFormData((prev) => ({ ...prev, fullName: value }));
-                          if (hasDigits(value)) {
+                          const raw = e.target.value;
+                          const sanitized = sanitizeNameInput(raw);
+                          setFormData((prev) => ({
+                            ...prev,
+                            fullName: sanitized,
+                          }));
+                          if (hasInvalidNameChars(raw)) {
                             setErrors((prev) => ({
                               ...prev,
-                              fullName:
-                                'Nama hanya boleh berisi huruf dan simbol, tanpa angka.',
+                              fullName: VALIDATION_MESSAGES.fullName,
                             }));
-                          } else if (errors.fullName && value.trim()) {
+                          } else if (errors.fullName) {
                             setErrors((prev) => ({
                               ...prev,
-                              fullName: undefined,
+                              fullName: validateName(sanitized),
                             }));
                           }
                         }}
+                        onBlur={(e) =>
+                          setErrors((prev) => ({
+                            ...prev,
+                            fullName: validateName(e.target.value),
+                          }))
+                        }
+                        aria-invalid={Boolean(errors.fullName)}
                         placeholder="Masukkan nama lengkap"
                         className={`mt-2 w-full rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:outline-none ${
                           errors.fullName
@@ -840,27 +890,36 @@ export default function ConsultationPage({
                         <input
                           id="care-phone"
                           type="tel"
+                          inputMode="numeric"
+                          maxLength={15}
                           required
                           value={formData.phone}
                           onChange={(e) => {
-                            const value = e.target.value;
-                            setFormData((prev) => ({ ...prev, phone: value }));
-                            if (value.length > 0 && !isDigitsOnly(value)) {
+                            const raw = e.target.value;
+                            const sanitized = sanitizeDigitsInput(raw, 15);
+                            setFormData((prev) => ({
+                              ...prev,
+                              phone: sanitized,
+                            }));
+                            if (hasNonDigitChars(raw)) {
                               setErrors((prev) => ({
                                 ...prev,
-                                phone: 'Nomor HP hanya boleh berisi angka.',
+                                phone: VALIDATION_MESSAGES.phone,
                               }));
-                            } else if (
-                              errors.phone &&
-                              value.length > 0 &&
-                              isDigitsOnly(value)
-                            ) {
+                            } else if (errors.phone) {
                               setErrors((prev) => ({
                                 ...prev,
-                                phone: undefined,
+                                phone: validatePhone(sanitized),
                               }));
                             }
                           }}
+                          onBlur={(e) =>
+                            setErrors((prev) => ({
+                              ...prev,
+                              phone: validatePhone(e.target.value),
+                            }))
+                          }
+                          aria-invalid={Boolean(errors.phone)}
                           placeholder="81234567890"
                           className="min-w-0 flex-1 bg-transparent px-3.5 py-3 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:outline-none"
                         />
@@ -885,15 +944,25 @@ export default function ConsultationPage({
                         required
                         value={formData.email}
                         onChange={(e) => {
-                          const value = e.target.value;
-                          setFormData((prev) => ({ ...prev, email: value }));
-                          if (errors.email && isValidEmail(value)) {
+                          const sanitized = sanitizeEmailInput(e.target.value);
+                          setFormData((prev) => ({
+                            ...prev,
+                            email: sanitized,
+                          }));
+                          if (errors.email) {
                             setErrors((prev) => ({
                               ...prev,
-                              email: undefined,
+                              email: validateEmail(sanitized),
                             }));
                           }
                         }}
+                        onBlur={(e) =>
+                          setErrors((prev) => ({
+                            ...prev,
+                            email: validateEmail(e.target.value),
+                          }))
+                        }
+                        aria-invalid={Boolean(errors.email)}
                         placeholder="nama@email.com"
                         className={`mt-2 w-full rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:outline-none ${
                           errors.email
@@ -926,13 +995,28 @@ export default function ConsultationPage({
                       onChange={(e) => {
                         const value = e.target.value;
                         setFormData((prev) => ({ ...prev, details: value }));
-                        if (errors.details && value.trim()) {
+                        if (errors.details) {
                           setErrors((prev) => ({
                             ...prev,
-                            details: undefined,
+                            details: validateMinLength(
+                              value,
+                              10,
+                              VALIDATION_MESSAGES.minDetails
+                            ),
                           }));
                         }
                       }}
+                      onBlur={(e) =>
+                        setErrors((prev) => ({
+                          ...prev,
+                          details: validateMinLength(
+                            e.target.value,
+                            10,
+                            VALIDATION_MESSAGES.minDetails
+                          ),
+                        }))
+                      }
+                      aria-invalid={Boolean(errors.details)}
                       placeholder="Ceritakan kronologi kendala (misalnya pelayanan, komunikasi arsitek, atau kualitas gambar kerja) atau tuliskan saran perbaikan yang Anda harapkan..."
                       className={`mt-2 w-full resize-y rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] leading-relaxed text-[#1A1816] placeholder:text-[#5C5752]/60 focus:outline-none ${
                         errors.details
@@ -965,19 +1049,20 @@ export default function ConsultationPage({
                       onChange={(e) => {
                         const value = e.target.value;
                         setFormData((prev) => ({ ...prev, inspoLink: value }));
-                        if (value.trim() && !isValidHttpUrl(value)) {
+                        if (errors.inspoLink) {
                           setErrors((prev) => ({
                             ...prev,
-                            inspoLink:
-                              'Link harus diawali dengan http:// atau https:// (contoh: https://...).',
-                          }));
-                        } else if (errors.inspoLink) {
-                          setErrors((prev) => ({
-                            ...prev,
-                            inspoLink: undefined,
+                            inspoLink: validateOptionalUrl(value),
                           }));
                         }
                       }}
+                      onBlur={(e) =>
+                        setErrors((prev) => ({
+                          ...prev,
+                          inspoLink: validateOptionalUrl(e.target.value),
+                        }))
+                      }
+                      aria-invalid={Boolean(errors.inspoLink)}
                       placeholder="https://..."
                       className={`mt-2 w-full rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:outline-none ${
                         errors.inspoLink

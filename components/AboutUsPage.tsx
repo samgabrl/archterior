@@ -580,7 +580,7 @@ export default function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                 onClick={() => onNavigate('designer')}
                 className="group mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-6 py-3 font-sans text-[13.5px] font-medium text-[#1A1816] transition-all hover:border-[#1A1816] hover:bg-[#FAF8F5] active:scale-[0.98]"
               >
-                <span>Bandingkan 9 Desainer</span>
+                <span>Bandingkan 18 Desainer</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
             </motion.div>

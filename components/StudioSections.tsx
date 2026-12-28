@@ -24,7 +24,7 @@ const HOME_PROCESS_STEPS: readonly HomeProcessStep[] = [
     badge: '01',
     title: 'Bandingkan Gaya & Desainer',
     description:
-      'Jelajahi 9 interior desainer dari gaya Mid-Century, Neo-Classic, dan Tropical Minimalist. Masukkan pilihan Anda ke daftar Bandingkan untuk melihat estimasi proyek dan biaya desainnya sekaligus.',
+      'Jelajahi 18 interior desainer dari 6 gaya desain: Mid-Century, Neo-Classic, Tropical Minimalist, Japandi, Industrial Modern, dan Modern Luxury. Masukkan pilihan Anda ke daftar Bandingkan untuk melihat estimasi proyek dan biaya desainnya sekaligus.',
     image: '/assets/aistudio/image_9345ed63.png',
     alt: 'Ilustrasi klien di depan laptop membandingkan tiga denah ruang',
   },

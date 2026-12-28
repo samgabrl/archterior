@@ -146,7 +146,7 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
       src: '/assets/aistudio/modern-luxury-1x1_f7ba0475.webp',
       alt: 'Detail ruang Modern Luxury dengan kursi aksen beludru, meja samping emas, dan lampu gantung artistik',
     },
-    designerIds: ['kezia-karin', 'randy-halim'],
+    designerIds: ['kezia-karin', 'randy-halim', 'helen-agustine'],
   },
 ];
 
@@ -684,7 +684,7 @@ export default function PortfolioPage({
         </motion.div>
       </section>
       {/* ====================================================================
-          4. FLOATING COMPARE BAR (1 TO 9 DESIGNERS)
+          4. FLOATING COMPARE BAR (1 TO 18 DESIGNERS)
       ==================================================================== */}
       <AnimatePresence>
         {comparedDesigners.length > 0 && (

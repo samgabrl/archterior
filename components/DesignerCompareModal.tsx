@@ -19,6 +19,19 @@ import {
   SCROLL_UNLOCK_EVENT,
 } from '@/components/SmoothScrollProvider';
 import type { Designer } from '@/src/data/designers';
+import {
+  VALIDATION_MESSAGES,
+  hasInvalidNameChars,
+  hasNonDigitChars,
+  sanitizeDigitsInput,
+  sanitizeEmailInput,
+  sanitizeNameInput,
+  scrollAndFocusElement,
+  validateEmail,
+  validateName,
+  validatePhone,
+  validatePositiveDigits,
+} from '@/src/utils/formValidation';
 
 interface DesignerCompareModalProps {
   isOpen: boolean;
@@ -174,24 +187,27 @@ function formatBudgetInputValue(rawValue: string): string {
   return rawValue;
 }
 
-function sanitizeNumericAreaInput(rawValue: string): string {
-  return rawValue.replace(/[^0-9.,]/g, '');
-}
-
-function hasPositiveNumericValue(rawValue: string): boolean {
-  const trimmed = rawValue.trim().replace(',', '.');
+function isValidBudgetValue(rawValue: string): boolean {
+  const trimmed = rawValue.trim();
   if (!trimmed) return false;
-  const parsed = Number(trimmed);
-  return Number.isFinite(parsed) && parsed > 0;
-}
-
-function isValidPhoneNumber(rawValue: string): boolean {
-  const digitsOnly = rawValue.replace(/\D/g, '');
-  return digitsOnly.length >= 9;
-}
-
-function isValidEmailAddress(rawValue: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawValue.trim());
+  if (
+    BUDGET_PRESETS.some(
+      (preset) => preset.toLowerCase() === trimmed.toLowerCase()
+    )
+  ) {
+    return true;
+  }
+  const normalizedDigits = trimmed.replace(/\./g, '');
+  if (/^\d+$/.test(normalizedDigits)) {
+    return Number(normalizedDigits) > 0;
+  }
+  const rangePattern =
+    /^\d+(?:[.,]\d+)?\s*(?:jt|juta|m|miliar|rb|ribu)?\+?(?:\s*[-–]\s*\d+(?:[.,]\d+)?\s*(?:jt|juta|m|miliar|rb|ribu)?\+?)?$/i;
+  if (!rangePattern.test(trimmed)) return false;
+  const firstNumMatch = trimmed.match(/\d+(?:[.,]\d+)?/);
+  if (!firstNumMatch) return false;
+  const numeric = Number(firstNumMatch[0].replace(',', '.'));
+  return Number.isFinite(numeric) && numeric > 0;
 }
 
 function buildBriefWhatsAppUrl(
@@ -461,41 +477,54 @@ function DesignerCompareOverlay({
     e.preventDefault();
 
     const nextErrors: BriefFormErrors = {};
-    if (!formData.fullName.trim()) {
-      nextErrors.fullName = 'Nama lengkap wajib diisi.';
-    }
-    if (!formData.phone.trim()) {
-      nextErrors.phone = 'Nomor telepon / WhatsApp wajib diisi.';
-    } else if (!isValidPhoneNumber(formData.phone)) {
-      nextErrors.phone =
-        'Masukkan nomor telepon yang valid (minimal 9 digit angka).';
-    }
-    if (!formData.email.trim()) {
-      nextErrors.email = 'Email klien wajib diisi.';
-    } else if (!isValidEmailAddress(formData.email)) {
-      nextErrors.email =
-        'Masukkan format email yang valid (contoh: nama@email.com).';
-    }
+    const nameError = validateName(formData.fullName);
+    if (nameError) nextErrors.fullName = nameError;
+
+    const phoneError = validatePhone(formData.phone);
+    if (phoneError) nextErrors.phone = phoneError;
+
+    const emailError = validateEmail(formData.email);
+    if (emailError) nextErrors.email = emailError;
+
     if (!formData.city.trim()) {
       nextErrors.city = 'Lokasi proyek atau kota wajib diisi.';
     }
+
     if (!formData.budget.trim()) {
       nextErrors.budget = 'Estimasi anggaran proyek wajib diisi.';
+    } else if (!isValidBudgetValue(formData.budget)) {
+      nextErrors.budget =
+        'Masukkan nominal anggaran yang valid (lebih dari 0) atau pilih preset.';
     }
-    if (!formData.landArea.trim()) {
-      nextErrors.landArea = 'Luas tanah wajib diisi.';
-    } else if (!hasPositiveNumericValue(formData.landArea)) {
-      nextErrors.landArea = 'Masukkan angka luas tanah yang valid.';
-    }
-    if (!formData.buildingArea.trim()) {
-      nextErrors.buildingArea = 'Luas bangunan wajib diisi.';
-    } else if (!hasPositiveNumericValue(formData.buildingArea)) {
-      nextErrors.buildingArea = 'Masukkan angka luas bangunan yang valid.';
-    }
+
+    const landAreaError = validatePositiveDigits(formData.landArea, {
+      required: true,
+      label: 'Luas tanah',
+    });
+    if (landAreaError) nextErrors.landArea = landAreaError;
+
+    const buildingAreaError = validatePositiveDigits(formData.buildingArea, {
+      required: true,
+      label: 'Luas bangunan',
+    });
+    if (buildingAreaError) nextErrors.buildingArea = buildingAreaError;
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setSubmittedWhatsappUrl(null);
+      const fieldOrder: { key: keyof BriefFormErrors; elementId: string }[] = [
+        { key: 'fullName', elementId: 'brief-full-name' },
+        { key: 'phone', elementId: 'brief-phone' },
+        { key: 'email', elementId: 'brief-email' },
+        { key: 'city', elementId: 'brief-city' },
+        { key: 'budget', elementId: 'brief-budget' },
+        { key: 'landArea', elementId: 'brief-land-area' },
+        { key: 'buildingArea', elementId: 'brief-building-area' },
+      ];
+      const firstInvalid = fieldOrder.find((item) => nextErrors[item.key]);
+      if (firstInvalid) {
+        scrollAndFocusElement(firstInvalid.elementId);
+      }
       return;
     }
 
@@ -909,24 +938,40 @@ function DesignerCompareOverlay({
                       required
                       value={formData.fullName}
                       onChange={(e) => {
-                        const value = e.target.value;
-                        setFormData((prev) => ({ ...prev, fullName: value }));
-                        if (errors.fullName && value.trim()) {
+                        const raw = e.target.value;
+                        const sanitized = sanitizeNameInput(raw);
+                        setFormData((prev) => ({
+                          ...prev,
+                          fullName: sanitized,
+                        }));
+                        if (hasInvalidNameChars(raw)) {
                           setErrors((prev) => ({
                             ...prev,
-                            fullName: undefined,
+                            fullName: VALIDATION_MESSAGES.fullName,
+                          }));
+                        } else if (errors.fullName) {
+                          setErrors((prev) => ({
+                            ...prev,
+                            fullName: validateName(sanitized),
                           }));
                         }
                       }}
+                      onBlur={(e) =>
+                        setErrors((prev) => ({
+                          ...prev,
+                          fullName: validateName(e.target.value),
+                        }))
+                      }
+                      aria-invalid={Boolean(errors.fullName)}
                       placeholder="Contoh: Hendra Wijaya"
                       className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
                         errors.fullName
-                          ? 'border-[#B91C1C]'
+                          ? 'border-red-500'
                           : 'border-[#DFDBD4] focus:border-[#1A1816]'
                       }`}
                     />
                     {errors.fullName && (
-                      <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                      <p className="mt-1.5 text-[12px] text-red-600">
                         {errors.fullName}
                       </p>
                     )}
@@ -945,27 +990,45 @@ function DesignerCompareOverlay({
                       <input
                         id="brief-phone"
                         type="tel"
+                        inputMode="numeric"
+                        maxLength={15}
                         required
                         value={formData.phone}
                         onChange={(e) => {
-                          const value = e.target.value;
-                          setFormData((prev) => ({ ...prev, phone: value }));
-                          if (errors.phone && isValidPhoneNumber(value)) {
+                          const raw = e.target.value;
+                          const sanitized = sanitizeDigitsInput(raw, 15);
+                          setFormData((prev) => ({
+                            ...prev,
+                            phone: sanitized,
+                          }));
+                          if (hasNonDigitChars(raw)) {
                             setErrors((prev) => ({
                               ...prev,
-                              phone: undefined,
+                              phone: VALIDATION_MESSAGES.phone,
+                            }));
+                          } else if (errors.phone) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              phone: validatePhone(sanitized),
                             }));
                           }
                         }}
-                        placeholder="Contoh: 0812-3456-7890"
+                        onBlur={(e) =>
+                          setErrors((prev) => ({
+                            ...prev,
+                            phone: validatePhone(e.target.value),
+                          }))
+                        }
+                        aria-invalid={Boolean(errors.phone)}
+                        placeholder="Contoh: 081234567890"
                         className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
                           errors.phone
-                            ? 'border-[#B91C1C]'
+                            ? 'border-red-500'
                             : 'border-[#DFDBD4] focus:border-[#1A1816]'
                         }`}
                       />
                       {errors.phone && (
-                        <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                        <p className="mt-1.5 text-[12px] text-red-600">
                           {errors.phone}
                         </p>
                       )}
@@ -984,24 +1047,34 @@ function DesignerCompareOverlay({
                         required
                         value={formData.email}
                         onChange={(e) => {
-                          const value = e.target.value;
-                          setFormData((prev) => ({ ...prev, email: value }));
-                          if (errors.email && isValidEmailAddress(value)) {
+                          const sanitized = sanitizeEmailInput(e.target.value);
+                          setFormData((prev) => ({
+                            ...prev,
+                            email: sanitized,
+                          }));
+                          if (errors.email) {
                             setErrors((prev) => ({
                               ...prev,
-                              email: undefined,
+                              email: validateEmail(sanitized),
                             }));
                           }
                         }}
+                        onBlur={(e) =>
+                          setErrors((prev) => ({
+                            ...prev,
+                            email: validateEmail(e.target.value),
+                          }))
+                        }
+                        aria-invalid={Boolean(errors.email)}
                         placeholder="Contoh: nama@email.com"
                         className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
                           errors.email
-                            ? 'border-[#B91C1C]'
+                            ? 'border-red-500'
                             : 'border-[#DFDBD4] focus:border-[#1A1816]'
                         }`}
                       />
                       {errors.email && (
-                        <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                        <p className="mt-1.5 text-[12px] text-red-600">
                           {errors.email}
                         </p>
                       )}
@@ -1029,15 +1102,24 @@ function DesignerCompareOverlay({
                           setErrors((prev) => ({ ...prev, city: undefined }));
                         }
                       }}
+                      onBlur={(e) => {
+                        if (!e.target.value.trim()) {
+                          setErrors((prev) => ({
+                            ...prev,
+                            city: 'Lokasi proyek atau kota wajib diisi.',
+                          }));
+                        }
+                      }}
+                      aria-invalid={Boolean(errors.city)}
                       placeholder="Surakarta, Jawa Tengah"
                       className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
                         errors.city
-                          ? 'border-[#B91C1C]'
+                          ? 'border-red-500'
                           : 'border-[#DFDBD4] focus:border-[#1A1816]'
                       }`}
                     />
                     {errors.city && (
-                      <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                      <p className="mt-1.5 text-[12px] text-red-600">
                         {errors.city}
                       </p>
                     )}
@@ -1101,7 +1183,7 @@ function DesignerCompareOverlay({
                     <div
                       className={`mt-1.5 flex items-stretch border bg-[#FAF8F5] focus-within:bg-[#FFFFFF] ${
                         errors.budget
-                          ? 'border-[#B91C1C]'
+                          ? 'border-red-500'
                           : 'border-[#DFDBD4] focus-within:border-[#1A1816]'
                       }`}
                     >
@@ -1121,19 +1203,35 @@ function DesignerCompareOverlay({
                             ...prev,
                             budget: formatted,
                           }));
-                          if (errors.budget && formatted.trim()) {
+                          if (errors.budget && isValidBudgetValue(formatted)) {
                             setErrors((prev) => ({
                               ...prev,
                               budget: undefined,
                             }));
                           }
                         }}
+                        onBlur={(e) => {
+                          const val = e.target.value;
+                          if (!val.trim()) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              budget: 'Estimasi anggaran proyek wajib diisi.',
+                            }));
+                          } else if (!isValidBudgetValue(val)) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              budget:
+                                'Masukkan nominal anggaran yang valid (lebih dari 0) atau pilih preset.',
+                            }));
+                          }
+                        }}
+                        aria-invalid={Boolean(errors.budget)}
                         placeholder="850.000.000 atau 750 Jt - 1,2 M"
                         className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:outline-none"
                       />
                     </div>
                     {errors.budget && (
-                      <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                      <p className="mt-1.5 text-[12px] text-red-600">
                         {errors.budget}
                       </p>
                     )}
@@ -1186,34 +1284,49 @@ function DesignerCompareOverlay({
                       <div
                         className={`mt-1.5 flex items-stretch border bg-[#FAF8F5] focus-within:bg-[#FFFFFF] ${
                           errors.landArea
-                            ? 'border-[#B91C1C]'
+                            ? 'border-red-500'
                             : 'border-[#DFDBD4] focus-within:border-[#1A1816]'
                         }`}
                       >
                         <input
                           id="brief-land-area"
                           type="text"
-                          inputMode="decimal"
+                          inputMode="numeric"
                           required
                           value={formData.landArea}
                           onChange={(e) => {
-                            const sanitized = sanitizeNumericAreaInput(
-                              e.target.value
-                            );
+                            const raw = e.target.value;
+                            const sanitized = sanitizeDigitsInput(raw);
                             setFormData((prev) => ({
                               ...prev,
                               landArea: sanitized,
                             }));
-                            if (
-                              errors.landArea &&
-                              hasPositiveNumericValue(sanitized)
-                            ) {
+                            if (hasNonDigitChars(raw)) {
                               setErrors((prev) => ({
                                 ...prev,
-                                landArea: undefined,
+                                landArea:
+                                  'Luas tanah hanya boleh berisi angka dan harus lebih besar dari 0.',
+                              }));
+                            } else if (errors.landArea) {
+                              setErrors((prev) => ({
+                                ...prev,
+                                landArea: validatePositiveDigits(sanitized, {
+                                  required: true,
+                                  label: 'Luas tanah',
+                                }),
                               }));
                             }
                           }}
+                          onBlur={(e) =>
+                            setErrors((prev) => ({
+                              ...prev,
+                              landArea: validatePositiveDigits(e.target.value, {
+                                required: true,
+                                label: 'Luas tanah',
+                              }),
+                            }))
+                          }
+                          aria-invalid={Boolean(errors.landArea)}
                           placeholder="200"
                           className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:outline-none"
                         />
@@ -1222,7 +1335,7 @@ function DesignerCompareOverlay({
                         </span>
                       </div>
                       {errors.landArea && (
-                        <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                        <p className="mt-1.5 text-[12px] text-red-600">
                           {errors.landArea}
                         </p>
                       )}
@@ -1238,34 +1351,55 @@ function DesignerCompareOverlay({
                       <div
                         className={`mt-1.5 flex items-stretch border bg-[#FAF8F5] focus-within:bg-[#FFFFFF] ${
                           errors.buildingArea
-                            ? 'border-[#B91C1C]'
+                            ? 'border-red-500'
                             : 'border-[#DFDBD4] focus-within:border-[#1A1816]'
                         }`}
                       >
                         <input
                           id="brief-building-area"
                           type="text"
-                          inputMode="decimal"
+                          inputMode="numeric"
                           required
                           value={formData.buildingArea}
                           onChange={(e) => {
-                            const sanitized = sanitizeNumericAreaInput(
-                              e.target.value
-                            );
+                            const raw = e.target.value;
+                            const sanitized = sanitizeDigitsInput(raw);
                             setFormData((prev) => ({
                               ...prev,
                               buildingArea: sanitized,
                             }));
-                            if (
-                              errors.buildingArea &&
-                              hasPositiveNumericValue(sanitized)
-                            ) {
+                            if (hasNonDigitChars(raw)) {
                               setErrors((prev) => ({
                                 ...prev,
-                                buildingArea: undefined,
+                                buildingArea:
+                                  'Luas bangunan hanya boleh berisi angka dan harus lebih besar dari 0.',
+                              }));
+                            } else if (errors.buildingArea) {
+                              setErrors((prev) => ({
+                                ...prev,
+                                buildingArea: validatePositiveDigits(
+                                  sanitized,
+                                  {
+                                    required: true,
+                                    label: 'Luas bangunan',
+                                  }
+                                ),
                               }));
                             }
                           }}
+                          onBlur={(e) =>
+                            setErrors((prev) => ({
+                              ...prev,
+                              buildingArea: validatePositiveDigits(
+                                e.target.value,
+                                {
+                                  required: true,
+                                  label: 'Luas bangunan',
+                                }
+                              ),
+                            }))
+                          }
+                          aria-invalid={Boolean(errors.buildingArea)}
                           placeholder="180"
                           className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-[14px] text-[#1A1816] tabular-nums placeholder:text-[#5C5752]/60 focus:outline-none"
                         />
@@ -1274,7 +1408,7 @@ function DesignerCompareOverlay({
                         </span>
                       </div>
                       {errors.buildingArea && (
-                        <p className="mt-1.5 text-[12px] text-[#B91C1C]">
+                        <p className="mt-1.5 text-[12px] text-red-600">
                           {errors.buildingArea}
                         </p>
                       )}

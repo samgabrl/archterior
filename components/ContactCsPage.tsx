@@ -4,7 +4,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type ChangeEvent,
   type FormEvent,
 } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -14,14 +13,12 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
-  FileText,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
   RotateCcw,
   ShieldCheck,
-  Upload,
   X,
 } from 'lucide-react';
 import {
@@ -29,6 +26,20 @@ import {
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
 import { DESIGNERS } from '@/src/data/designers';
+import {
+  VALIDATION_MESSAGES,
+  hasInvalidNameChars,
+  hasNonDigitChars,
+  isValidHttpUrl,
+  sanitizeDigitsInput,
+  sanitizeEmailInput,
+  sanitizeNameInput,
+  scrollAndFocusElement,
+  validateEmail,
+  validateName,
+  validatePhone,
+  validatePositiveDigits,
+} from '@/src/utils/formValidation';
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 const ARCHTERIOR_WHATSAPP_NUMBER = '6285713647127';
@@ -103,6 +114,11 @@ const REFERRAL_SOURCE_OPTIONS = [
 
 const DEFAULT_DESIGNER_OPTION = 'Minta direkomendasikan';
 
+interface ReferenceLinkItem {
+  id: string;
+  value: string;
+}
+
 interface ContactFormState {
   fullName: string;
   whatsapp: string;
@@ -121,7 +137,7 @@ interface ContactFormState {
   budgetRange: string;
   targetStart: string;
   story: string;
-  files: File[];
+  referenceLinks: ReferenceLinkItem[];
   consultationMethod: string;
   preferredSchedule: string;
   referralSources: string[];
@@ -135,10 +151,19 @@ interface FormErrors {
   propertyType?: string;
   projectType?: string;
   projectLocation?: string;
+  landArea?: string;
   buildingArea?: string;
+  floors?: string;
   budgetRange?: string;
   targetStart?: string;
+  referenceLinks?: Record<string, string>;
   consent?: string;
+}
+
+const REFERENCE_URL_ERROR = VALIDATION_MESSAGES.url;
+
+function createInitialReferenceLinks(): ReferenceLinkItem[] {
+  return [{ id: 'link-1', value: '' }];
 }
 
 const INITIAL_FORM_STATE: ContactFormState = {
@@ -159,7 +184,7 @@ const INITIAL_FORM_STATE: ContactFormState = {
   budgetRange: '',
   targetStart: '',
   story: '',
-  files: [],
+  referenceLinks: createInitialReferenceLinks(),
   consultationMethod: 'WhatsApp',
   preferredSchedule: '',
   referralSources: [],
@@ -175,12 +200,12 @@ const COMPACT_LABEL_CLASS =
 const INPUT_CLASS =
   'mt-2 w-full rounded-xl border border-transparent bg-[#FAF8F5] px-4 py-3 font-sans text-sm text-[#1A1816] placeholder:text-[#85807A]/75 transition-colors focus:border-[#1A1816]/30 focus:outline-none';
 
-const ERROR_INPUT_CLASS = 'border-red-500/70 focus:border-red-600';
+const ERROR_INPUT_CLASS = 'border-red-500 focus:border-red-600';
 
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+function getFilledReferenceLinks(links: ReferenceLinkItem[]): string[] {
+  return links
+    .map((item) => item.value.trim())
+    .filter((value) => value.length > 0 && isValidHttpUrl(value));
 }
 
 function buildWhatsAppSummaryUrl(data: ContactFormState): string {
@@ -227,12 +252,12 @@ function buildWhatsAppSummaryUrl(data: ContactFormState): string {
   );
 
   if (data.story.trim()) lines.push(`- Cerita Kebutuhan: ${data.story.trim()}`);
-  if (data.files.length > 0) {
-    lines.push(
-      `- Berkas Lampiran (akan dikirim di chat ini): ${data.files
-        .map((file) => file.name)
-        .join(', ')}`
-    );
+  const filledLinks = getFilledReferenceLinks(data.referenceLinks);
+  if (filledLinks.length > 0) {
+    lines.push('- Link Denah / Foto / Referensi:');
+    filledLinks.forEach((link, idx) => {
+      lines.push(`  ${idx + 1}. ${link}`);
+    });
   }
 
   lines.push(
@@ -265,8 +290,16 @@ export default function ContactCsPage() {
   const [submittedData, setSubmittedData] = useState<ContactFormState | null>(
     null
   );
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const nextLinkIdRef = useRef(2);
   const cardTopRef = useRef<HTMLDivElement | null>(null);
+
+  const submittedReferenceLinks = useMemo(
+    () =>
+      submittedData
+        ? getFilledReferenceLinks(submittedData.referenceLinks)
+        : [],
+    [submittedData]
+  );
 
   const filteredDesigners = useMemo(() => {
     if (!formData.style || formData.style === DEFAULT_STYLE_OPTION) {
@@ -361,47 +394,90 @@ export default function ContactCsPage() {
     }));
   };
 
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const selected = Array.from(e.target.files ?? []);
-    if (selected.length === 0) return;
-    setFormData((prev) => {
-      const existingKeys = new Set(
-        prev.files.map((file) => `${file.name}-${file.size}`)
-      );
-      const uniqueNew = selected.filter(
-        (file) => !existingKeys.has(`${file.name}-${file.size}`)
-      );
-      return { ...prev, files: [...prev.files, ...uniqueNew] };
+  const handleReferenceLinkChange = (id: string, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      referenceLinks: prev.referenceLinks.map((item) =>
+        item.id === id ? { ...item, value } : item
+      ),
+    }));
+    setErrors((prev) => {
+      if (!prev.referenceLinks?.[id]) return prev;
+      if (isValidHttpUrl(value)) {
+        const nextLinkErrors = { ...prev.referenceLinks };
+        delete nextLinkErrors[id];
+        return {
+          ...prev,
+          referenceLinks:
+            Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+        };
+      }
+      return prev;
     });
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
+  };
+
+  const handleReferenceLinkBlur = (id: string, value: string) => {
+    if (!isValidHttpUrl(value)) {
+      setErrors((prev) => ({
+        ...prev,
+        referenceLinks: {
+          ...prev.referenceLinks,
+          [id]: REFERENCE_URL_ERROR,
+        },
+      }));
+    } else {
+      setErrors((prev) => {
+        if (!prev.referenceLinks?.[id]) return prev;
+        const nextLinkErrors = { ...prev.referenceLinks };
+        delete nextLinkErrors[id];
+        return {
+          ...prev,
+          referenceLinks:
+            Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+        };
+      });
     }
   };
 
-  const handleRemoveFile = (indexToRemove: number) => {
+  const handleAddReferenceLink = () => {
+    const newId = `link-${nextLinkIdRef.current++}`;
     setFormData((prev) => ({
       ...prev,
-      files: prev.files.filter((_, index) => index !== indexToRemove),
+      referenceLinks: [...prev.referenceLinks, { id: newId, value: '' }],
     }));
+  };
+
+  const handleRemoveReferenceLink = (id: string) => {
+    setFormData((prev) => {
+      if (prev.referenceLinks.length <= 1) return prev;
+      return {
+        ...prev,
+        referenceLinks: prev.referenceLinks.filter((item) => item.id !== id),
+      };
+    });
+    setErrors((prev) => {
+      if (!prev.referenceLinks?.[id]) return prev;
+      const nextLinkErrors = { ...prev.referenceLinks };
+      delete nextLinkErrors[id];
+      return {
+        ...prev,
+        referenceLinks:
+          Object.keys(nextLinkErrors).length > 0 ? nextLinkErrors : undefined,
+      };
+    });
   };
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
-    if (!formData.fullName.trim()) {
-      next.fullName = 'Nama lengkap wajib diisi.';
-    }
-    const digits = formData.whatsapp.replace(/\D/g, '');
-    if (!digits) {
-      next.whatsapp = 'Nomor WhatsApp wajib diisi.';
-    } else if (digits.length < 8) {
-      next.whatsapp = 'Masukkan nomor WhatsApp yang valid (minimal 8 digit).';
-    }
-    if (
-      formData.email.trim() &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim())
-    ) {
-      next.email = 'Format email belum valid (contoh: nama@email.com).';
-    }
+    const nameError = validateName(formData.fullName);
+    if (nameError) next.fullName = nameError;
+
+    const phoneError = validatePhone(formData.whatsapp);
+    if (phoneError) next.whatsapp = phoneError;
+
+    const emailError = validateEmail(formData.email);
+    if (emailError) next.email = emailError;
+
     if (!formData.propertyType) {
       next.propertyType = 'Pilih jenis properti Anda.';
     }
@@ -411,14 +487,39 @@ export default function ContactCsPage() {
     if (!formData.projectLocation.trim()) {
       next.projectLocation = 'Lokasi proyek wajib diisi.';
     }
-    if (!formData.buildingArea.trim()) {
-      next.buildingArea = 'Luas bangunan atau area pengerjaan wajib diisi.';
-    }
+
+    const landAreaError = validatePositiveDigits(formData.landArea, {
+      required: false,
+      label: 'Luas tanah',
+    });
+    if (landAreaError) next.landArea = landAreaError;
+
+    const buildingAreaError = validatePositiveDigits(formData.buildingArea, {
+      required: true,
+      label: 'Luas bangunan atau area pengerjaan',
+    });
+    if (buildingAreaError) next.buildingArea = buildingAreaError;
+
+    const floorsError = validatePositiveDigits(formData.floors, {
+      required: false,
+      label: 'Jumlah lantai',
+    });
+    if (floorsError) next.floors = floorsError;
+
     if (!formData.budgetRange) {
       next.budgetRange = 'Pilih kisaran anggaran proyek Anda.';
     }
     if (!formData.targetStart) {
       next.targetStart = 'Pilih target mulai proyek.';
+    }
+    const linkErrors: Record<string, string> = {};
+    formData.referenceLinks.forEach((item) => {
+      if (!isValidHttpUrl(item.value)) {
+        linkErrors[item.id] = REFERENCE_URL_ERROR;
+      }
+    });
+    if (Object.keys(linkErrors).length > 0) {
+      next.referenceLinks = linkErrors;
     }
     if (!formData.consent) {
       next.consent =
@@ -432,9 +533,30 @@ export default function ContactCsPage() {
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      const firstField = Object.keys(validationErrors)[0];
-      const targetEl = document.getElementById(`cs-field-${firstField}`);
-      targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const orderedKeys: (keyof FormErrors)[] = [
+        'fullName',
+        'whatsapp',
+        'email',
+        'propertyType',
+        'projectType',
+        'projectLocation',
+        'landArea',
+        'buildingArea',
+        'floors',
+        'budgetRange',
+        'targetStart',
+        'referenceLinks',
+        'consent',
+      ];
+      const firstField = orderedKeys.find((key) => validationErrors[key]);
+      if (firstField === 'referenceLinks' && validationErrors.referenceLinks) {
+        const firstLinkId = Object.keys(validationErrors.referenceLinks)[0];
+        scrollAndFocusElement(`cs-reference-link-${firstLinkId}`);
+        return;
+      }
+      if (firstField) {
+        scrollAndFocusElement(`cs-field-${firstField}`);
+      }
       return;
     }
 
@@ -444,8 +566,12 @@ export default function ContactCsPage() {
   };
 
   const handleReset = () => {
+    nextLinkIdRef.current = 2;
     setSubmittedData(null);
-    setFormData(INITIAL_FORM_STATE);
+    setFormData({
+      ...INITIAL_FORM_STATE,
+      referenceLinks: createInitialReferenceLinks(),
+    });
     setCustomRoomInput('');
     setErrors({});
     cardTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -596,25 +722,34 @@ export default function ContactCsPage() {
                             : ''}
                         </dd>
                       </div>
-                      {submittedData.files.length > 0 && (
+                      {submittedReferenceLinks.length > 0 && (
                         <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-4">
-                          <dt className="text-[#635F5A]">Berkas Dipilih</dt>
-                          <dd className="font-medium text-[#1A1816]">
-                            {submittedData.files
-                              .map((file) => file.name)
-                              .join(', ')}
+                          <dt className="text-[#635F5A]">Link Referensi</dt>
+                          <dd className="min-w-0 font-medium text-[#1A1816]">
+                            <ol className="space-y-1.5">
+                              {submittedReferenceLinks.map((link, idx) => (
+                                <li
+                                  key={`${link}-${idx}`}
+                                  className="flex items-start gap-1.5"
+                                >
+                                  <span className="shrink-0 text-[#635F5A] tabular-nums">
+                                    {idx + 1}.
+                                  </span>
+                                  <a
+                                    href={link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="break-all underline decoration-[#1A1816]/30 underline-offset-2 transition-colors hover:text-[#8A6B52] hover:decoration-[#8A6B52]"
+                                  >
+                                    {link}
+                                  </a>
+                                </li>
+                              ))}
+                            </ol>
                           </dd>
                         </div>
                       )}
                     </dl>
-
-                    {submittedData.files.length > 0 && (
-                      <p className="font-sans text-[12.5px] leading-relaxed text-[#635F5A]">
-                        Catatan: saat melanjutkan ke WhatsApp, silakan lampirkan
-                        kembali file denah atau referensi langsung di ruang
-                        chat.
-                      </p>
-                    )}
 
                     <div className="flex flex-wrap items-center gap-3 pt-1">
                       <a
@@ -666,12 +801,31 @@ export default function ContactCsPage() {
                             type="text"
                             value={formData.fullName}
                             onChange={(e) => {
+                              const raw = e.target.value;
+                              const sanitized = sanitizeNameInput(raw);
                               setFormData((prev) => ({
                                 ...prev,
-                                fullName: e.target.value,
+                                fullName: sanitized,
                               }));
-                              clearError('fullName');
+                              if (hasInvalidNameChars(raw)) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  fullName: VALIDATION_MESSAGES.fullName,
+                                }));
+                              } else if (errors.fullName) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  fullName: validateName(sanitized),
+                                }));
+                              }
                             }}
+                            onBlur={(e) =>
+                              setErrors((prev) => ({
+                                ...prev,
+                                fullName: validateName(e.target.value),
+                              }))
+                            }
+                            aria-invalid={Boolean(errors.fullName)}
                             placeholder="Nama lengkap Anda"
                             className={`${INPUT_CLASS} ${
                               errors.fullName ? ERROR_INPUT_CLASS : ''
@@ -692,7 +846,7 @@ export default function ContactCsPage() {
                           <div
                             className={`mt-2 flex items-stretch overflow-hidden rounded-xl border bg-[#FAF8F5] transition-colors focus-within:border-[#1A1816]/30 ${
                               errors.whatsapp
-                                ? 'border-red-500/70 focus-within:border-red-600'
+                                ? 'border-red-500 focus-within:border-red-600'
                                 : 'border-transparent'
                             }`}
                           >
@@ -703,18 +857,34 @@ export default function ContactCsPage() {
                               id="cs-whatsapp"
                               type="tel"
                               inputMode="numeric"
+                              maxLength={15}
                               value={formData.whatsapp}
                               onChange={(e) => {
-                                const onlyDigits = e.target.value.replace(
-                                  /\D/g,
-                                  ''
-                                );
+                                const raw = e.target.value;
+                                const sanitized = sanitizeDigitsInput(raw, 15);
                                 setFormData((prev) => ({
                                   ...prev,
-                                  whatsapp: onlyDigits,
+                                  whatsapp: sanitized,
                                 }));
-                                clearError('whatsapp');
+                                if (hasNonDigitChars(raw)) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    whatsapp: VALIDATION_MESSAGES.phone,
+                                  }));
+                                } else if (errors.whatsapp) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    whatsapp: validatePhone(sanitized),
+                                  }));
+                                }
                               }}
+                              onBlur={(e) =>
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  whatsapp: validatePhone(e.target.value),
+                                }))
+                              }
+                              aria-invalid={Boolean(errors.whatsapp)}
                               placeholder="81234567890"
                               className="min-w-0 flex-1 bg-transparent px-3.5 py-3 font-sans text-sm text-[#1A1816] tabular-nums placeholder:text-[#85807A]/75 focus:outline-none"
                             />
@@ -728,19 +898,34 @@ export default function ContactCsPage() {
 
                         <div id="cs-field-email">
                           <label htmlFor="cs-email" className={LABEL_CLASS}>
-                            Email
+                            Email <span className="text-red-600">*</span>
                           </label>
                           <input
                             id="cs-email"
                             type="email"
                             value={formData.email}
                             onChange={(e) => {
+                              const sanitized = sanitizeEmailInput(
+                                e.target.value
+                              );
                               setFormData((prev) => ({
                                 ...prev,
-                                email: e.target.value,
+                                email: sanitized,
                               }));
-                              clearError('email');
+                              if (errors.email) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  email: validateEmail(sanitized),
+                                }));
+                              }
                             }}
+                            onBlur={(e) =>
+                              setErrors((prev) => ({
+                                ...prev,
+                                email: validateEmail(e.target.value),
+                              }))
+                            }
+                            aria-invalid={Boolean(errors.email)}
                             placeholder="nama@email.com"
                             className={`${INPUT_CLASS} ${
                               errors.email ? ERROR_INPUT_CLASS : ''
@@ -805,6 +990,15 @@ export default function ContactCsPage() {
                                 }));
                                 clearError('propertyType');
                               }}
+                              onBlur={(e) => {
+                                if (!e.target.value) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    propertyType: 'Pilih jenis properti Anda.',
+                                  }));
+                                }
+                              }}
+                              aria-invalid={Boolean(errors.propertyType)}
                               className={`${INPUT_CLASS} cursor-pointer appearance-none pr-10 ${
                                 !formData.propertyType
                                   ? 'text-[#85807A]'
@@ -848,6 +1042,16 @@ export default function ContactCsPage() {
                                 }));
                                 clearError('projectType');
                               }}
+                              onBlur={(e) => {
+                                if (!e.target.value) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    projectType:
+                                      'Pilih jenis proyek yang direncanakan.',
+                                  }));
+                                }
+                              }}
+                              aria-invalid={Boolean(errors.projectType)}
                               className={`${INPUT_CLASS} cursor-pointer appearance-none pr-10 ${
                                 !formData.projectType
                                   ? 'text-[#85807A]'
@@ -892,6 +1096,15 @@ export default function ContactCsPage() {
                             }));
                             clearError('projectLocation');
                           }}
+                          onBlur={(e) => {
+                            if (!e.target.value.trim()) {
+                              setErrors((prev) => ({
+                                ...prev,
+                                projectLocation: 'Lokasi proyek wajib diisi.',
+                              }));
+                            }
+                          }}
+                          aria-invalid={Boolean(errors.projectLocation)}
                           placeholder="Area / kota lokasi proyek"
                           className={`${INPUT_CLASS} ${
                             errors.projectLocation ? ERROR_INPUT_CLASS : ''
@@ -905,7 +1118,10 @@ export default function ContactCsPage() {
                       </div>
 
                       <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-3">
-                        <div className="flex flex-col">
+                        <div
+                          id="cs-field-landArea"
+                          className="flex flex-col"
+                        >
                           <label
                             htmlFor="cs-land-area"
                             className={COMPACT_LABEL_CLASS}
@@ -915,16 +1131,54 @@ export default function ContactCsPage() {
                           <input
                             id="cs-land-area"
                             type="text"
+                            inputMode="numeric"
                             value={formData.landArea}
-                            onChange={(e) =>
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              const sanitized = sanitizeDigitsInput(raw);
                               setFormData((prev) => ({
                                 ...prev,
-                                landArea: e.target.value,
+                                landArea: sanitized,
+                              }));
+                              if (hasNonDigitChars(raw)) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  landArea:
+                                    'Luas tanah hanya boleh berisi angka dan harus lebih besar dari 0.',
+                                }));
+                              } else if (errors.landArea) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  landArea: validatePositiveDigits(sanitized, {
+                                    required: false,
+                                    label: 'Luas tanah',
+                                  }),
+                                }));
+                              }
+                            }}
+                            onBlur={(e) =>
+                              setErrors((prev) => ({
+                                ...prev,
+                                landArea: validatePositiveDigits(
+                                  e.target.value,
+                                  {
+                                    required: false,
+                                    label: 'Luas tanah',
+                                  }
+                                ),
                               }))
                             }
-                            placeholder="Contoh: 180 m²"
-                            className={`${INPUT_CLASS} tabular-nums`}
+                            aria-invalid={Boolean(errors.landArea)}
+                            placeholder="Contoh: 180"
+                            className={`${INPUT_CLASS} tabular-nums ${
+                              errors.landArea ? ERROR_INPUT_CLASS : ''
+                            }`}
                           />
+                          {errors.landArea && (
+                            <p className="mt-1.5 font-sans text-xs text-red-600">
+                              {errors.landArea}
+                            </p>
+                          )}
                         </div>
 
                         <div
@@ -945,15 +1199,49 @@ export default function ContactCsPage() {
                           <input
                             id="cs-building-area"
                             type="text"
+                            inputMode="numeric"
                             value={formData.buildingArea}
                             onChange={(e) => {
+                              const raw = e.target.value;
+                              const sanitized = sanitizeDigitsInput(raw);
                               setFormData((prev) => ({
                                 ...prev,
-                                buildingArea: e.target.value,
+                                buildingArea: sanitized,
                               }));
-                              clearError('buildingArea');
+                              if (hasNonDigitChars(raw)) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  buildingArea:
+                                    'Luas bangunan atau area pengerjaan hanya boleh berisi angka dan harus lebih besar dari 0.',
+                                }));
+                              } else if (errors.buildingArea) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  buildingArea: validatePositiveDigits(
+                                    sanitized,
+                                    {
+                                      required: true,
+                                      label:
+                                        'Luas bangunan atau area pengerjaan',
+                                    }
+                                  ),
+                                }));
+                              }
                             }}
-                            placeholder="Contoh: 150 m²"
+                            onBlur={(e) =>
+                              setErrors((prev) => ({
+                                ...prev,
+                                buildingArea: validatePositiveDigits(
+                                  e.target.value,
+                                  {
+                                    required: true,
+                                    label: 'Luas bangunan atau area pengerjaan',
+                                  }
+                                ),
+                              }))
+                            }
+                            aria-invalid={Boolean(errors.buildingArea)}
+                            placeholder="Contoh: 150"
                             className={`${INPUT_CLASS} tabular-nums ${
                               errors.buildingArea ? ERROR_INPUT_CLASS : ''
                             }`}
@@ -965,7 +1253,7 @@ export default function ContactCsPage() {
                           )}
                         </div>
 
-                        <div className="flex flex-col">
+                        <div id="cs-field-floors" className="flex flex-col">
                           <label
                             htmlFor="cs-floors"
                             className={COMPACT_LABEL_CLASS}
@@ -975,16 +1263,51 @@ export default function ContactCsPage() {
                           <input
                             id="cs-floors"
                             type="text"
+                            inputMode="numeric"
                             value={formData.floors}
-                            onChange={(e) =>
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              const sanitized = sanitizeDigitsInput(raw);
                               setFormData((prev) => ({
                                 ...prev,
-                                floors: e.target.value,
+                                floors: sanitized,
+                              }));
+                              if (hasNonDigitChars(raw)) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  floors:
+                                    'Jumlah lantai hanya boleh berisi angka dan harus lebih besar dari 0.',
+                                }));
+                              } else if (errors.floors) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  floors: validatePositiveDigits(sanitized, {
+                                    required: false,
+                                    label: 'Jumlah lantai',
+                                  }),
+                                }));
+                              }
+                            }}
+                            onBlur={(e) =>
+                              setErrors((prev) => ({
+                                ...prev,
+                                floors: validatePositiveDigits(e.target.value, {
+                                  required: false,
+                                  label: 'Jumlah lantai',
+                                }),
                               }))
                             }
-                            placeholder="Contoh: 2 lantai"
-                            className={`${INPUT_CLASS} tabular-nums`}
+                            aria-invalid={Boolean(errors.floors)}
+                            placeholder="Contoh: 2"
+                            className={`${INPUT_CLASS} tabular-nums ${
+                              errors.floors ? ERROR_INPUT_CLASS : ''
+                            }`}
                           />
+                          {errors.floors && (
+                            <p className="mt-1.5 font-sans text-xs text-red-600">
+                              {errors.floors}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -1254,6 +1577,16 @@ export default function ContactCsPage() {
                                 }));
                                 clearError('budgetRange');
                               }}
+                              onBlur={(e) => {
+                                if (!e.target.value) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    budgetRange:
+                                      'Pilih kisaran anggaran proyek Anda.',
+                                  }));
+                                }
+                              }}
+                              aria-invalid={Boolean(errors.budgetRange)}
                               className={`${INPUT_CLASS} cursor-pointer appearance-none pr-10 ${
                                 !formData.budgetRange
                                   ? 'text-[#85807A]'
@@ -1297,6 +1630,15 @@ export default function ContactCsPage() {
                                 }));
                                 clearError('targetStart');
                               }}
+                              onBlur={(e) => {
+                                if (!e.target.value) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    targetStart: 'Pilih target mulai proyek.',
+                                  }));
+                                }
+                              }}
+                              aria-invalid={Boolean(errors.targetStart)}
                               className={`${INPUT_CLASS} cursor-pointer appearance-none pr-10 ${
                                 !formData.targetStart
                                   ? 'text-[#85807A]'
@@ -1342,61 +1684,75 @@ export default function ContactCsPage() {
                         />
                       </div>
 
-                      <div>
-                        <label htmlFor="cs-files" className={LABEL_CLASS}>
-                          Unggah Denah, Foto Ruangan, atau Referensi
+                      <div id="cs-field-referenceLinks">
+                        <label
+                          htmlFor={`cs-reference-link-${formData.referenceLinks[0]?.id ?? 'link-1'}`}
+                          className={LABEL_CLASS}
+                        >
+                          LINK DENAH, FOTO RUANGAN, ATAU REFERENSI (OPSIONAL)
                         </label>
-                        <input
-                          ref={fileInputRef}
-                          id="cs-files"
-                          type="file"
-                          multiple
-                          accept="image/*,.pdf"
-                          onChange={handleFileChange}
-                          className="sr-only"
-                        />
+
+                        <div className="mt-2 space-y-2.5">
+                          {formData.referenceLinks.map((item, index) => {
+                            const linkError = errors.referenceLinks?.[item.id];
+                            return (
+                              <div key={item.id}>
+                                <div className="flex items-center gap-2">
+                                  <input
+                                    id={`cs-reference-link-${item.id}`}
+                                    type="url"
+                                    value={item.value}
+                                    onChange={(e) =>
+                                      handleReferenceLinkChange(
+                                        item.id,
+                                        e.target.value
+                                      )
+                                    }
+                                    onBlur={(e) =>
+                                      handleReferenceLinkBlur(
+                                        item.id,
+                                        e.target.value
+                                      )
+                                    }
+                                    placeholder="https://drive.google.com/... atau https://pinterest.com/..."
+                                    aria-label={`Link referensi ${index + 1}`}
+                                    aria-invalid={Boolean(linkError)}
+                                    className={`w-full min-w-0 flex-1 rounded-xl border bg-[#FAF8F5] px-4 py-3 font-sans text-sm text-[#1A1816] placeholder:text-[#85807A]/75 transition-colors focus:outline-none ${
+                                      linkError
+                                        ? 'border-red-500 focus:border-red-600'
+                                        : 'border-transparent focus:border-[#1A1816]/30'
+                                    }`}
+                                  />
+                                  {formData.referenceLinks.length > 1 && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleRemoveReferenceLink(item.id)
+                                      }
+                                      aria-label={`Hapus link referensi ${index + 1}`}
+                                      className="flex h-[46px] w-[46px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-transparent bg-[#FAF8F5] text-[#635F5A] transition-colors hover:border-red-500/30 hover:text-red-600"
+                                    >
+                                      <X className="h-4 w-4" />
+                                    </button>
+                                  )}
+                                </div>
+                                {linkError && (
+                                  <p className="mt-1.5 font-sans text-xs text-red-600">
+                                    {linkError}
+                                  </p>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+
                         <button
                           type="button"
-                          onClick={() => fileInputRef.current?.click()}
-                          className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-dashed border-[#1A1816]/25 bg-[#FAF8F5] px-4 py-4 font-sans text-sm text-[#635F5A] transition-colors hover:border-[#1A1816]/50 hover:text-[#1A1816]"
+                          onClick={handleAddReferenceLink}
+                          className="mt-3 inline-flex cursor-pointer items-center gap-1 font-sans text-[13px] font-medium text-[#1A1816] underline-offset-4 transition-colors hover:text-[#8A6B52] hover:underline"
                         >
-                          <Upload className="h-4 w-4 shrink-0" />
-                          <span>
-                            Pilih file gambar atau PDF (bisa lebih dari satu)
-                          </span>
+                          + Tambah Link Referensi
                         </button>
-
-                        {formData.files.length > 0 && (
-                          <ul className="mt-3 space-y-2">
-                            {formData.files.map((file, index) => (
-                              <li
-                                key={`${file.name}-${file.size}`}
-                                className="flex items-center justify-between gap-3 rounded-xl bg-[#FAF8F5] px-3.5 py-2.5 font-sans text-[13px] text-[#1A1816]"
-                              >
-                                <div className="flex min-w-0 items-center gap-2.5">
-                                  <FileText
-                                    aria-hidden="true"
-                                    className="h-4 w-4 shrink-0 text-[#8C6244]"
-                                  />
-                                  <span className="truncate font-medium">
-                                    {file.name}
-                                  </span>
-                                  <span className="shrink-0 text-xs text-[#635F5A] tabular-nums">
-                                    {formatFileSize(file.size)}
-                                  </span>
-                                </div>
-                                <button
-                                  type="button"
-                                  onClick={() => handleRemoveFile(index)}
-                                  aria-label={`Hapus file ${file.name}`}
-                                  className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#635F5A] transition-colors hover:bg-[#EDE7DF] hover:text-[#1A1816]"
-                                >
-                                  <X className="h-3.5 w-3.5" />
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
                       </div>
                     </section>
 

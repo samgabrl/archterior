@@ -14,6 +14,11 @@ import {
 } from 'lucide-react';
 import ArchteriorLogo from '@/components/ArchteriorLogo';
 import type { PageId } from '@/components/Header';
+import {
+  sanitizeEmailInput,
+  scrollAndFocusElement,
+  validateEmail,
+} from '@/src/utils/formValidation';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -67,14 +72,17 @@ export default function Footer({ onNavigate }: FooterProps) {
 
   const handleNewsletterSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setEmailError('Masukkan alamat email yang valid.');
+    const cleaned = sanitizeEmailInput(email);
+    setEmail(cleaned);
+    const error = validateEmail(cleaned);
+    if (error) {
+      setEmailError(error);
       setSubscribedEmail(null);
+      scrollAndFocusElement('footer-newsletter-email');
       return;
     }
     setEmailError(null);
-    setSubscribedEmail(trimmed);
+    setSubscribedEmail(cleaned);
     setEmail('');
   };
 
@@ -226,7 +234,13 @@ export default function Footer({ onNavigate }: FooterProps) {
               noValidate
               className="mt-5"
             >
-              <div className="flex items-center rounded-full border border-white/25 bg-transparent p-1.5 pl-4 transition-colors focus-within:border-white/60">
+              <div
+                className={`flex items-center rounded-full border bg-transparent p-1.5 pl-4 transition-colors ${
+                  emailError
+                    ? 'border-red-500 focus-within:border-red-500'
+                    : 'border-white/25 focus-within:border-white/60'
+                }`}
+              >
                 <label htmlFor="footer-newsletter-email" className="sr-only">
                   Email untuk pembaruan Archterior
                 </label>
@@ -235,9 +249,19 @@ export default function Footer({ onNavigate }: FooterProps) {
                   type="email"
                   value={email}
                   onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (emailError) setEmailError(null);
+                    const cleaned = sanitizeEmailInput(e.target.value);
+                    setEmail(cleaned);
+                    if (emailError) {
+                      setEmailError(validateEmail(cleaned) ?? null);
+                    }
                   }}
+                  onBlur={(e) => {
+                    const cleaned = sanitizeEmailInput(e.target.value);
+                    if (cleaned) {
+                      setEmailError(validateEmail(cleaned) ?? null);
+                    }
+                  }}
+                  aria-invalid={Boolean(emailError)}
                   placeholder="Masukkan alamat email Anda"
                   className="min-w-0 flex-1 bg-transparent font-sans text-[13px] text-[#FFFFFF] placeholder:text-[#C4BEB6] focus:outline-none"
                 />
@@ -251,7 +275,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </div>
 
               {emailError && (
-                <p className="mt-2 font-sans text-[12px] text-[#E5A99B]">
+                <p className="mt-2 font-sans text-[12px] text-red-400">
                   {emailError}
                 </p>
               )}

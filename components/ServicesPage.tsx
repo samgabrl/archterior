@@ -28,7 +28,7 @@ const INTERMEDIARY_BENEFITS = [
     number: '01',
     title: 'Hemat Waktu Riset & Seleksi',
     description:
-      'Alih-alih menelusuri ratusan akun media sosial dan menghubungi studio satu per satu, Anda langsung mendapatkan akses ke 9 interior desainer pilihan dengan portofolio proyek nyata.',
+      'Alih-alih menelusuri ratusan akun media sosial dan menghubungi studio satu per satu, Anda langsung mendapatkan akses ke 18 interior desainer pilihan dengan portofolio proyek nyata.',
   },
   {
     number: '02',

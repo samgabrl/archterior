@@ -1166,6 +1166,69 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
       },
     ],
   },
+  {
+    id: 'helen-agustine',
+    prefix: 'helen',
+    name: 'Helen Agustine',
+    studio: 'Helen Agustine Studio',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 1 M – Rp 3,5 M+',
+    designFee: 'Mulai Rp 750 rb / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 1 M – Rp 5 M+',
+    styleCategory: 'Modern Luxury',
+    styles: ['Kemewahan Kontemporer', 'Warna Netral', 'Bentuk Melengkung'],
+    specialty: 'Rumah Tinggal, Hotel Butik, Restoran & Ruang Komersial',
+    bio: 'Helen Agustine menghadirkan interior modern yang elegan melalui warna netral, tekstur alami, dan bentuk melengkung. Detail seperti tangga spiral, partisi kaca, dan pencahayaan tersembunyi memberikan kesan mewah tanpa terasa berlebihan.',
+    linkedinUrl: 'https://www.linkedin.com/in/helen-agustine-a7b367b8/',
+    instagramUrl: 'https://www.instagram.com/helenagustine.studio/',
+    avatar: '/assets/aistudio/1798460144242_fa10f4fb.jpg',
+    portfolioProjects: [
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000b5b092119787d43b1a74ba18_5670407c.png',
+        projectName: 'Tangga Spiral Putih & Partisi Kaca',
+        location: 'Jakarta',
+        roomType: 'Spiral Staircase & Glass Partition',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000006de8921196b755bc60f4f2ce_737a983e.png',
+        projectName: 'Ruang Makan, Dapur Terazzo & Ruang Keluarga',
+        location: 'Jakarta',
+        roomType: 'Open-Plan Dining, Kitchen & Living',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000007cdc9211a663c584f650c65b_4cad2df4.png',
+        projectName: 'Detail Tangga Spiral & Pencahayaan Tersembunyi',
+        location: 'Jakarta',
+        roomType: 'Spiral Staircase Detail',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000c5509208b3ba54403815542a_9aa7721b.png',
+        projectName: 'Area Makan Terbuka & Sudut Tangga Spiral',
+        location: 'Jakarta',
+        roomType: 'Dining Area & Spiral Stair',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_0000000049149211b1112ad92853efd2_c98d9e1c.png',
+        projectName: 'Area Wastafel Kontemporer & Kaca Fluted',
+        location: 'Jakarta',
+        roomType: 'Contemporary Vanity & Fluted Glass',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000002fbc92118737b4a551203061_6bf8efee.png',
+        projectName: 'Kamar Mandi Modern Terazzo & Ubin Vertikal',
+        location: 'Jakarta',
+        roomType: 'Modern Terrazzo Bathroom',
+      },
+    ],
+  },
 ];
 
 export const DESIGNERS: Designer[] = RAW_DESIGNERS.map((designer) => ({
@@ -1185,7 +1248,7 @@ export const MATCHMAKING_STEPS: MatchmakingStep[] = [
     number: '01',
     title: 'Pilih Gaya & Bandingkan Desainer',
     description:
-      'Jelajahi tiga gaya desain utama di Archterior dan lihat portofolio 9 desainer pilihan kami. Masukkan favorit Anda ke fitur Bandingkan untuk melihat kecocokan gaya dan perkiraan biayanya sejak awal.',
+      'Jelajahi 6 gaya desain utama di Archterior dan lihat portofolio 18 desainer pilihan kami. Masukkan favorit Anda ke fitur Bandingkan untuk melihat kecocokan gaya dan perkiraan biayanya sejak awal.',
     image: '/assets/aistudio/Code_Generated_Image_70235243.png',
     imageAlt:
       'Ilustrasi pasangan duduk di sofa krem melihat contoh material dan laptop di atas meja kopi',
@@ -1239,7 +1302,7 @@ export const CURATION_PILLARS: CurationPillar[] = [
     code: '02',
     title: 'Kejujuran Karakter Gaya',
     description:
-      'Kami memetakan identitas desain masing-masing desainer secara jernih, mulai dari Contemporary & Eclectic, Tropical & Warm Modern, hingga Modern Classic & Luxury, sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
+      'Kami memetakan identitas desain masing-masing desainer secara jernih, mulai dari Contemporary & Eclectic, Tropical & Warm Modern, Modern Classic & Luxury, Japandi, Industrial Modern, hingga Modern Luxury, sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
   },
   {
     code: '03',

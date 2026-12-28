@@ -4,13 +4,9 @@ import { useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
-  Facebook,
-  Instagram,
-  Linkedin,
   Mail,
   MapPin,
   Phone,
-  Twitter,
 } from 'lucide-react';
 import ArchteriorLogo from '@/components/ArchteriorLogo';
 import type { PageId } from '@/components/Header';
@@ -41,30 +37,6 @@ const FOOTER_COMPANY_LINKS: { label: string; target: PageId; href: string }[] = 
   { label: 'Support & Feedback', target: 'contact', href: '#pengaduan' },
 ];
 
-const SOCIAL_LINKS = [
-  {
-    name: 'Facebook',
-    href: 'https://www.facebook.com',
-    icon: Facebook,
-  },
-  {
-    name: 'X (Twitter)',
-    href: 'https://x.com',
-    icon: Twitter,
-  },
-  {
-    name: 'Instagram',
-    ariaLabel: 'Instagram Archterior',
-    href: 'https://www.instagram.com/archterior.design_?dmpr=MWhkd2d0a2p2OTlxNg==',
-    icon: Instagram,
-  },
-  {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com',
-    icon: Linkedin,
-  },
-] as const;
-
 export default function Footer({ onNavigate }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
@@ -88,7 +60,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="bg-[#1A1816] text-[#FFFFFF]">
-      <div className="mx-auto max-w-[1440px] px-6 pb-12 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pb-14 lg:pt-24">
+      <div className="mx-auto max-w-[1440px] px-6 pb-8 pt-16 sm:px-10 sm:pt-20 lg:px-14 lg:pb-10 lg:pt-24">
         {/* Zona Atas: Headline Saja di Sisi Kiri (Sisi Kanan Dikosongkan) */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -288,61 +260,30 @@ export default function Footer({ onNavigate }: FooterProps) {
           </motion.div>
         </div>
 
-        {/* Zona Bawah: Oversized Logo Putih Kiri (~65%) & Social Media Kanan (~35%) */}
-        <div className="mt-12 flex flex-col gap-10 lg:mt-14 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-          {/* Sisi Kiri (~65%): Oversized White Archterior Logo */}
-          <div className="w-full overflow-hidden lg:w-[65%]">
-            <motion.div
-              initial={{ y: '42%', opacity: 0 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT_EXPO }}
+        {/* Zona Bawah: Logo Archterior Ringkas (Kiri) & Hak Cipta (Kanan) */}
+        <div className="mt-8 flex flex-col gap-4 md:mt-10 md:flex-row md:items-center md:justify-between">
+          <motion.div
+            initial={{ y: 12, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT_EXPO }}
+          >
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+              }}
+              aria-label="Archterior - Kembali ke Beranda"
+              className="block w-[180px] md:w-[210px] transition-opacity duration-200 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1A1816]"
             >
-              <a
-                href="#home"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('home');
-                }}
-                aria-label="Archterior - Kembali ke Beranda"
-                className="block w-full max-w-[780px] transition-all duration-200 hover:translate-x-1 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1A1816]"
-              >
-                <ArchteriorLogo variant="light" size="fluid" />
-              </a>
-            </motion.div>
-          </div>
+              <ArchteriorLogo variant="light" size="fluid" />
+            </a>
+          </motion.div>
 
-          {/* Sisi Kanan (~35%): Social Media & Copyright */}
-          <div className="w-full lg:w-[35%] lg:max-w-[360px]">
-            <h3 className="font-sans text-[14.5px] font-semibold text-[#FFFFFF]">
-              Social Media
-            </h3>
-
-            <div className="mt-4 flex items-center gap-3">
-              {SOCIAL_LINKS.map((item) => {
-                const { name, href, icon: Icon } = item;
-                const label = 'ariaLabel' in item ? item.ariaLabel : name;
-                return (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FFFFFF] transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-                  >
-                    <Icon className="h-4 w-4 stroke-[1.75]" />
-                  </a>
-                );
-              })}
-            </div>
-
-            <div className="mt-6 border-t border-white/[0.12] pt-4">
-              <p className="font-sans text-[12.5px] text-[#D4CFC7]">
-                © 2027 Archterior. Seluruh Hak Cipta Dilindungi.
-              </p>
-            </div>
-          </div>
+          <p className="font-sans text-[12.5px] text-[#D4CFC7]">
+            © 2027 Archterior. Seluruh Hak Cipta Dilindungi.
+          </p>
         </div>
       </div>
     </footer>

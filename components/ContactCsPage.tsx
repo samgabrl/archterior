@@ -10,16 +10,17 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
-  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
   Clock,
   FileText,
-  Globe,
   Mail,
+  MapPin,
   MessageCircle,
+  Phone,
   RotateCcw,
+  ShieldCheck,
   Upload,
   X,
 } from 'lucide-react';
@@ -452,18 +453,18 @@ export default function ContactCsPage() {
 
   return (
     <div className="w-full bg-[#FAF8F5] text-[#1A1816]">
-      <div className="mx-auto max-w-6xl px-6 py-28 sm:px-8 sm:py-32 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto w-full max-w-7xl px-6 py-28 sm:py-32 md:px-12">
+        <div className="flex flex-col gap-10">
           {/* ================================================================
-              KOLOM KIRI: Editorial Heading & 4 Baris Info Kontak
+              BAGIAN ATAS: Editorial Heading & 4 Info Kontak CS
           ================================================================ */}
-          <div className="self-start lg:sticky lg:top-28 lg:col-span-5">
+          <div className="w-full">
             <div className="overflow-hidden pb-1">
               <motion.h1
                 initial={{ y: '100%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{ duration: 0.72, ease: EASE_OUT_EXPO }}
-                className="font-serif text-[44px] font-normal leading-[1.06] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[54px] lg:text-[60px]"
+                className="font-serif text-[42px] font-normal leading-[1.06] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[52px] lg:text-[58px]"
               >
                 Mari Diskusikan Ruang Anda.
               </motion.h1>
@@ -473,78 +474,23 @@ export default function ContactCsPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.14, ease: EASE_OUT_EXPO }}
-              className="mt-5 max-w-md font-sans text-[15px] leading-relaxed text-[#635F5A]"
+              className="mt-4 max-w-2xl font-sans text-[15px] leading-relaxed text-[#635F5A]"
             >
               Tim CS Archterior membantu tanya-tanya awal, rekomendasi desainer
               sesuai gaya dan anggaran, serta penjadwalan meeting awal secara
               gratis.
             </motion.p>
-
-            <motion.ul
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.24, ease: EASE_OUT_EXPO }}
-              className="mt-10 divide-y divide-[#E5E1DA] border-b border-[#E5E1DA]"
-            >
-              <li className="flex items-center gap-3.5 py-4.5">
-                <Mail
-                  aria-hidden="true"
-                  className="h-[18px] w-[18px] shrink-0 stroke-[1.5] text-[#8C6244]"
-                />
-                <a
-                  href="mailto:archterior.design@gmail.com"
-                  className="font-serif text-[16px] text-[#1A1816] transition-colors hover:text-[#8C6244] sm:text-[17px]"
-                >
-                  archterior.design@gmail.com
-                </a>
-              </li>
-
-              <li className="flex items-center gap-3.5 py-4.5">
-                <Clock
-                  aria-hidden="true"
-                  className="h-[18px] w-[18px] shrink-0 stroke-[1.5] text-[#8C6244]"
-                />
-                <a
-                  href={`https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-serif text-[16px] text-[#1A1816] tabular-nums transition-colors hover:text-[#8C6244] sm:text-[17px]"
-                >
-                  Respon CS dalam 1-2 hari kerja (+62 857 1364 7127)
-                </a>
-              </li>
-
-              <li className="flex items-center gap-3.5 py-4.5">
-                <Globe
-                  aria-hidden="true"
-                  className="h-[18px] w-[18px] shrink-0 stroke-[1.5] text-[#8C6244]"
-                />
-                <span className="font-serif text-[16px] text-[#1A1816] sm:text-[17px]">
-                  Surakarta &amp; Seluruh Indonesia · Online / Tatap Muka
-                </span>
-              </li>
-
-              <li className="flex items-center gap-3.5 py-4.5">
-                <Calendar
-                  aria-hidden="true"
-                  className="h-[18px] w-[18px] shrink-0 stroke-[1.5] text-[#8C6244]"
-                />
-                <span className="font-serif text-[16px] text-[#1A1816] sm:text-[17px]">
-                  Konsultasi Awal CS Gratis
-                </span>
-              </li>
-            </motion.ul>
           </div>
 
           {/* ================================================================
-              KOLOM KANAN: Kartu Form CS Archterior (5 Bagian)
+              KARTU FORM CS ARCHTERIOR (100% Lebar Penuh, 5 Bagian)
           ================================================================ */}
-          <div ref={cardTopRef} className="scroll-mt-28 lg:col-span-7">
+          <div ref={cardTopRef} className="w-full scroll-mt-28">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.12, ease: EASE_OUT_EXPO }}
-              className="rounded-[28px] bg-[#EDE7DF] p-6 sm:p-9"
+              className="w-full max-w-none rounded-[28px] bg-[#EDE7DF] p-6 sm:p-10"
             >
               <AnimatePresence mode="wait">
                 {submittedData ? (
@@ -710,7 +656,7 @@ export default function ContactCsPage() {
                         Data Diri
                       </h2>
 
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div id="cs-field-fullName">
                           <label htmlFor="cs-full-name" className={LABEL_CLASS}>
                             Nama Lengkap <span className="text-red-600">*</span>
@@ -839,7 +785,7 @@ export default function ContactCsPage() {
                         Properti dan Proyek
                       </h2>
 
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div id="cs-field-propertyType">
                           <label
                             htmlFor="cs-property-type"
@@ -958,7 +904,7 @@ export default function ContactCsPage() {
                         )}
                       </div>
 
-                      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+                      <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-3">
                         <div className="flex flex-col">
                           <label
                             htmlFor="cs-land-area"
@@ -1288,7 +1234,7 @@ export default function ContactCsPage() {
                         </AnimatePresence>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div id="cs-field-budgetRange">
                           <label
                             htmlFor="cs-budget-range"
@@ -1462,61 +1408,63 @@ export default function ContactCsPage() {
                         Jadwal Konsultasi
                       </h2>
 
-                      <div>
-                        <span className={LABEL_CLASS}>Cara Konsultasi</span>
-                        <div
-                          role="radiogroup"
-                          aria-label="Cara konsultasi"
-                          className="mt-2.5 flex flex-wrap gap-2"
-                        >
-                          {CONSULTATION_METHOD_OPTIONS.map((method) => {
-                            const isSelected =
-                              formData.consultationMethod === method;
-                            return (
-                              <button
-                                key={method}
-                                type="button"
-                                role="radio"
-                                aria-checked={isSelected}
-                                onClick={() =>
-                                  setFormData((prev) => ({
-                                    ...prev,
-                                    consultationMethod: method,
-                                  }))
-                                }
-                                className={`cursor-pointer rounded-full border px-4 py-2 font-sans text-[13px] font-medium transition-colors ${
-                                  isSelected
-                                    ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
-                                    : 'border-[#1A1816]/15 bg-[#FAF8F5] text-[#1A1816] hover:border-[#1A1816]/45'
-                                }`}
-                              >
-                                {method}
-                              </button>
-                            );
-                          })}
+                      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
+                        <div>
+                          <span className={LABEL_CLASS}>Cara Konsultasi</span>
+                          <div
+                            role="radiogroup"
+                            aria-label="Cara konsultasi"
+                            className="mt-2.5 flex flex-wrap gap-2"
+                          >
+                            {CONSULTATION_METHOD_OPTIONS.map((method) => {
+                              const isSelected =
+                                formData.consultationMethod === method;
+                              return (
+                                <button
+                                  key={method}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={isSelected}
+                                  onClick={() =>
+                                    setFormData((prev) => ({
+                                      ...prev,
+                                      consultationMethod: method,
+                                    }))
+                                  }
+                                  className={`cursor-pointer rounded-full border px-4 py-2 font-sans text-[13px] font-medium transition-colors ${
+                                    isSelected
+                                      ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
+                                      : 'border-[#1A1816]/15 bg-[#FAF8F5] text-[#1A1816] hover:border-[#1A1816]/45'
+                                  }`}
+                                >
+                                  {method}
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
 
-                      <div>
-                        <label
-                          htmlFor="cs-preferred-schedule"
-                          className={LABEL_CLASS}
-                        >
-                          Hari dan Jam yang Diinginkan
-                        </label>
-                        <input
-                          id="cs-preferred-schedule"
-                          type="text"
-                          value={formData.preferredSchedule}
-                          onChange={(e) =>
-                            setFormData((prev) => ({
-                              ...prev,
-                              preferredSchedule: e.target.value,
-                            }))
-                          }
-                          placeholder="Contoh: Rabu sore pukul 15.00 WIB atau Sabtu pagi"
-                          className={INPUT_CLASS}
-                        />
+                        <div>
+                          <label
+                            htmlFor="cs-preferred-schedule"
+                            className={LABEL_CLASS}
+                          >
+                            Hari dan Jam yang Diinginkan
+                          </label>
+                          <input
+                            id="cs-preferred-schedule"
+                            type="text"
+                            value={formData.preferredSchedule}
+                            onChange={(e) =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                preferredSchedule: e.target.value,
+                              }))
+                            }
+                            placeholder="Contoh: Rabu sore pukul 15.00 WIB atau Sabtu pagi"
+                            className={INPUT_CLASS}
+                          />
+                        </div>
                       </div>
 
                       <div>
@@ -1588,7 +1536,7 @@ export default function ContactCsPage() {
                           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                         </button>
 
-                        <p className="mt-3.5 max-w-lg font-sans text-[12.5px] leading-relaxed text-[#635F5A]">
+                        <p className="mt-3.5 max-w-2xl font-sans text-[12.5px] leading-relaxed text-[#635F5A]">
                           Gratis untuk rekomendasi dan konsultasi awal. Biaya
                           desain dan pengerjaan diinformasikan terpisah dalam
                           penawaran.
@@ -1600,6 +1548,137 @@ export default function ContactCsPage() {
               </AnimatePresence>
             </motion.div>
           </div>
+
+          {/* ================================================================
+              BLOK 2 KARTU INFO CS (Seragam dengan halaman Support & Feedback)
+          ================================================================ */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT_EXPO }}
+            className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+          >
+            {/* Kartu Kiri: Standar Layanan Konsultasi CS */}
+            <div className="rounded-2xl border border-[#E5E1DA] bg-[#FFFFFF] p-6 sm:p-8">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck
+                  className="h-4 w-4 shrink-0 stroke-[1.6] text-[#8A6B52]"
+                  aria-hidden="true"
+                />
+                <h2 className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#1A1816]">
+                  STANDAR LAYANAN KONSULTASI CS
+                </h2>
+              </div>
+              <ul className="mt-5 space-y-3.5 font-sans text-sm leading-relaxed text-[#5C5752]">
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8A6B52]"
+                  />
+                  <span>
+                    Respon awal dan kurasi rekomendasi desainer maksimal 1-2
+                    hari kerja setelah formulir diterima tim CS Archterior.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8A6B52]"
+                  />
+                  <span>
+                    Layanan tanya-tanya, rekomendasi desainer sesuai gaya serta
+                    anggaran, dan penjadwalan meeting awal dengan CS bersifat
+                    gratis.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8A6B52]"
+                  />
+                  <span>
+                    Jaminan kerahasiaan data diri, denah, foto ruangan, dan
+                    referensi proyek Anda selama proses konsultasi berlangsung.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Kartu Kanan: Kontak CS Archterior */}
+            <div className="rounded-2xl border border-[#E5E1DA] bg-[#FFFFFF] p-6 sm:p-8">
+              <h2 className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#1A1816]">
+                KONTAK CS ARCHTERIOR
+              </h2>
+              <ul className="mt-5 space-y-4 font-sans text-sm leading-relaxed text-[#5C5752]">
+                <li className="flex items-start gap-3">
+                  <Phone
+                    className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#8A6B52]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
+                      WHATSAPP RESMI
+                    </p>
+                    <a
+                      href={`https://wa.me/${ARCHTERIOR_WHATSAPP_NUMBER}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#1A1816] tabular-nums transition-colors duration-200 hover:text-[#8A6B52]"
+                    >
+                      +62 857 1364 7127
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Mail
+                    className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#8A6B52]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
+                      EMAIL
+                    </p>
+                    <a
+                      href="mailto:archterior.design@gmail.com"
+                      className="font-medium text-[#1A1816] transition-colors duration-200 hover:text-[#8A6B52]"
+                    >
+                      archterior.design@gmail.com
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#8A6B52]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
+                      KANTOR
+                    </p>
+                    <p className="font-medium text-[#1A1816]">
+                      Jl. Slamet Riyadi No. 248, Sriwedari, Laweyan, Surakarta,
+                      Jawa Tengah
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock
+                    className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.6] text-[#8A6B52]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-[#5C5752]/80">
+                      JAM OPERASIONAL
+                    </p>
+                    <p className="font-medium text-[#1A1816]">
+                      Senin - Sabtu, 09.00 - 17.00 WIB
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>

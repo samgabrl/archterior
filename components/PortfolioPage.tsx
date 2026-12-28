@@ -29,7 +29,10 @@ interface PortfolioPageProps {
 export type DesignStyleId =
   | 'neo-classic'
   | 'tropical-minimalist'
-  | 'mid-century-contemporary';
+  | 'mid-century-contemporary'
+  | 'japandi'
+  | 'industrial-modern'
+  | 'modern-luxury';
 
 type ActiveCategory = DesignStyleId | 'all' | null;
 
@@ -97,6 +100,54 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
     },
     designerIds: ['agatha-carolina', 'alvin-tjitrowirjo', 'santi-alaysius'],
   },
+  {
+    id: 'japandi',
+    shortLabel: 'Japandi',
+    description:
+      'Kayu terang, kain linen, dan warna lembut membuat ruangan terasa tenang.',
+    tags: ['Kayu terang', 'Linen', 'Warna netral', 'Sederhana'],
+    leftImage: {
+      src: '/assets/aistudio/japandi-2x1_b989f2e4.webp',
+      alt: 'Ruang tamu bergaya Japandi dengan kayu terang, sofa linen krem, dan pencahayaan lembut',
+    },
+    rightImage: {
+      src: '/assets/aistudio/japandi-1x1_1f9cb4e7.webp',
+      alt: 'Detail sudut ruang Japandi dengan kursi kayu natural, meja rendah, dan lampu lantai kertas',
+    },
+    designerIds: ['nadia-clarissa', 'kelvin-thengono', 'adianto-salim'],
+  },
+  {
+    id: 'industrial-modern',
+    shortLabel: 'Industrial Modern',
+    description:
+      'Bata ekspos dan baja hitam memberi kesan tegas, sementara sofa kulit menambah kehangatan.',
+    tags: ['Bata ekspos', 'Baja hitam', 'Beton', 'Kulit'],
+    leftImage: {
+      src: '/assets/aistudio/industrial-modern-2x1_8684b9a3.webp',
+      alt: 'Ruang keluarga bergaya Industrial Modern dengan dinding bata ekspos, tangga baja hitam, dan sofa kulit cokelat',
+    },
+    rightImage: {
+      src: '/assets/aistudio/industrial-modern-1x1_51013f4f.webp',
+      alt: 'Detail sudut ruang Industrial Modern dengan jendela rangka baja hitam, sofa kulit, dan kursi aksen besi',
+    },
+    designerIds: ['glenn-hajadi', 'yanuar-pratama-firdaus', 'rafael-arsono'],
+  },
+  {
+    id: 'modern-luxury',
+    shortLabel: 'Modern Luxury',
+    description:
+      'Marmer bermotif, beludru, dan aksen keemasan memberi kesan mewah pada ruang modern.',
+    tags: ['Marmer', 'Beludru', 'Aksen emas', 'Elegan'],
+    leftImage: {
+      src: '/assets/aistudio/modern-luxury-2x1_bf71cf5f.webp',
+      alt: 'Ruang tamu bergaya Modern Luxury dengan dinding marmer bermotif, sofa lengkung krem, kursi beludru merah marun, dan aksen emas',
+    },
+    rightImage: {
+      src: '/assets/aistudio/modern-luxury-1x1_f7ba0475.webp',
+      alt: 'Detail ruang Modern Luxury dengan kursi aksen beludru, meja samping emas, dan lampu gantung artistik',
+    },
+    designerIds: ['kezia-karin', 'randy-halim'],
+  },
 ];
 
 const QUICK_SWITCHER_ITEMS: readonly {
@@ -106,6 +157,9 @@ const QUICK_SWITCHER_ITEMS: readonly {
   { id: 'neo-classic', label: 'Neo-Classic' },
   { id: 'tropical-minimalist', label: 'Tropical Minimalist' },
   { id: 'mid-century-contemporary', label: 'Mid-Century & Contemporary' },
+  { id: 'japandi', label: 'Japandi' },
+  { id: 'industrial-modern', label: 'Industrial Modern' },
+  { id: 'modern-luxury', label: 'Modern Luxury' },
   { id: 'all', label: 'Semua' },
 ];
 
@@ -362,7 +416,7 @@ export default function PortfolioPage({
                 </div>
               </div>
 
-              {/* 3 Full-Width Centered Design-Style Blocks */}
+              {/* 6 Full-Width Centered Design-Style Blocks */}
               <div className="mx-auto max-w-7xl px-6 md:px-12">
                 {DESIGN_STYLE_GROUPS.map((group) => (
                   <motion.article
@@ -548,30 +602,46 @@ export default function PortfolioPage({
                 )}
               </div>
 
-              {/* Designer Cards Grid */}
-              <div className="grid grid-cols-1 gap-5 xl:grid-cols-2 xl:gap-6">
-                {filteredDesigners.map((designer, index) => (
-                  <motion.div
-                    key={`${activeCategory}-${designer.id}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: Math.min(index * 0.07, 0.42),
-                      ease: EASE_OUT_EXPO,
-                    }}
+              {/* Designer Cards Grid or Temporary Empty State */}
+              {filteredDesigners.length === 0 ? (
+                <div className="rounded-2xl border border-[#DFDBD4] bg-[#F7F5F2] px-6 py-16 text-center sm:px-10">
+                  <p className="font-serif text-xl text-[#1A1816] sm:text-2xl">
+                    Daftar desainer untuk gaya ini sedang disiapkan.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleBackToStyles}
+                    className="group mt-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#1A1816] px-6 py-2.5 font-sans text-xs font-medium text-[#FFFFFF] transition-all duration-200 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] md:text-sm"
                   >
-                    <DesignerCard
-                      designer={designer}
-                      onSelect={onSelectDesigner}
-                      onOpenGallery={onOpenGallery}
-                      isCompared={compareIds.includes(designer.id)}
-                      onToggleCompare={handleToggleCompare}
-                      variant="directory"
-                    />
-                  </motion.div>
-                ))}
-              </div>
+                    <ArrowLeft className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-1" />
+                    <span>Kembali ke Pilihan Gaya</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-5 xl:grid-cols-2 xl:gap-6">
+                  {filteredDesigners.map((designer, index) => (
+                    <motion.div
+                      key={`${activeCategory}-${designer.id}`}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.5,
+                        delay: Math.min(index * 0.07, 0.42),
+                        ease: EASE_OUT_EXPO,
+                      }}
+                    >
+                      <DesignerCard
+                        designer={designer}
+                        onSelect={onSelectDesigner}
+                        onOpenGallery={onOpenGallery}
+                        isCompared={compareIds.includes(designer.id)}
+                        onToggleCompare={handleToggleCompare}
+                        variant="directory"
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

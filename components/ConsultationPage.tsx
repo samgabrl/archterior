@@ -363,26 +363,8 @@ export default function ConsultationPage({
   return (
     <div className="w-full bg-[#FAF8F5] text-[#1A1816]">
       <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 sm:pt-32 md:px-12 lg:pt-36">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2.5 font-sans text-[12px] uppercase tracking-[0.18em] text-[#5C5752]"
-        >
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="cursor-pointer transition-colors duration-200 hover:text-[#1A1816] focus-visible:outline-none focus-visible:underline"
-          >
-            Home
-          </button>
-          <span aria-hidden="true" className="text-[#5C5752]/50">
-            /
-          </span>
-          <span className="text-[#1A1816]">Pengaduan &amp; Saran</span>
-        </nav>
-
         {/* Editorial Header Row + Illustration */}
-        <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
           <div>
             <div className="overflow-hidden pb-1">
               <motion.h1

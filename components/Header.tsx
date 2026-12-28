@@ -19,6 +19,9 @@ const DESIGNER_STYLE_SUBMENU: readonly { id: DesignStyleId; label: string }[] = 
   { id: 'mid-century-contemporary', label: 'Mid-Century & Contemporary' },
   { id: 'neo-classic', label: 'Neo-Classic' },
   { id: 'tropical-minimalist', label: 'Tropical Minimalist' },
+  { id: 'japandi', label: 'Japandi' },
+  { id: 'industrial-modern', label: 'Industrial Modern' },
+  { id: 'modern-luxury', label: 'Modern Luxury' },
 ];
 
 export default function Header({

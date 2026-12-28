@@ -8,7 +8,10 @@ export type StyleCategoryOption =
   | 'Semua Gaya'
   | 'Contemporary & Eclectic'
   | 'Tropical & Warm Modern'
-  | 'Modern Classic & Luxury';
+  | 'Modern Classic & Luxury'
+  | 'Japandi'
+  | 'Industrial Modern'
+  | 'Modern Luxury';
 
 export type DesignerBudgetTier = Exclude<BudgetFilterOption, 'Semua Budget'>;
 export type DesignerStyleCategory = Exclude<StyleCategoryOption, 'Semua Gaya'>;
@@ -129,6 +132,9 @@ export const STYLE_CATEGORY_OPTIONS: StyleCategoryOption[] = [
   'Contemporary & Eclectic',
   'Tropical & Warm Modern',
   'Modern Classic & Luxury',
+  'Japandi',
+  'Industrial Modern',
+  'Modern Luxury',
 ];
 
 export const PROPERTY_TYPES = [
@@ -678,6 +684,485 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages'>[] = [
         projectName: 'Kamar Tidur Utama',
         location: 'Jakarta Selatan',
         roomType: 'Private Lounge',
+      },
+    ],
+  },
+  {
+    id: 'nadia-clarissa',
+    prefix: 'nadia',
+    name: 'Nadia Clarissa',
+    studio: 'Studio Smol',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 250 Jt – Rp 1 M+',
+    designFee: 'Mulai Rp 350 rb / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 400 Jt – Rp 1,5 M',
+    styleCategory: 'Japandi',
+    styles: ['Japandi Minimalis', 'Warna Netral', 'Kayu Alami'],
+    specialty: 'Rumah Tinggal, Apartemen & Hunian Berukuran Kecil',
+    bio: 'Nadia Clarissa menghadirkan interior yang hangat melalui perpaduan kayu alami, warna lembut, dan furnitur sederhana. Penataan ruangnya memperhatikan kebiasaan penghuni agar setiap sudut rumah dapat dimanfaatkan dengan baik.',
+    linkedinUrl: 'https://www.linkedin.com/in/nadia-clarissa-a45808112',
+    instagramUrl: 'https://www.instagram.com/studiosmol_',
+    avatar:
+      '/assets/aistudio/SnapInsta.to_488539993_679229231458691_7015940901755367331_n_358b2e43.jpg',
+    portfolioProjects: [
+      {
+        imageUrl: '/assets/aistudio/RF-res-1_945ae976.jpeg',
+        projectName: 'Ruang Keluarga & Panel TV Kayu',
+        location: 'Jakarta',
+        roomType: 'Living & Dining Room',
+      },
+      {
+        imageUrl: '/assets/aistudio/RF-Res-2_baffe418.jpeg',
+        projectName: 'Area Makan & Ruang Santai Terbuka',
+        location: 'Jakarta',
+        roomType: 'Dining & Living Area',
+      },
+      {
+        imageUrl: '/assets/aistudio/RF-Res-3_eae8d76f.jpeg',
+        projectName: 'Pantry & Dapur Kering Minimalis',
+        location: 'Jakarta',
+        roomType: 'Dry Kitchen & Pantry',
+      },
+      {
+        imageUrl: '/assets/aistudio/RF-Res-4_649ff699.jpeg',
+        projectName: 'Ruang Keluarga Bawah Tangga',
+        location: 'Jakarta',
+        roomType: 'Living Room & Staircase',
+      },
+      {
+        imageUrl: '/assets/aistudio/DSC06612-HDR_copy_dacc39ae.jpg',
+        projectName: 'Kamar Tidur Utama Japandi',
+        location: 'Jakarta',
+        roomType: 'Master Bedroom',
+      },
+      {
+        imageUrl: '/assets/aistudio/DSC06855-HDR_d1eedf7d.jpg',
+        projectName: 'Meja Rias & Sudut Kamar Utama',
+        location: 'Jakarta',
+        roomType: 'Vanity & Bedroom Corner',
+      },
+    ],
+  },
+  {
+    id: 'kelvin-thengono',
+    prefix: 'kelvin',
+    name: 'Kelvin Thengono',
+    studio: 'K-Thengono Design Studio',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 750 Jt – Rp 3 M+',
+    designFee: 'Mulai Rp 650 rb / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 750 Jt – Rp 3 M',
+    styleCategory: 'Japandi',
+    styles: ['Japandi Tropis', 'Material Alami', 'Ruang Terbuka'],
+    specialty: 'Rumah Tinggal, Vila & Arsitektur Hunian',
+    bio: 'Kelvin Thengono memadukan material alami dengan tata ruang terbuka. Penggunaan kayu, batu, dan jendela berukuran besar membuat interior terasa sejuk serta menyatu dengan lingkungan sekitar.',
+    linkedinUrl: 'https://www.linkedin.com/in/kelvin-thengono-2472a381',
+    instagramUrl: 'https://www.instagram.com/kthengono',
+    avatar:
+      '/assets/aistudio/SnapInsta.to_472180169_3847114955617883_4571636235661851142_n_db19d808.jpg',
+    portfolioProjects: [
+      {
+        imageUrl:
+          '/assets/aistudio/file_0000000097b492119e8815e13ecbf48a_1d0bcd40.png',
+        projectName: 'Ruang Keluarga & Taman Dalam',
+        location: 'Jakarta',
+        roomType: 'Living Room & Courtyard',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000ed4c9211af922835becc6767_90282f74.png',
+        projectName: 'Ruang Makan & Dapur Terbuka',
+        location: 'Jakarta',
+        roomType: 'Dining & Open Kitchen',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000004c309211a7bb3d06f41a55bc_849f8e50.png',
+        projectName: 'Inner Courtyard & Tangga Skylight',
+        location: 'Jakarta',
+        roomType: 'Inner Courtyard & Atrium',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000ae249211957d89b67c4c71eb_484e93c3.png',
+        projectName: 'Ruang Kerja Mezanin & Sudut Baca',
+        location: 'Jakarta',
+        roomType: 'Mezzanine Study & Lounge',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_0000000040049211bdc269d7dba9602c_f060dd8b.png',
+        projectName: 'Kamar Mandi Utama Bernuansa Spa',
+        location: 'Jakarta',
+        roomType: 'Master Bathroom & Garden',
+      },
+    ],
+  },
+  {
+    id: 'adianto-salim',
+    prefix: 'adianto',
+    name: 'Adianto Salim',
+    studio: 'Insignio Studio',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 400 Jt – Rp 1,5 M+',
+    designFee: 'Mulai Rp 450 rb / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 400 Jt – Rp 1,5 M',
+    styleCategory: 'Japandi',
+    styles: ['Japandi Modern', 'Kayu Terang', 'Furnitur Minimalis'],
+    specialty: 'Rumah Tinggal, Apartemen & Interior Dapur',
+    bio: 'Adianto Salim memadukan kesederhanaan desain Jepang dengan kehangatan gaya Skandinavia. Warna netral, tekstur kayu, dan tempat penyimpanan yang tertata membuat rumah terasa rapi, nyaman, dan lapang.',
+    linkedinUrl:
+      'https://www.linkedin.com/search/results/all/?keywords=adianto%20salim%20insignio',
+    instagramUrl: 'https://www.instagram.com/insigniostudio',
+    avatar:
+      '/assets/aistudio/903005803_18656659852007643_1082098655458356811_n_5996a410.jpg',
+    portfolioProjects: [
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000492c921198e76b8ff37c7467_4b3b060b.png',
+        projectName: 'Ruang Keluarga & Area Makan Terbuka',
+        location: 'Jakarta',
+        roomType: 'Open-Plan Living & Dining',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000a15c9211adef6e62ca8d1bba_9388e969.png',
+        projectName: 'Dapur & Island Melengkung Japandi',
+        location: 'Jakarta',
+        roomType: 'Kitchen & Breakfast Island',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000003f6c9211bac871e302fe1c89_81ddfac4.png',
+        projectName: 'Ruang Makan & Bukaan Taman',
+        location: 'Jakarta',
+        roomType: 'Dining Room & Garden View',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000daa4920889630e1266dfa3d7_626f36d2.png',
+        projectName: 'Kamar Tidur Utama Japandi',
+        location: 'Jakarta',
+        roomType: 'Master Bedroom',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000003754921199ead23c49ad6027_c2c2e4bf.png',
+        projectName: 'Ruang Kerja & Sudut Baca Kayu Terang',
+        location: 'Jakarta',
+        roomType: 'Home Office & Reading Nook',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_0000000028749211b5330e2e0ad9931c_2a58ec3f.png',
+        projectName: 'Kamar Mandi Minimalis Kayu Terang',
+        location: 'Jakarta',
+        roomType: 'Minimalist Bathroom',
+      },
+    ],
+  },
+  {
+    id: 'glenn-hajadi',
+    prefix: 'glenn',
+    name: 'Glenn Hajadi',
+    studio: 'High Street Studio',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 750 Jt – Rp 3,5 M+',
+    designFee: 'Mulai Rp 650 rb / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 750 Jt – Rp 3 M',
+    styleCategory: 'Industrial Modern',
+    styles: ['Industrial Modern', 'Aksen Logam', 'Pencahayaan Hangat'],
+    specialty: 'Kafe, Restoran, Perkantoran & Ruang Komersial',
+    bio: 'Glenn Hajadi memadukan besi, kayu, dan furnitur kulit dalam interior bergaya industrial. Pemilihan lampu, warna, dan dekorasi disesuaikan dengan konsep bisnis untuk menciptakan suasana yang khas bagi pengunjung.',
+    linkedinUrl: 'https://www.linkedin.com/in/glenn-hajadi-05249964/',
+    instagramUrl: 'https://www.instagram.com/highstreetstudio.jkt/',
+    avatar:
+      '/assets/aistudio/file_000000002d249207ab0d7039e4a1038e_44aaf322.png',
+    portfolioProjects: [
+      {
+        imageUrl: '/assets/aistudio/Hide-and-Seek-129666-4x3_01dab82f.webp',
+        projectName: 'Main Bar & Counter Industrial',
+        location: 'Jakarta',
+        roomType: 'Bar & Lounge Counter',
+      },
+      {
+        imageUrl: '/assets/aistudio/Hide-and-Seek-129668-4x3_f4f8cef4.webp',
+        projectName: 'Instalasi Seni Logam & Detail Bar',
+        location: 'Jakarta',
+        roomType: 'Feature Wall & Bar Detail',
+      },
+      {
+        imageUrl: '/assets/aistudio/Hide-and-Seek-129667-4x3_0081dacf.webp',
+        projectName: 'Lounge Sofa Kulit & Jendela Baja',
+        location: 'Jakarta',
+        roomType: 'Industrial Lounge Area',
+      },
+      {
+        imageUrl: '/assets/aistudio/Hide-and-Seek-129669-4x3_e2bee43b.webp',
+        projectName: 'Area Makan Booth Kulit & Mural Industrial',
+        location: 'Jakarta',
+        roomType: 'Main Dining Area',
+      },
+      {
+        imageUrl: '/assets/aistudio/Hide-and-Seek-129670-4x3_eafe46ff.webp',
+        projectName: 'Ruang VIP & Meja Biliar Privat',
+        location: 'Jakarta',
+        roomType: 'VIP Private Dining & Lounge',
+      },
+    ],
+  },
+  {
+    id: 'yanuar-pratama-firdaus',
+    prefix: 'yanuar',
+    name: 'Yanuar Pratama Firdaus',
+    studio: 'Aaksen Responsible Aarchitecture',
+    city: 'Bandung',
+    featuredOnHome: false,
+    projectBudget: 'Rp 350 Jt – Rp 1,5 M+',
+    designFee: 'Mulai Rp 400 rb / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 400 Jt – Rp 1,5 M',
+    styleCategory: 'Industrial Modern',
+    styles: ['Industrial Natural', 'Bata Ekspos', 'Beton & Baja'],
+    specialty: 'Rumah Tinggal, Kafe & Renovasi Bangunan',
+    bio: 'Yanuar Pratama Firdaus menonjolkan tekstur asli bata, beton, dan baja dalam desainnya. Jendela lebar dan tata ruang terbuka membantu menghadirkan suasana industrial yang tetap nyaman untuk aktivitas sehari-hari.',
+    linkedinUrl:
+      'https://www.linkedin.com/in/yanuar-pratama-firdaus-iai-22445941/',
+    instagramUrl: 'https://www.instagram.com/aaksenstudio/',
+    avatar:
+      '/assets/aistudio/file_000000005e449211903cd17129af6ef2_e915da49.png',
+    portfolioProjects: [
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000007e2092118deb3c42c8e57b81_45a0f139.png',
+        projectName: 'Ruang Tamu & Area Terbuka Industrial',
+        location: 'Bandung',
+        roomType: 'Open-Plan Living Area',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000008d149211b7d2b58feedf8298_6b200eb2.png',
+        projectName: 'Ruang Makan & Dapur Terbuka',
+        location: 'Bandung',
+        roomType: 'Dining & Open Kitchen',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000a438921186eb4224047dac74_eef39018.png',
+        projectName: 'Tangga Baja & Dinding Bata Ekspos',
+        location: 'Bandung',
+        roomType: 'Steel Staircase & Exposed Brick',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000003d04921195ccab0bf7645693_bc76809c.png',
+        projectName: 'Kamar Tidur Utama Industrial Natural',
+        location: 'Bandung',
+        roomType: 'Master Bedroom',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000731892118510d29d7e186bb4_d03147fe.png',
+        projectName: 'Ruang Kerja Mezzanine',
+        location: 'Bandung',
+        roomType: 'Mezzanine Workspace',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000009f249211963a6e253e1a1e09_c6469b56.png',
+        projectName: 'Kamar Mandi Beton Natural',
+        location: 'Bandung',
+        roomType: 'Concrete Bathroom',
+      },
+    ],
+  },
+  {
+    id: 'rafael-arsono',
+    prefix: 'rafael',
+    name: 'Rafael Arsono',
+    studio: 'Rafael Miranti Architects',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 500 Jt – Rp 2,5 M+',
+    designFee: 'Mulai Rp 550 rb / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 750 Jt – Rp 3 M',
+    styleCategory: 'Industrial Modern',
+    styles: ['Industrial Tropis', 'Beton Ekspos', 'Tanaman Hijau'],
+    specialty: 'Rumah Tinggal, Kafe, Restoran & Ruang Komersial',
+    bio: 'Rafael Arsono memadukan karakter tegas beton dan besi dengan kehangatan kayu serta tanaman hijau. Cahaya alami dan keterhubungan antara ruang dalam dan luar membuat suasana terasa lebih segar dan terbuka.',
+    linkedinUrl: 'https://www.linkedin.com/in/rafael-arsono-3139499b/',
+    instagramUrl: 'https://www.instagram.com/rafaelmirantiarchitects/',
+    avatar: '/assets/aistudio/rafael-arsono_1e8f6d43.jpeg',
+    portfolioProjects: [
+      {
+        imageUrl:
+          '/assets/aistudio/Design-Anthology-2020-10-Jakarta-Hunter-_-Grower_11_65b940df.jpg',
+        projectName: 'Ruang Kafe Terbuka & Partisi Rak Tanaman',
+        location: 'Jakarta',
+        roomType: 'Open Café & Plant Partition',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/Design-Anthology-2020-10-Jakarta-Hunter-_-Grower_10_44844a5a.jpg',
+        projectName: 'Area Teras Semi-Outdoor Tropis',
+        location: 'Jakarta',
+        roomType: 'Semi-Outdoor Terrace',
+      },
+      {
+        imageUrl: '/assets/aistudio/image-asset_865231c2.jpeg',
+        projectName: 'Area Makan Utama Kafe Industrial',
+        location: 'Jakarta',
+        roomType: 'Main Café Dining Area',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/Design-Anthology-2020-10-Jakarta-Hunter-_-Grower_02_c189b742.jpg',
+        projectName: 'Area Bar Kopi & Rak Pajangan Kayu',
+        location: 'Jakarta',
+        roomType: 'Coffee Bar & Wood Display',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/Design-Anthology-2020-10-Jakarta-Hunter-_-Grower_09_c7c47e51.jpg',
+        projectName: 'Sudut Galeri Tanaman & Kolom Beton',
+        location: 'Jakarta',
+        roomType: 'Plant Gallery & Concrete Column',
+      },
+      {
+        imageUrl: '/assets/aistudio/image-asset__1__35f3dc9d.jpeg',
+        projectName: 'Sudut Duduk Kafe & Pencahayaan Alami',
+        location: 'Jakarta',
+        roomType: 'Sunlit Café Seating Corner',
+      },
+    ],
+  },
+  {
+    id: 'kezia-karin',
+    prefix: 'kezia',
+    name: 'Kezia Karin',
+    studio: 'KEZIA KARIN Studio',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 2 M – Rp 6 M+',
+    designFee: 'Mulai Rp 1 jt / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 1 M – Rp 5 M+',
+    styleCategory: 'Modern Luxury',
+    styles: ['Kemewahan Artistik', 'Marmer & Logam', 'Furnitur Eksklusif'],
+    specialty: 'Hunian Mewah, Apartemen, Hotel & Restoran',
+    bio: 'Kezia Karin menghadirkan kemewahan modern melalui perpaduan marmer, detail logam, dan furnitur yang dirancang khusus. Karya seni serta pencahayaan dekoratif menjadi bagian penting dalam membentuk karakter setiap ruangan.',
+    linkedinUrl: 'https://www.linkedin.com/in/kezia-karin-b71b3428/',
+    instagramUrl: 'https://www.instagram.com/keziakarin.studio/',
+    avatar:
+      '/assets/aistudio/From_the_archive_of__herworldindonesia_..._Should_I_wear_more_red_f5a68eaf.jpg',
+    portfolioProjects: [
+      {
+        imageUrl:
+          '/assets/aistudio/file_0000000018409211a20ac40a0794698d_8aee55b2.webp',
+        projectName: 'Grand Lobby & Area Resepsi Mewah',
+        location: 'Jakarta',
+        roomType: 'Grand Lobby & Reception',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000006d24921198b0ba775a781780_b0b2f4d3.webp',
+        projectName: 'Area Lounge Utama & Bar Marmer Geometris',
+        location: 'Jakarta',
+        roomType: 'Main Lounge & Marble Bar',
+      },
+      {
+        imageUrl: '/assets/aistudio/Archterior-01-4x3_7f18f991.webp',
+        projectName: 'Counter Bar Marmer & Panel Perforasi',
+        location: 'Jakarta',
+        roomType: 'Marble Bar Counter',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000efdc9211ba71926e758bce82_c36ec5fd.webp',
+        projectName: 'Ruang Duduk Simetris & Jendela Tinggi',
+        location: 'Jakarta',
+        roomType: 'Symmetric Lounge Area',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000001a08921199c1cff9971ffb5d_add4f1c3.webp',
+        projectName: 'Sky Lounge & Furnitur Beludru Zamrud',
+        location: 'Jakarta',
+        roomType: 'Sky Lounge & Emerald Seating',
+      },
+    ],
+  },
+  {
+    id: 'randy-halim',
+    prefix: 'randy',
+    name: 'Randy Halim',
+    studio: 'Rand Hal Interior Design',
+    city: 'Jakarta',
+    featuredOnHome: false,
+    projectBudget: 'Rp 1,5 M – Rp 5 M+',
+    designFee: 'Mulai Rp 850 rb / m²',
+    feeNote: 'Simulasi anggaran Archterior',
+    budgetFilter: 'Rp 1 M – Rp 5 M+',
+    styleCategory: 'Modern Luxury',
+    styles: ['Modern Luxury', 'Furnitur Artistik', 'Warna Hangat'],
+    specialty: 'Rumah Mewah, Apartemen & Ruang Komersial',
+    bio: 'Randy Halim menggabungkan furnitur modern, material marmer, dan koleksi karya seni dalam desain interiornya. Pemilihan warna, pencahayaan, dan dekorasi disesuaikan dengan selera penghuni sehingga setiap ruangan memiliki karakter tersendiri.',
+    linkedinUrl:
+      'https://www.linkedin.com/search/results/people/?keywords=Randy%20Halim%20Rand%20Hal',
+    instagramUrl: 'https://www.instagram.com/randhal.id/',
+    avatar:
+      '/assets/aistudio/SnapInsta.to_483023868_2402496153435969_8528983912841290385_n_907ff1f8.jpg',
+    portfolioProjects: [
+      {
+        imageUrl:
+          '/assets/aistudio/file_0000000045fc9211a566f1fed5ffd5ed_58568aee.png',
+        projectName: 'Ruang Tamu Double-Height & Galeri Seni',
+        location: 'Jakarta',
+        roomType: 'Double-Height Living Room',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000c85c92119d8072c22adb003f_bf9a38c3.png',
+        projectName: 'Ruang Makan & Dapur Marmer Artistik',
+        location: 'Jakarta',
+        roomType: 'Dining & Marble Kitchen',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_0000000002789211a4b4b137b8c99c70_d4384120.png',
+        projectName: 'Area Bar & Lounge Artistik',
+        location: 'Jakarta',
+        roomType: 'Artistic Bar & Lounge',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000006a889211bfbddc31c6ca5209_e5e663e3.png',
+        projectName: 'Ruang Keluarga & Rak Pajangan Kayu',
+        location: 'Jakarta',
+        roomType: 'Family Room & Display Wall',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_00000000e184921180f96badd230ddb5_704ebba7.png',
+        projectName: 'Kamar Tidur Utama & Walk-in Closet Mewah',
+        location: 'Jakarta',
+        roomType: 'Master Bedroom & Walk-in Closet',
+      },
+      {
+        imageUrl:
+          '/assets/aistudio/file_000000006c5c9211b8efccaa70d7c7b0_b9755409.png',
+        projectName: 'Ruang Tamu Utama & Tangga Marmer',
+        location: 'Jakarta',
+        roomType: 'Main Living & Marble Staircase',
       },
     ],
   },

@@ -344,9 +344,9 @@ function DesignerModalContent({
           </div>
 
           <p className="mb-5 mt-2.5 font-sans text-[11.5px] leading-relaxed text-[#7A746C]">
-            Angka di atas merupakan estimasi awal indikatif dan dapat berubah
-            sesuai luas ruang, kompleksitas desain, serta penawaran resmi dari
-            studio.
+            Angka di atas merupakan simulasi anggaran dari Archterior. Biaya
+            aktual dapat berbeda sesuai luas ruangan, pilihan material,
+            kompleksitas desain, dan penawaran resmi dari studio.
           </p>
 
           {/* 4. SIGNATURE STYLE TAGS & DESIGNER BIO */}

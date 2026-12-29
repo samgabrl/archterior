@@ -41,6 +41,7 @@ import {
 } from '@/src/utils/projectSubmission';
 import {
   VALIDATION_MESSAGES,
+  hasFormErrors,
   hasInvalidNameChars,
   hasNonDigitChars,
   isValidHttpUrl,
@@ -140,6 +141,7 @@ interface BriefFormErrors {
   referenceLinks?: Record<string, string>;
   preferredDate?: string;
   preferredTime?: string;
+  meetingCity?: string;
 }
 
 interface ParsedBudgetBound {
@@ -628,18 +630,26 @@ function DesignerCompareOverlay({
       nextErrors.referenceLinks = linkErrors;
     }
 
-    if (
-      formData.preferredDate.trim() &&
-      isPastConsultationDate(formData.preferredDate)
-    ) {
+    const hasDate = Boolean(formData.preferredDate.trim());
+    const hasTime = Boolean(formData.preferredTime.trim());
+
+    if (hasDate && isPastConsultationDate(formData.preferredDate)) {
       nextErrors.preferredDate = CONSULTATION_PAST_DATE_ERROR;
+    } else if (!hasDate && hasTime) {
+      nextErrors.preferredDate = VALIDATION_MESSAGES.preferredDateWithTime;
+    }
+
+    if (hasTime && !isValidConsultationTime(formData.preferredTime)) {
+      nextErrors.preferredTime = CONSULTATION_TIME_ERROR;
+    } else if (hasDate && !hasTime) {
+      nextErrors.preferredTime = VALIDATION_MESSAGES.preferredTimeWithDate;
     }
 
     if (
-      formData.preferredTime.trim() &&
-      !isValidConsultationTime(formData.preferredTime)
+      formData.consultationMethod === 'Tatap muka di studio' &&
+      !formData.meetingCity.trim()
     ) {
-      nextErrors.preferredTime = CONSULTATION_TIME_ERROR;
+      nextErrors.meetingCity = VALIDATION_MESSAGES.meetingCity;
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -653,6 +663,7 @@ function DesignerCompareOverlay({
         { key: 'landArea', elementId: 'brief-land-area' },
         { key: 'buildingArea', elementId: 'brief-building-area' },
         { key: 'referenceLinks', elementId: '' },
+        { key: 'meetingCity', elementId: 'brief-meeting-city' },
         { key: 'preferredDate', elementId: 'brief-preferred-date' },
         { key: 'preferredTime', elementId: 'brief-preferred-time' },
       ];
@@ -1992,12 +2003,21 @@ function DesignerCompareOverlay({
                             type="button"
                             role="radio"
                             aria-checked={isSelected}
-                            onClick={() =>
+                            onClick={() => {
                               setFormData((prev) => ({
                                 ...prev,
                                 consultationMethod: method,
-                              }))
-                            }
+                              }));
+                              if (
+                                method !== 'Tatap muka di studio' &&
+                                errors.meetingCity
+                              ) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  meetingCity: undefined,
+                                }));
+                              }
+                            }}
                             className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
                               isSelected
                                 ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
@@ -2017,21 +2037,47 @@ function DesignerCompareOverlay({
                         htmlFor="brief-meeting-city"
                         className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#5C5752]"
                       >
-                        Kota pertemuan yang diinginkan
+                        Kota pertemuan yang diinginkan{' '}
+                        <span className="text-[#8C6244]">*</span>
                       </label>
                       <input
                         id="brief-meeting-city"
                         type="text"
                         value={formData.meetingCity}
-                        onChange={(e) =>
+                        onChange={(e) => {
+                          const value = e.target.value;
                           setFormData((prev) => ({
                             ...prev,
-                            meetingCity: e.target.value,
-                          }))
-                        }
+                            meetingCity: value,
+                          }));
+                          if (errors.meetingCity && value.trim()) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              meetingCity: undefined,
+                            }));
+                          }
+                        }}
+                        onBlur={(e) => {
+                          if (!e.target.value.trim()) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              meetingCity: VALIDATION_MESSAGES.meetingCity,
+                            }));
+                          }
+                        }}
+                        aria-invalid={Boolean(errors.meetingCity)}
                         placeholder="Contoh: Jakarta Selatan atau Surakarta"
-                        className="mt-1.5 w-full border border-[#DFDBD4] bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:border-[#1A1816] focus:bg-[#FFFFFF] focus:outline-none"
+                        className={`mt-1.5 w-full border bg-[#FAF8F5] px-3.5 py-2.5 text-[14px] text-[#1A1816] placeholder:text-[#5C5752]/60 focus:bg-[#FFFFFF] focus:outline-none ${
+                          errors.meetingCity
+                            ? 'border-red-500'
+                            : 'border-[#DFDBD4] focus:border-[#1A1816]'
+                        }`}
                       />
+                      {errors.meetingCity && (
+                        <p className="mt-1.5 text-[12px] text-red-600">
+                          {errors.meetingCity}
+                        </p>
+                      )}
                       <p className="mt-1.5 text-[12px] leading-relaxed text-[#5C5752]">
                         {MEETING_CITY_NOTE}
                       </p>
@@ -2044,21 +2090,47 @@ function DesignerCompareOverlay({
                     selectedTime={formData.preferredTime}
                     onDateChange={(preferredDate) => {
                       setFormData((prev) => ({ ...prev, preferredDate }));
-                      if (errors.preferredDate) {
-                        setErrors((prev) => ({
+                      setErrors((prev) => {
+                        const nextPreferredTime =
+                          !preferredDate.trim() &&
+                          prev.preferredTime ===
+                            VALIDATION_MESSAGES.preferredTimeWithDate
+                            ? undefined
+                            : prev.preferredTime;
+                        if (
+                          !prev.preferredDate &&
+                          nextPreferredTime === prev.preferredTime
+                        ) {
+                          return prev;
+                        }
+                        return {
                           ...prev,
                           preferredDate: undefined,
-                        }));
-                      }
+                          preferredTime: nextPreferredTime,
+                        };
+                      });
                     }}
                     onTimeChange={(preferredTime) => {
                       setFormData((prev) => ({ ...prev, preferredTime }));
-                      if (errors.preferredTime) {
-                        setErrors((prev) => ({
+                      setErrors((prev) => {
+                        const nextPreferredDate =
+                          !preferredTime.trim() &&
+                          prev.preferredDate ===
+                            VALIDATION_MESSAGES.preferredDateWithTime
+                            ? undefined
+                            : prev.preferredDate;
+                        if (
+                          !prev.preferredTime &&
+                          nextPreferredDate === prev.preferredDate
+                        ) {
+                          return prev;
+                        }
+                        return {
                           ...prev,
                           preferredTime: undefined,
-                        }));
-                      }
+                          preferredDate: nextPreferredDate,
+                        };
+                      });
                     }}
                     variant="bordered"
                     dateError={errors.preferredDate}
@@ -2071,6 +2143,14 @@ function DesignerCompareOverlay({
 
               {/* Bagian Bawah: Aksi & Validasi */}
               <div className="space-y-3 border border-[#DFDBD4] bg-[#FFFFFF] p-5 sm:p-6">
+                {hasFormErrors(errors) && (
+                  <p
+                    role="alert"
+                    className="text-[12px] font-medium text-red-600"
+                  >
+                    {VALIDATION_MESSAGES.submitSummary}
+                  </p>
+                )}
                 <button
                   type="submit"
                   className="flex w-full cursor-pointer items-center justify-center bg-[#1A1816] px-6 py-4 font-sans text-[13px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#33302D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"

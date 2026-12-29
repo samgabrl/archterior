@@ -8,8 +8,14 @@ interface SmoothScrollProviderProps {
 }
 
 export const SCROLL_RESET_EVENT = 'archterior-scroll-reset';
+export const SCROLL_TO_EVENT = 'archterior-scroll-to';
 export const SCROLL_LOCK_EVENT = 'archterior-scroll-lock';
 export const SCROLL_UNLOCK_EVENT = 'archterior-scroll-unlock';
+
+export interface ScrollToEventDetail {
+  top: number;
+  immediate?: boolean;
+}
 
 export default function SmoothScrollProvider({
   isLocked = false,
@@ -60,7 +66,15 @@ export default function SmoothScrollProvider({
     rafId = window.requestAnimationFrame(raf);
 
     const handleScrollReset = () => {
+      lenis.resize();
       lenis.scrollTo(0, { immediate: true });
+    };
+    const handleScrollTo = (event: Event) => {
+      const detail = (event as CustomEvent<ScrollToEventDetail>).detail;
+      const targetTop = typeof detail?.top === 'number' ? detail.top : 0;
+      const immediate = detail?.immediate ?? true;
+      lenis.resize();
+      lenis.scrollTo(targetTop, { immediate });
     };
     const handleScrollLock = () => {
       externalLockCountRef.current += 1;
@@ -75,11 +89,13 @@ export default function SmoothScrollProvider({
     };
 
     window.addEventListener(SCROLL_RESET_EVENT, handleScrollReset);
+    window.addEventListener(SCROLL_TO_EVENT, handleScrollTo);
     window.addEventListener(SCROLL_LOCK_EVENT, handleScrollLock);
     window.addEventListener(SCROLL_UNLOCK_EVENT, handleScrollUnlock);
 
     return () => {
       window.removeEventListener(SCROLL_RESET_EVENT, handleScrollReset);
+      window.removeEventListener(SCROLL_TO_EVENT, handleScrollTo);
       window.removeEventListener(SCROLL_LOCK_EVENT, handleScrollLock);
       window.removeEventListener(SCROLL_UNLOCK_EVENT, handleScrollUnlock);
       window.cancelAnimationFrame(rafId);

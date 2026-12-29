@@ -32,6 +32,7 @@ import {
 } from '@/src/data/designers';
 import {
   VALIDATION_MESSAGES,
+  hasFormErrors,
   hasInvalidNameChars,
   hasNonDigitChars,
   isValidHttpUrl,
@@ -130,6 +131,7 @@ interface CareFormState {
 }
 
 interface CareFormErrors {
+  category?: string;
   designType?: string;
   architectId?: string;
   fullName?: string;
@@ -306,6 +308,9 @@ export default function ConsultationPage({
       reportType: nextType,
       category: TOPIC_OPTIONS[nextType][0],
     }));
+    if (errors.category) {
+      setErrors((prev) => ({ ...prev, category: undefined }));
+    }
   };
 
   const handleEvidenceLinkChange = (id: string, value: string) => {
@@ -386,6 +391,9 @@ export default function ConsultationPage({
     e.preventDefault();
 
     const nextErrors: CareFormErrors = {};
+    if (!formData.category.trim()) {
+      nextErrors.category = 'Mohon pilih topik.';
+    }
     if (!formData.designType.trim()) {
       nextErrors.designType = 'Pilih tipe desain terlebih dahulu.';
     }
@@ -423,6 +431,7 @@ export default function ConsultationPage({
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       const fieldOrder: { key: keyof CareFormErrors; elementId: string }[] = [
+        { key: 'category', elementId: 'care-field-category' },
         { key: 'designType', elementId: 'care-design-type' },
         { key: 'architectId', elementId: 'care-architect' },
         { key: 'fullName', elementId: 'care-full-name' },
@@ -745,7 +754,7 @@ export default function ConsultationPage({
                   </div>
 
                   {/* 2. Kategori Topik */}
-                  <div>
+                  <div id="care-field-category">
                     <span className="block text-[12px] font-medium text-[#1A1816]">
                       Kategori Topik
                     </span>
@@ -765,12 +774,18 @@ export default function ConsultationPage({
                               key={topic}
                               type="button"
                               aria-pressed={isSelected}
-                              onClick={() =>
+                              onClick={() => {
                                 setFormData((prev) => ({
                                   ...prev,
                                   category: topic,
-                                }))
-                              }
+                                }));
+                                if (errors.category) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    category: undefined,
+                                  }));
+                                }
+                              }}
                               className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
                                 isSelected
                                   ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
@@ -783,6 +798,11 @@ export default function ConsultationPage({
                         })}
                       </motion.div>
                     </AnimatePresence>
+                    {errors.category && (
+                      <p className="mt-1.5 text-[12px] text-red-600">
+                        {errors.category}
+                      </p>
+                    )}
                   </div>
 
                   {/* 3. Tipe Desain yang Dikeluhkan */}
@@ -805,6 +825,7 @@ export default function ConsultationPage({
                           }));
                         }
                       }}
+                      aria-invalid={Boolean(errors.designType)}
                       className={`mt-2 w-full rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] transition-colors focus:outline-none ${
                         errors.designType
                           ? 'border-red-500'
@@ -847,6 +868,7 @@ export default function ConsultationPage({
                           }));
                         }
                       }}
+                      aria-invalid={Boolean(errors.architectId)}
                       className={`mt-2 w-full rounded-lg border bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#1A1816] transition-colors focus:outline-none ${
                         errors.architectId
                           ? 'border-red-500'
@@ -1241,6 +1263,14 @@ export default function ConsultationPage({
 
                   {/* 8. Submit Pill Button */}
                   <div className="pt-2">
+                    {hasFormErrors(errors) && (
+                      <p
+                        role="alert"
+                        className="mb-3 text-[12px] font-medium text-red-600"
+                      >
+                        {VALIDATION_MESSAGES.submitSummary}
+                      </p>
+                    )}
                     <button
                       type="submit"
                       className="flex w-full cursor-pointer items-center justify-center rounded-full bg-[#1A1816] px-7 py-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5F2]"
@@ -1342,10 +1372,10 @@ export default function ConsultationPage({
                       Email
                     </p>
                     <a
-                      href="mailto:archterior.design@gmail.com"
+                      href="mailto:semi.gm27@gmail.com"
                       className="font-medium text-[#1A1816] transition-colors duration-200 hover:text-[#8C6244]"
                     >
-                      archterior.design@gmail.com
+                      semi.gm27@gmail.com
                     </a>
                   </div>
                 </li>

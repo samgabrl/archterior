@@ -108,10 +108,10 @@ export default function Footer({ onNavigate }: FooterProps) {
                   aria-hidden="true"
                 />
                 <a
-                  href="mailto:archterior.design@gmail.com"
+                  href="mailto:semi.gm27@gmail.com"
                   className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#FFFFFF]"
                 >
-                  archterior.design@gmail.com
+                  semi.gm27@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

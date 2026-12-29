@@ -13,6 +13,11 @@ export const VALIDATION_MESSAGES = {
     'Detail pengaduan atau saran wajib diisi (minimal 10 karakter).',
   positiveNumber:
     'Masukkan angka yang valid dan lebih besar dari 0.',
+  meetingCity: 'Mohon isi kota pertemuan yang diinginkan.',
+  preferredDateWithTime: 'Mohon pilih tanggal konsultasi.',
+  preferredTimeWithDate: 'Mohon pilih jam konsultasi.',
+  submitSummary:
+    'Mohon lengkapi atau perbaiki kolom yang ditandai merah sebelum melanjutkan.',
 } as const;
 
 export function sanitizeNameInput(value: string): string {
@@ -189,6 +194,19 @@ export function validateMinLength(
     return message;
   }
   return undefined;
+}
+
+export function hasFormErrors(errors: object): boolean {
+  return Object.values(errors as Record<string, unknown>).some((value) => {
+    if (!value) return false;
+    if (typeof value === 'string') return value.trim().length > 0;
+    if (typeof value === 'object') {
+      return Object.values(value as Record<string, unknown>).some(
+        (nested) => typeof nested === 'string' && nested.trim().length > 0
+      );
+    }
+    return false;
+  });
 }
 
 export function scrollAndFocusElement(elementId: string): void {

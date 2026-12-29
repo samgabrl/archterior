@@ -15,6 +15,11 @@ import DesignerCompareModal from '@/components/DesignerCompareModal';
 import { DesignerAvatar } from '@/components/DesignerMedia';
 import type { PageId } from '@/components/Header';
 import {
+  SCROLL_RESET_EVENT,
+  SCROLL_TO_EVENT,
+  type ScrollToEventDetail,
+} from '@/components/SmoothScrollProvider';
+import {
   DESIGNERS,
   STYLE_CATEGORY_SLUGS,
   type DesignStyleId,
@@ -257,16 +262,35 @@ export default function PortfolioPage({
     null
   );
   const directorySectionRef = useRef<HTMLElement | null>(null);
+  const savedCatalogScrollRef = useRef<number>(0);
+  const pendingScrollActionRef = useRef<
+    { type: 'top' } | { type: 'restore'; top: number } | null
+  >(null);
+
+  const performInstantScroll = (targetTop: number) => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({
+      top: targetTop,
+      left: 0,
+      behavior: 'instant' as ScrollBehavior,
+    });
+    if (targetTop === 0) {
+      window.dispatchEvent(new Event(SCROLL_RESET_EVENT));
+    } else {
+      window.dispatchEvent(
+        new CustomEvent<ScrollToEventDetail>(SCROLL_TO_EVENT, {
+          detail: { top: targetTop, immediate: true },
+        })
+      );
+    }
+  };
 
   useEffect(() => {
     if (!initialCategory) return;
-    const timer = window.setTimeout(() => {
-      directorySectionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    }, 340);
-    return () => window.clearTimeout(timer);
+    const rafId = window.requestAnimationFrame(() => {
+      performInstantScroll(0);
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [initialCategory]);
 
   const compareRawSnapshot = useSyncExternalStore(
@@ -346,23 +370,41 @@ export default function PortfolioPage({
     });
   }, [activeCategory]);
 
-  const scrollToDirectoryTop = () => {
+  const handleSelectCategory = (category: DesignStyleId | 'all') => {
+    if (activeCategory === null && typeof window !== 'undefined') {
+      savedCatalogScrollRef.current = window.scrollY;
+      pendingScrollActionRef.current = { type: 'top' };
+      performInstantScroll(0);
+      setActiveCategory(category);
+      return;
+    }
+
+    pendingScrollActionRef.current = null;
+    setActiveCategory(category);
     requestAnimationFrame(() => {
-      directorySectionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
+      performInstantScroll(0);
     });
   };
 
-  const handleSelectCategory = (category: DesignStyleId | 'all') => {
-    setActiveCategory(category);
-    scrollToDirectoryTop();
+  const handleBackToStyles = () => {
+    pendingScrollActionRef.current = {
+      type: 'restore',
+      top: savedCatalogScrollRef.current,
+    };
+    setActiveCategory(null);
   };
 
-  const handleBackToStyles = () => {
-    setActiveCategory(null);
-    scrollToDirectoryTop();
+  const handleViewTransitionExitComplete = () => {
+    const action = pendingScrollActionRef.current;
+    pendingScrollActionRef.current = null;
+    if (!action) return;
+
+    const targetTop = action.type === 'top' ? 0 : action.top;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        performInstantScroll(targetTop);
+      });
+    });
   };
 
   return (
@@ -374,7 +416,10 @@ export default function PortfolioPage({
         ref={directorySectionRef}
         className="scroll-mt-24 bg-[#FAF8F5] pb-16 md:pb-20"
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence
+          mode="wait"
+          onExitComplete={handleViewTransitionExitComplete}
+        >
           {activeCategory === null ? (
             <motion.div
               key="design-style-overview"
@@ -575,7 +620,7 @@ export default function PortfolioPage({
                         type="button"
                         role="tab"
                         aria-selected={isActive}
-                        onClick={() => setActiveCategory(item.id)}
+                        onClick={() => handleSelectCategory(item.id)}
                         className={`relative min-h-[38px] cursor-pointer rounded-full border px-4 py-1.5 font-sans text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] ${
                           isActive
                             ? 'border-[#1A1816] text-[#FFFFFF]'

@@ -45,6 +45,7 @@ import {
 } from '@/src/utils/projectSubmission';
 import {
   VALIDATION_MESSAGES,
+  hasFormErrors,
   hasInvalidNameChars,
   hasNonDigitChars,
   isValidHttpUrl,
@@ -169,6 +170,7 @@ interface FormErrors {
   referenceLinks?: Record<string, string>;
   preferredDate?: string;
   preferredTime?: string;
+  meetingCity?: string;
   consent?: string;
 }
 
@@ -522,18 +524,28 @@ export default function ContactCsPage() {
     if (Object.keys(linkErrors).length > 0) {
       next.referenceLinks = linkErrors;
     }
-    if (
-      formData.preferredDate.trim() &&
-      isPastConsultationDate(formData.preferredDate)
-    ) {
+    const hasDate = Boolean(formData.preferredDate.trim());
+    const hasTime = Boolean(formData.preferredTime.trim());
+
+    if (hasDate && isPastConsultationDate(formData.preferredDate)) {
       next.preferredDate = CONSULTATION_PAST_DATE_ERROR;
+    } else if (!hasDate && hasTime) {
+      next.preferredDate = VALIDATION_MESSAGES.preferredDateWithTime;
     }
-    if (
-      formData.preferredTime.trim() &&
-      !isValidConsultationTime(formData.preferredTime)
-    ) {
+
+    if (hasTime && !isValidConsultationTime(formData.preferredTime)) {
       next.preferredTime = CONSULTATION_TIME_ERROR;
+    } else if (hasDate && !hasTime) {
+      next.preferredTime = VALIDATION_MESSAGES.preferredTimeWithDate;
     }
+
+    if (
+      formData.consultationMethod === 'Tatap muka di studio' &&
+      !formData.meetingCity.trim()
+    ) {
+      next.meetingCity = VALIDATION_MESSAGES.meetingCity;
+    }
+
     if (!formData.consent) {
       next.consent =
         'Centang persetujuan terlebih dahulu sebelum mengirim formulir.';
@@ -561,6 +573,7 @@ export default function ContactCsPage() {
         'referenceLinks',
         'preferredDate',
         'preferredTime',
+        'meetingCity',
         'consent',
       ];
       const firstField = orderedKeys.find((key) => validationErrors[key]);
@@ -575,6 +588,10 @@ export default function ContactCsPage() {
       }
       if (firstField === 'preferredTime') {
         scrollAndFocusElement('cs-preferred-time');
+        return;
+      }
+      if (firstField === 'meetingCity') {
+        scrollAndFocusElement('cs-meeting-city');
         return;
       }
       if (firstField) {
@@ -1912,12 +1929,15 @@ export default function ContactCsPage() {
                                 type="button"
                                 role="radio"
                                 aria-checked={isSelected}
-                                onClick={() =>
+                                onClick={() => {
                                   setFormData((prev) => ({
                                     ...prev,
                                     consultationMethod: method,
-                                  }))
-                                }
+                                  }));
+                                  if (method !== 'Tatap muka di studio') {
+                                    clearError('meetingCity');
+                                  }
+                                }}
                                 className={`cursor-pointer rounded-full border px-4 py-2 font-sans text-[13px] font-medium transition-colors ${
                                   isSelected
                                     ? 'border-[#1A1816] bg-[#1A1816] text-[#FFFFFF]'
@@ -1936,21 +1956,47 @@ export default function ContactCsPage() {
                         selectedTime={formData.preferredTime}
                         onDateChange={(preferredDate) => {
                           setFormData((prev) => ({ ...prev, preferredDate }));
-                          if (errors.preferredDate) {
-                            setErrors((prev) => ({
+                          setErrors((prev) => {
+                            const nextPreferredTime =
+                              !preferredDate.trim() &&
+                              prev.preferredTime ===
+                                VALIDATION_MESSAGES.preferredTimeWithDate
+                                ? undefined
+                                : prev.preferredTime;
+                            if (
+                              !prev.preferredDate &&
+                              nextPreferredTime === prev.preferredTime
+                            ) {
+                              return prev;
+                            }
+                            return {
                               ...prev,
                               preferredDate: undefined,
-                            }));
-                          }
+                              preferredTime: nextPreferredTime,
+                            };
+                          });
                         }}
                         onTimeChange={(preferredTime) => {
                           setFormData((prev) => ({ ...prev, preferredTime }));
-                          if (errors.preferredTime) {
-                            setErrors((prev) => ({
+                          setErrors((prev) => {
+                            const nextPreferredDate =
+                              !preferredTime.trim() &&
+                              prev.preferredDate ===
+                                VALIDATION_MESSAGES.preferredDateWithTime
+                                ? undefined
+                                : prev.preferredDate;
+                            if (
+                              !prev.preferredTime &&
+                              nextPreferredDate === prev.preferredDate
+                            ) {
+                              return prev;
+                            }
+                            return {
                               ...prev,
                               preferredTime: undefined,
-                            }));
-                          }
+                              preferredDate: nextPreferredDate,
+                            };
+                          });
                         }}
                         variant="soft"
                         dateError={errors.preferredDate}
@@ -1966,21 +2012,42 @@ export default function ContactCsPage() {
                             htmlFor="cs-meeting-city"
                             className={LABEL_CLASS}
                           >
-                            Kota pertemuan yang diinginkan
+                            Kota pertemuan yang diinginkan{' '}
+                            <span className="text-red-600">*</span>
                           </label>
                           <input
                             id="cs-meeting-city"
                             type="text"
                             value={formData.meetingCity}
-                            onChange={(e) =>
+                            onChange={(e) => {
+                              const value = e.target.value;
                               setFormData((prev) => ({
                                 ...prev,
-                                meetingCity: e.target.value,
-                              }))
-                            }
+                                meetingCity: value,
+                              }));
+                              if (errors.meetingCity && value.trim()) {
+                                clearError('meetingCity');
+                              }
+                            }}
+                            onBlur={(e) => {
+                              if (!e.target.value.trim()) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  meetingCity: VALIDATION_MESSAGES.meetingCity,
+                                }));
+                              }
+                            }}
+                            aria-invalid={Boolean(errors.meetingCity)}
                             placeholder="Contoh: Jakarta Selatan atau Surakarta"
-                            className={INPUT_CLASS}
+                            className={`${INPUT_CLASS} ${
+                              errors.meetingCity ? ERROR_INPUT_CLASS : ''
+                            }`}
                           />
+                          {errors.meetingCity && (
+                            <p className="mt-1.5 font-sans text-xs text-red-600">
+                              {errors.meetingCity}
+                            </p>
+                          )}
                           <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#635F5A]">
                             {MEETING_CITY_NOTE}
                           </p>
@@ -2048,6 +2115,7 @@ export default function ContactCsPage() {
                               }));
                               clearError('consent');
                             }}
+                            aria-invalid={Boolean(errors.consent)}
                             className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#1A1816]/30 accent-[#1A1816]"
                           />
                           <span>
@@ -2064,6 +2132,14 @@ export default function ContactCsPage() {
                       </div>
 
                       <div>
+                        {hasFormErrors(errors) && (
+                          <p
+                            role="alert"
+                            className="mb-3 font-sans text-xs font-medium text-red-600"
+                          >
+                            {VALIDATION_MESSAGES.submitSummary}
+                          </p>
+                        )}
                         <button
                           type="submit"
                           className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#1A1816] px-7 py-3.5 font-sans text-sm font-medium text-[#FFFFFF] transition-all duration-200 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EDE7DF]"
@@ -2176,10 +2252,10 @@ export default function ContactCsPage() {
                       EMAIL
                     </p>
                     <a
-                      href="mailto:archterior.design@gmail.com"
+                      href="mailto:semi.gm27@gmail.com"
                       className="font-medium text-[#1A1816] transition-colors duration-200 hover:text-[#8A6B52]"
                     >
-                      archterior.design@gmail.com
+                      semi.gm27@gmail.com
                     </a>
                   </div>
                 </li>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
+import { DESIGNERS, STYLE_CATEGORIES } from '@/src/data/designers';
 
 interface HomeAboutTeaserProps {
   onLearnMore: () => void;
@@ -12,24 +13,26 @@ interface HomeAboutTeaserProps {
 const PLATFORM_HIGHLIGHTS = [
   {
     from: 0,
-    to: 9,
+    to: DESIGNERS.length,
     suffix: '',
     label: 'Desainer Interior Pilihan',
-    subtext: 'Seleksi ketat berdasarkan karya terbangun & karakter gaya',
+    subtext: `Seleksi ketat berdasarkan karya terbangun & ${STYLE_CATEGORIES.length} gaya desain`,
   },
   {
     from: 100,
     to: 0,
     suffix: '%',
     label: 'Biaya Rekomendasi Awal',
-    subtext: 'Seleksi rincian proyek & sesi Konsultasi Awal gratis bagi klien',
+    subtext:
+      'Tinjauan rincian proyek & diskusi awal bersama tim Archterior gratis',
   },
   {
     from: 0,
     to: 100,
     suffix: '%',
     label: 'Transparansi Estimasi',
-    subtext: 'Kisaran anggaran proyek & biaya studio terbuka sebelum kontak',
+    subtext:
+      'Kisaran anggaran proyek, jasa desain & tarif konsultasi terbuka di awal',
   },
 ] as const;
 

@@ -27,6 +27,7 @@ import type { PageId } from '@/components/Header';
 import { ARCHTERIOR_WA_NUMBER } from '@/src/config/consultation';
 import {
   DESIGNERS,
+  STYLE_CATEGORIES,
   type Designer,
 } from '@/src/data/designers';
 import {
@@ -92,7 +93,7 @@ const ORDERED_ARCHITECT_IDS = [
 
 const DEFAULT_COMPLAINT_STYLE = 'Umum / Tidak Spesifik';
 const COMPLAINT_STYLE_OPTIONS = [
-  ...Array.from(new Set(DESIGNERS.map((designer) => designer.styleCategory))),
+  ...STYLE_CATEGORIES,
   DEFAULT_COMPLAINT_STYLE,
 ];
 

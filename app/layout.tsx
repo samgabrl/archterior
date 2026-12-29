@@ -30,7 +30,7 @@ const jost = localFont({
 export const metadata: Metadata = {
   title: 'ARCHTERIOR - Pemilihan & Rekomendasi Desainer Interior Indonesia',
   description:
-    'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 18 interior desainer terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
+    'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 18 desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
   icons: {
     icon: '/assets/aistudio/archterior-favicon-dark_65ca353e.png',
     shortcut: '/assets/aistudio/archterior-favicon-dark_65ca353e.png',
@@ -39,14 +39,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'ARCHTERIOR - Pemilihan & Rekomendasi Desainer Interior Indonesia',
     description:
-      'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 18 interior desainer terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
+      'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 18 desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ARCHTERIOR - Pemilihan & Rekomendasi Desainer Interior Indonesia',
     description:
-      'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 18 interior desainer terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
+      'Platform pencarian dan rekomendasi desainer interior yang mempertemukan klien dengan 18 desainer interior terbaik di Indonesia berdasarkan kebutuhan ruang, karakter gaya, dan anggaran proyek.',
   },
 };
 

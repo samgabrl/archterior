@@ -419,20 +419,18 @@ function DesignerModalContent({
             {designer.bio}
           </p>
 
-          {/* 5. CONDITIONAL SOCIAL LINKS & PRIMARY MATCHMAKING CTA */}
+          {/* 5. SOCIAL LINKS & PRIMARY MATCHMAKING CTA */}
           <div className="mt-5 flex flex-wrap gap-2.5">
-            {designer.linkedinUrl && (
-              <a
-                href={designer.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-4 py-2 font-sans text-[13px] font-medium text-[#1A1816] transition-colors duration-200 hover:border-[#1A1816]/40 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
-              >
-                <Linkedin className="h-3.5 w-3.5 shrink-0" />
-                <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" />
-              </a>
-            )}
+            <a
+              href={designer.linkedinUrl?.trim() || 'https://www.linkedin.com/'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DFDBD4] bg-[#FFFFFF] px-4 py-2 font-sans text-[13px] font-medium text-[#1A1816] transition-colors duration-200 hover:border-[#1A1816]/40 hover:bg-[#F2EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816]"
+            >
+              <Linkedin className="h-3.5 w-3.5 shrink-0" />
+              <span>LinkedIn</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" />
+            </a>
 
             <a
               href={designer.instagramUrl}

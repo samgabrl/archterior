@@ -16,8 +16,13 @@ import { DesignerAvatar } from '@/components/DesignerMedia';
 import type { PageId } from '@/components/Header';
 import {
   DESIGNERS,
+  STYLE_CATEGORY_SLUGS,
+  type DesignStyleId,
   type Designer,
+  type DesignerStyleCategory,
 } from '@/src/data/designers';
+
+export type { DesignStyleId };
 
 interface PortfolioPageProps {
   onNavigate: (page: PageId) => void;
@@ -28,19 +33,11 @@ interface PortfolioPageProps {
   onCompareModalOpenChange?: (open: boolean) => void;
 }
 
-export type DesignStyleId =
-  | 'neo-classic'
-  | 'tropical-minimalist'
-  | 'mid-century-contemporary'
-  | 'japandi'
-  | 'industrial-modern'
-  | 'modern-luxury';
-
 type ActiveCategory = DesignStyleId | 'all' | null;
 
 interface DesignStyleGroup {
   id: DesignStyleId;
-  shortLabel: string;
+  shortLabel: DesignerStyleCategory;
   description: string;
   tags: readonly string[];
   leftImage: {
@@ -155,15 +152,7 @@ const DESIGN_STYLE_GROUPS: readonly DesignStyleGroup[] = [
 const QUICK_SWITCHER_ITEMS: readonly {
   id: DesignStyleId | 'all';
   label: string;
-}[] = [
-  { id: 'neo-classic', label: 'Neo-Classic' },
-  { id: 'tropical-minimalist', label: 'Tropical Minimalist' },
-  { id: 'mid-century-contemporary', label: 'Mid-Century & Contemporary' },
-  { id: 'japandi', label: 'Japandi' },
-  { id: 'industrial-modern', label: 'Industrial Modern' },
-  { id: 'modern-luxury', label: 'Modern Luxury' },
-  { id: 'all', label: 'Semua' },
-];
+}[] = [...STYLE_CATEGORY_SLUGS, { id: 'all', label: 'Semua' }];
 
 const COMPARE_STORAGE_KEY = 'archterior_compare_shortlist_v1';
 const COMPARE_CHANGE_EVENT = 'archterior-compare-shortlist-change';
@@ -173,10 +162,8 @@ export const COMPARE_LIMIT_MESSAGE =
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export const STYLE_LABEL_BY_DESIGNER_ID: Record<string, string> =
-  DESIGN_STYLE_GROUPS.reduce<Record<string, string>>((acc, group) => {
-    group.designerIds.forEach((id) => {
-      acc[id] = group.shortLabel;
-    });
+  DESIGNERS.reduce<Record<string, string>>((acc, designer) => {
+    acc[designer.id] = designer.styleCategory;
     return acc;
   }, {});
 
@@ -350,9 +337,13 @@ export default function PortfolioPage({
     const group = DESIGN_STYLE_GROUPS.find((item) => item.id === activeCategory);
     if (!group) return DESIGNERS;
 
-    return group.designerIds
-      .map((id) => DESIGNERS.find((designer) => designer.id === id))
-      .filter((designer): designer is Designer => Boolean(designer));
+    return DESIGNERS.filter(
+      (designer) => designer.styleCategory === group.shortLabel
+    ).sort((a, b) => {
+      const idxA = group.designerIds.indexOf(a.id);
+      const idxB = group.designerIds.indexOf(b.id);
+      return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+    });
   }, [activeCategory]);
 
   const scrollToDirectoryTop = () => {
@@ -419,7 +410,7 @@ export default function PortfolioPage({
                       transition={{ duration: 0.65, delay: 0.16, ease: EASE_OUT_EXPO }}
                       className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#635F5A] md:text-base"
                     >
-                      Jelajahi berbagai karakter dan aliran gaya desain interior
+                      Jelajahi berbagai karakter dan gaya desain interior
                       pilihan yang diseleksi untuk membantu Anda menemukan
                       estetika
                       ruang paling tepat sebelum terhubung dengan desainer

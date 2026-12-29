@@ -16,18 +16,19 @@ export const VALIDATION_MESSAGES = {
 } as const;
 
 export function sanitizeNameInput(value: string): string {
-  return value.replace(/[^a-zA-Z\s]/g, '');
+  return value.replace(/[^\p{L}\s]/gu, '');
 }
 
 export function hasInvalidNameChars(value: string): boolean {
-  return /[^a-zA-Z\s]/.test(value);
+  return /[^\p{L}\s]/u.test(value);
 }
 
 export function validateName(value: string): string | undefined {
-  if (hasInvalidNameChars(value)) {
+  const trimmed = value.trim();
+  if (!trimmed || !/^[\p{L}\s]+$/u.test(trimmed)) {
     return VALIDATION_MESSAGES.fullName;
   }
-  const compact = value.replace(/\s/g, '');
+  const compact = trimmed.replace(/\s/g, '');
   if (compact.length < 2) {
     return VALIDATION_MESSAGES.fullName;
   }
@@ -59,21 +60,54 @@ export function sanitizeEmailInput(value: string): string {
 }
 
 export function isValidEmailAddress(value: string): boolean {
-  const cleaned = sanitizeEmailInput(value);
-  if (!cleaned || !EMAIL_REGEX.test(cleaned)) {
+  if (!value || /\s/.test(value)) {
     return false;
   }
-  const parts = cleaned.split('@');
-  if (parts.length !== 2) return false;
-  const domain = parts[1];
+
+  const parts = value.split('@');
+  if (parts.length !== 2) {
+    return false;
+  }
+
+  const [localPart, domain] = parts;
+
   if (
-    !domain ||
-    domain.startsWith('.') ||
-    domain.endsWith('.') ||
-    domain.includes('..')
+    localPart.length < 1 ||
+    localPart.length > 64 ||
+    !/^[a-zA-Z0-9._%+-]+$/.test(localPart) ||
+    localPart.startsWith('.') ||
+    localPart.endsWith('.') ||
+    localPart.includes('..')
   ) {
     return false;
   }
+
+  if (!domain || domain.includes('..')) {
+    return false;
+  }
+
+  const segments = domain.split('.');
+  if (segments.length < 2) {
+    return false;
+  }
+
+  for (const segment of segments) {
+    if (
+      segment.length < 1 ||
+      segment.length > 63 ||
+      !/^[a-zA-Z0-9-]+$/.test(segment) ||
+      segment.startsWith('-') ||
+      segment.endsWith('-')
+    ) {
+      return false;
+    }
+  }
+
+  const tld = segments[segments.length - 1];
+  if (!/^[a-zA-Z]{2,}$/.test(tld)) {
+    return false;
+  }
+
   return true;
 }
 

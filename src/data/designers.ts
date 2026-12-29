@@ -4,17 +4,30 @@ export type BudgetFilterOption =
   | 'Rp 750 Jt – Rp 3 M'
   | 'Rp 1 M – Rp 5 M+';
 
-export type StyleCategoryOption =
-  | 'Semua Gaya'
-  | 'Contemporary & Eclectic'
-  | 'Tropical & Warm Modern'
-  | 'Modern Classic & Luxury'
-  | 'Japandi'
-  | 'Industrial Modern'
-  | 'Modern Luxury';
+export const STYLE_CATEGORIES = [
+  'Neo-Classic',
+  'Tropical Minimalist',
+  'Mid-Century & Contemporary',
+  'Japandi',
+  'Industrial Modern',
+  'Modern Luxury',
+] as const;
+
+export type DesignerStyleCategory = (typeof STYLE_CATEGORIES)[number];
+export type StyleCategoryOption = 'Semua Gaya' | DesignerStyleCategory;
+
+export const STYLE_CATEGORY_SLUGS = [
+  { id: 'neo-classic', label: 'Neo-Classic' },
+  { id: 'tropical-minimalist', label: 'Tropical Minimalist' },
+  { id: 'mid-century-contemporary', label: 'Mid-Century & Contemporary' },
+  { id: 'japandi', label: 'Japandi' },
+  { id: 'industrial-modern', label: 'Industrial Modern' },
+  { id: 'modern-luxury', label: 'Modern Luxury' },
+] as const satisfies readonly { id: string; label: DesignerStyleCategory }[];
+
+export type DesignStyleId = (typeof STYLE_CATEGORY_SLUGS)[number]['id'];
 
 export type DesignerBudgetTier = Exclude<BudgetFilterOption, 'Semua Budget'>;
-export type DesignerStyleCategory = Exclude<StyleCategoryOption, 'Semua Gaya'>;
 
 export interface PortfolioProject {
   imageUrl: string;
@@ -57,7 +70,7 @@ export interface Designer {
   styles: string[];
   specialty: string;
   bio: string;
-  linkedinUrl: string | null;
+  linkedinUrl: string;
   instagramUrl: string;
   avatar: string;
   portfolioProjects: PortfolioProject[];
@@ -149,12 +162,7 @@ export const BUDGET_FILTER_OPTIONS: BudgetFilterOption[] = [
 
 export const STYLE_CATEGORY_OPTIONS: StyleCategoryOption[] = [
   'Semua Gaya',
-  'Contemporary & Eclectic',
-  'Tropical & Warm Modern',
-  'Modern Classic & Luxury',
-  'Japandi',
-  'Industrial Modern',
-  'Modern Luxury',
+  ...STYLE_CATEGORIES,
 ];
 
 export const PROPERTY_TYPES = [
@@ -187,7 +195,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 450 rb / m²',
     feeNote: '8% – 12% RAB',
     budgetFilter: 'Rp 400 Jt – Rp 1,5 M',
-    styleCategory: 'Contemporary & Eclectic',
+    styleCategory: 'Mid-Century & Contemporary',
     styles: [
       'Mid-Century Modern',
       'Walnut & Marmer Hijau',
@@ -242,7 +250,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 550 rb / m²',
     feeNote: '8% – 12% RAB',
     budgetFilter: 'Rp 750 Jt – Rp 3 M',
-    styleCategory: 'Contemporary & Eclectic',
+    styleCategory: 'Mid-Century & Contemporary',
     styles: [
       'Kayu Walnut & Beton Ekspos',
       'Dinding Lengkung & Glass Block',
@@ -297,7 +305,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 600 rb / m²',
     feeNote: '8% – 12% RAB',
     budgetFilter: 'Rp 750 Jt – Rp 3 M',
-    styleCategory: 'Contemporary & Eclectic',
+    styleCategory: 'Neo-Classic',
     styles: [
       'Neo-Classic Monokrom',
       'Molding Klasik & Aksen Hitam',
@@ -357,7 +365,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 650 rb / m²',
     feeNote: '8% – 12% RAB',
     budgetFilter: 'Rp 750 Jt – Rp 3 M',
-    styleCategory: 'Tropical & Warm Modern',
+    styleCategory: 'Tropical Minimalist',
     styles: [
       'Tropical Minimalist',
       'Glass Block & Pergola Kayu',
@@ -417,7 +425,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 700 rb / m²',
     feeNote: '10% – 12% RAB',
     budgetFilter: 'Rp 1 M – Rp 5 M+',
-    styleCategory: 'Contemporary & Eclectic',
+    styleCategory: 'Mid-Century & Contemporary',
     styles: [
       'Mid-Century Tropis',
       'Terakota & Kayu Hangat',
@@ -477,7 +485,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 750 rb / m²',
     feeNote: '8% – 12% RAB',
     budgetFilter: 'Rp 1 M – Rp 5 M+',
-    styleCategory: 'Tropical & Warm Modern',
+    styleCategory: 'Tropical Minimalist',
     styles: [
       'Tropical Minimalist',
       'Kayu Jati & Rotan Alami',
@@ -485,7 +493,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     ],
     specialty: 'Vila Tropis, Hunian Privat & Ruang Keluarga Terbuka',
     bio: 'Vila dan hunian bergaya Tropical Minimalist dengan bukaan pintu kaca tinggi ke taman hijau, memadukan furnitur kayu jati dan rotan, plafon dua lantai yang lapang, panel kayu vertikal, serta kamar mandi bernuansa spa berjendela lengkung.',
-    linkedinUrl: null,
+    linkedinUrl: 'https://www.linkedin.com/',
     instagramUrl: 'https://www.instagram.com/dennygondo',
     avatar: '/images/designers/denny-avatar.jpg',
     portfolioProjects: [
@@ -537,7 +545,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 800 rb / m²',
     feeNote: '10% – 15% RAB',
     budgetFilter: 'Rp 1 M – Rp 5 M+',
-    styleCategory: 'Tropical & Warm Modern',
+    styleCategory: 'Tropical Minimalist',
     styles: [
       'Arsitektur Resor Tropis',
       'Sunken Lounge & Kolam Refleksi',
@@ -597,7 +605,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 850 rb / m²',
     feeNote: '10% – 15% RAB',
     budgetFilter: 'Rp 1 M – Rp 5 M+',
-    styleCategory: 'Modern Classic & Luxury',
+    styleCategory: 'Neo-Classic',
     styles: [
       'Neo-Classic Lembut',
       'Molding Krem & Parket Kayu',
@@ -605,7 +613,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     ],
     specialty: 'Hunian Neo-Klasik Modern, Apartemen Mewah & Residensial',
     bio: 'Hunian bergaya Neo-Classic modern bernuansa krem hangat yang memadukan profil dinding molding halus, lantai parket herringbone, kabinet kayu walnut, marmer alami, serta lampu gantung kuningan dalam pencahayaan alami yang terang.',
-    linkedinUrl: null,
+    linkedinUrl: 'https://www.linkedin.com/',
     instagramUrl: 'https://www.instagram.com/viviannefaye',
     avatar: '/images/designers/vivian-avatar.webp',
     portfolioProjects: [
@@ -657,7 +665,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     designFee: 'Mulai Rp 850 rb / m²',
     feeNote: '10% – 15% RAB',
     budgetFilter: 'Rp 1 M – Rp 5 M+',
-    styleCategory: 'Modern Classic & Luxury',
+    styleCategory: 'Neo-Classic',
     styles: [
       'Neo-Classic Elegan',
       'Aksen Perunggu & Plafon Emas',
@@ -665,7 +673,7 @@ const RAW_DESIGNERS: Omit<Designer, 'portfolioImages' | 'consultation'>[] = [
     ],
     specialty: 'Hunian Neo-Klasik Mewah, Ruang Tamu Formal & Residensial',
     bio: 'Hunian bergaya Neo-Classic mewah yang menonjolkan detail garis logam perunggu pada dinding krem, plafon coffered bernuansa emas, cermin dinding berukuran besar, serta perpaduan furnitur kayu gelap dan kain taupe yang tenang.',
-    linkedinUrl: null,
+    linkedinUrl: 'https://www.linkedin.com/',
     instagramUrl: 'https://www.instagram.com/shirleygouw_interior',
     avatar: '/images/designers/shirley-avatar.jpg',
     portfolioProjects: [
@@ -1418,13 +1426,13 @@ export const CURATION_PILLARS: CurationPillar[] = [
     code: '01',
     title: 'Rekam Jejak Terbangun',
     description:
-      'Setiap interior desainer dalam direktori Archterior dipilih berdasarkan portofolio proyek nyata, bukan sekadar konsep visual, dengan standar eksekusi detail yang telah teruji di proyek residensial, komersial, maupun hospitality.',
+      'Setiap desainer interior dalam direktori Archterior dipilih berdasarkan portofolio proyek nyata, bukan sekadar konsep visual, dengan standar eksekusi detail yang telah teruji di proyek residensial, komersial, maupun hospitality.',
   },
   {
     code: '02',
     title: 'Kejujuran Karakter Gaya',
     description:
-      'Kami memetakan identitas desain masing-masing desainer secara jernih, mulai dari Contemporary & Eclectic, Tropical & Warm Modern, Modern Classic & Luxury, Japandi, Industrial Modern, hingga Modern Luxury, sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
+      'Kami memetakan identitas desain masing-masing desainer secara jernih, mulai dari Neo-Classic, Tropical Minimalist, Mid-Century & Contemporary, Japandi, Industrial Modern, hingga Modern Luxury, sehingga klien tidak salah memilih desainer di luar kekuatan utamanya.',
   },
   {
     code: '03',

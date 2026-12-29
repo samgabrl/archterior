@@ -14,7 +14,7 @@ const PLATFORM_HIGHLIGHTS = [
     from: 0,
     to: 9,
     suffix: '',
-    label: 'Interior Desainer Pilihan',
+    label: 'Desainer Interior Pilihan',
     subtext: 'Seleksi ketat berdasarkan karya terbangun & karakter gaya',
   },
   {

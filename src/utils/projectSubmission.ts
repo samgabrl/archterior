@@ -307,11 +307,7 @@ export function buildProjectWhatsAppDraft(
   }
 
   sections.push(
-    [
-      'BIAYA PENGAJUAN',
-      '- Pengajuan proyek dan diskusi awal: Gratis',
-      '- Biaya yang perlu dibayar sekarang: Rp0',
-    ].join('\n')
+    'Diskusi awal bersama tim Archterior tidak dikenakan biaya. Tarif konsultasi desainer akan dikonfirmasi sebelum pembayaran.'
   );
 
   sections.push(

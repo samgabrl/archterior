@@ -19,12 +19,14 @@ import {
   SCROLL_UNLOCK_EVENT,
 } from '@/components/SmoothScrollProvider';
 import ConsultationSchedulePicker, {
+  CONSULTATION_PAST_DATE_ERROR,
   CONSULTATION_TIME_ERROR,
   formatSchedulePreference,
+  isPastConsultationDate,
   isValidConsultationTime,
 } from '@/components/ConsultationSchedulePicker';
 import SubmissionPricingSummary from '@/components/SubmissionPricingSummary';
-import type { Designer } from '@/src/data/designers';
+import { STYLE_CATEGORIES, type Designer } from '@/src/data/designers';
 import {
   CONSULTATION_PRICE_PENDING_TEXT,
   getConsultationSummaryRange,
@@ -67,11 +69,7 @@ interface DesignerCompareModalProps {
   onBriefBack?: () => void;
 }
 
-const ORDERED_STYLE_CATEGORIES = [
-  'Mid-Century & Contemporary',
-  'Neo-Classic',
-  'Tropical Minimalist',
-] as const;
+const ORDERED_STYLE_CATEGORIES = STYLE_CATEGORIES;
 
 const BRIEF_PROPERTY_TYPES = [
   'Rumah Tinggal',
@@ -140,6 +138,7 @@ interface BriefFormErrors {
   landArea?: string;
   buildingArea?: string;
   referenceLinks?: Record<string, string>;
+  preferredDate?: string;
   preferredTime?: string;
 }
 
@@ -630,6 +629,13 @@ function DesignerCompareOverlay({
     }
 
     if (
+      formData.preferredDate.trim() &&
+      isPastConsultationDate(formData.preferredDate)
+    ) {
+      nextErrors.preferredDate = CONSULTATION_PAST_DATE_ERROR;
+    }
+
+    if (
       formData.preferredTime.trim() &&
       !isValidConsultationTime(formData.preferredTime)
     ) {
@@ -647,6 +653,7 @@ function DesignerCompareOverlay({
         { key: 'landArea', elementId: 'brief-land-area' },
         { key: 'buildingArea', elementId: 'brief-building-area' },
         { key: 'referenceLinks', elementId: '' },
+        { key: 'preferredDate', elementId: 'brief-preferred-date' },
         { key: 'preferredTime', elementId: 'brief-preferred-time' },
       ];
       const firstInvalid = fieldOrder.find((item) => nextErrors[item.key]);
@@ -2035,9 +2042,15 @@ function DesignerCompareOverlay({
                   <ConsultationSchedulePicker
                     selectedDate={formData.preferredDate}
                     selectedTime={formData.preferredTime}
-                    onDateChange={(preferredDate) =>
-                      setFormData((prev) => ({ ...prev, preferredDate }))
-                    }
+                    onDateChange={(preferredDate) => {
+                      setFormData((prev) => ({ ...prev, preferredDate }));
+                      if (errors.preferredDate) {
+                        setErrors((prev) => ({
+                          ...prev,
+                          preferredDate: undefined,
+                        }));
+                      }
+                    }}
                     onTimeChange={(preferredTime) => {
                       setFormData((prev) => ({ ...prev, preferredTime }));
                       if (errors.preferredTime) {
@@ -2048,6 +2061,8 @@ function DesignerCompareOverlay({
                       }
                     }}
                     variant="bordered"
+                    dateError={errors.preferredDate}
+                    dateTriggerId="brief-preferred-date"
                     timeError={errors.preferredTime}
                     timeTriggerId="brief-preferred-time"
                   />

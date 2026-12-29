@@ -62,6 +62,26 @@ export const CONSULTATION_MINUTES: readonly string[] = Array.from(
 export const CONSULTATION_TIME_ERROR =
   'Jam konsultasi tersedia antara 09:00 hingga 17:00 WIB.';
 
+export const CONSULTATION_PAST_DATE_ERROR =
+  'Tanggal konsultasi tidak boleh sebelum hari ini (WIB).';
+
+export function getTodayWib(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
+export function isPastConsultationDate(isoDate: string): boolean {
+  const trimmed = isoDate.trim();
+  if (!trimmed) return false;
+  const parsed = parseIsoDate(trimmed);
+  if (!parsed) return true;
+  return trimmed < getTodayWib();
+}
+
 function parseTimeValue(
   timeValue: string
 ): { hour: string; minute: string } | null {
@@ -128,12 +148,35 @@ export function formatSchedulePreference(
   return formattedDate || formattedTime || '';
 }
 
+interface PopoverPlacement {
+  openUpward: boolean;
+  maxHeight: number;
+}
+
+function computePopoverPlacement(
+  triggerEl: HTMLElement | null,
+  minPreferredHeight: number
+): PopoverPlacement {
+  if (typeof window === 'undefined' || !triggerEl) {
+    return { openUpward: false, maxHeight: minPreferredHeight };
+  }
+  const rect = triggerEl.getBoundingClientRect();
+  const spaceBelow = window.innerHeight - rect.bottom;
+  const spaceAbove = rect.top;
+  const openUpward = spaceBelow < minPreferredHeight && spaceAbove > spaceBelow;
+  const availableSpace = openUpward ? spaceAbove : spaceBelow;
+  const maxHeight = Math.max(180, Math.floor(availableSpace - 16));
+  return { openUpward, maxHeight };
+}
+
 interface ConsultationSchedulePickerProps {
   selectedDate: string;
   selectedTime: string;
   onDateChange: (isoDate: string) => void;
   onTimeChange: (timeValue: string) => void;
   variant?: 'soft' | 'bordered';
+  dateError?: string;
+  dateTriggerId?: string;
   timeError?: string;
   timeTriggerId?: string;
 }
@@ -144,21 +187,43 @@ export default function ConsultationSchedulePicker({
   onDateChange,
   onTimeChange,
   variant = 'soft',
+  dateError,
+  dateTriggerId,
   timeError,
   timeTriggerId,
 }: ConsultationSchedulePickerProps) {
   const [openMenu, setOpenMenu] = useState<'date' | 'time' | null>(null);
+  const [todayIso, setTodayIso] = useState<string>(() => getTodayWib());
+  const [datePlacement, setDatePlacement] = useState<PopoverPlacement>({
+    openUpward: false,
+    maxHeight: 360,
+  });
+  const [timePlacement, setTimePlacement] = useState<PopoverPlacement>({
+    openUpward: false,
+    maxHeight: 300,
+  });
   const [viewMonth, setViewMonth] = useState<{
     year: number;
     monthIndex: number;
   }>(() => {
-    const parsed = parseIsoDate(selectedDate);
-    if (parsed) return { year: parsed.year, monthIndex: parsed.monthIndex };
+    const parsedSelected = parseIsoDate(selectedDate);
+    if (parsedSelected) {
+      return {
+        year: parsedSelected.year,
+        monthIndex: parsedSelected.monthIndex,
+      };
+    }
+    const parsedToday = parseIsoDate(getTodayWib());
+    if (parsedToday) {
+      return { year: parsedToday.year, monthIndex: parsedToday.monthIndex };
+    }
     const now = new Date();
     return { year: now.getFullYear(), monthIndex: now.getMonth() };
   });
 
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const dateTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const timeTriggerRef = useRef<HTMLButtonElement | null>(null);
   const hourListRef = useRef<HTMLDivElement | null>(null);
   const minuteListRef = useRef<HTMLDivElement | null>(null);
 
@@ -211,6 +276,25 @@ export default function ConsultationSchedulePicker({
   }, [openMenu]);
 
   const today = useMemo(() => {
+    const parsed = parseIsoDate(todayIso);
+    if (parsed) {
+      return {
+        year: parsed.year,
+        monthIndex: parsed.monthIndex,
+        day: parsed.day,
+        iso: todayIso,
+      };
+    }
+    const fallbackIso = getTodayWib();
+    const fallbackParsed = parseIsoDate(fallbackIso);
+    if (fallbackParsed) {
+      return {
+        year: fallbackParsed.year,
+        monthIndex: fallbackParsed.monthIndex,
+        day: fallbackParsed.day,
+        iso: fallbackIso,
+      };
+    }
     const now = new Date();
     return {
       year: now.getFullYear(),
@@ -218,7 +302,13 @@ export default function ConsultationSchedulePicker({
       day: now.getDate(),
       iso: toIsoDate(now.getFullYear(), now.getMonth(), now.getDate()),
     };
-  }, []);
+  }, [todayIso]);
+
+  const resolvedDateError =
+    dateError ||
+    (selectedDate.trim() && selectedDate.trim() < today.iso
+      ? CONSULTATION_PAST_DATE_ERROR
+      : '');
 
   useEffect(() => {
     if (!openMenu) return;
@@ -239,11 +329,23 @@ export default function ConsultationSchedulePicker({
       }
     };
 
+    const handleReposition = () => {
+      if (openMenu === 'date') {
+        setDatePlacement(computePopoverPlacement(dateTriggerRef.current, 360));
+      } else if (openMenu === 'time') {
+        setTimePlacement(computePopoverPlacement(timeTriggerRef.current, 300));
+      }
+    };
+
     document.addEventListener('mousedown', handleMouseDown);
     document.addEventListener('keydown', handleKeyDown, true);
+    window.addEventListener('resize', handleReposition);
+    window.addEventListener('scroll', handleReposition, true);
     return () => {
       document.removeEventListener('mousedown', handleMouseDown);
       document.removeEventListener('keydown', handleKeyDown, true);
+      window.removeEventListener('resize', handleReposition);
+      window.removeEventListener('scroll', handleReposition, true);
     };
   }, [openMenu]);
 
@@ -283,13 +385,32 @@ export default function ConsultationSchedulePicker({
       setOpenMenu(null);
       return;
     }
-    const parsed = parseIsoDate(selectedDate);
-    if (parsed) {
-      setViewMonth({ year: parsed.year, monthIndex: parsed.monthIndex });
-    } else {
-      setViewMonth({ year: today.year, monthIndex: today.monthIndex });
+    const freshTodayIso = getTodayWib();
+    setTodayIso(freshTodayIso);
+    const parsedFreshToday = parseIsoDate(freshTodayIso);
+    const parsedSelected = parseIsoDate(selectedDate);
+    if (parsedSelected) {
+      setViewMonth({
+        year: parsedSelected.year,
+        monthIndex: parsedSelected.monthIndex,
+      });
+    } else if (parsedFreshToday) {
+      setViewMonth({
+        year: parsedFreshToday.year,
+        monthIndex: parsedFreshToday.monthIndex,
+      });
     }
+    setDatePlacement(computePopoverPlacement(dateTriggerRef.current, 360));
     setOpenMenu('date');
+  };
+
+  const handleToggleTime = () => {
+    if (openMenu === 'time') {
+      setOpenMenu(null);
+      return;
+    }
+    setTimePlacement(computePopoverPlacement(timeTriggerRef.current, 300));
+    setOpenMenu('time');
   };
 
   const handlePrevMonth = () => {
@@ -366,12 +487,23 @@ export default function ConsultationSchedulePicker({
         {/* Left: Date Trigger + Custom Calendar Popover */}
         <div className="relative">
           <button
+            ref={dateTriggerRef}
+            id={dateTriggerId}
             type="button"
             onClick={handleToggleDate}
             aria-expanded={openMenu === 'date'}
             aria-haspopup="dialog"
+            aria-describedby={
+              resolvedDateError && dateTriggerId
+                ? `${dateTriggerId}-error`
+                : undefined
+            }
             className={`${triggerBaseClass} ${
-              openMenu === 'date' ? 'border-[#1A1816] bg-[#FFFFFF]' : ''
+              resolvedDateError
+                ? 'border-red-500 hover:border-red-500 focus-visible:ring-red-500/30'
+                : openMenu === 'date'
+                  ? 'border-[#1A1816] bg-[#FFFFFF]'
+                  : ''
             }`}
           >
             <span className="flex min-w-0 items-center gap-2.5">
@@ -395,16 +527,41 @@ export default function ConsultationSchedulePicker({
             />
           </button>
 
+          {resolvedDateError && (
+            <p
+              id={dateTriggerId ? `${dateTriggerId}-error` : undefined}
+              className="mt-1.5 font-sans text-[12px] text-red-600"
+            >
+              {resolvedDateError}
+            </p>
+          )}
+
           <AnimatePresence>
             {openMenu === 'date' && (
               <motion.div
                 role="dialog"
                 aria-label="Pilih tanggal konsultasi"
-                initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                data-lenis-prevent
+                data-lenis-prevent-wheel
+                data-lenis-prevent-touch
+                initial={{
+                  opacity: 0,
+                  y: datePlacement.openUpward ? -6 : 6,
+                  scale: 0.98,
+                }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                exit={{
+                  opacity: 0,
+                  y: datePlacement.openUpward ? -4 : 4,
+                  scale: 0.98,
+                }}
                 transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute left-0 top-full z-50 mt-2 w-full min-w-[272px] max-w-[320px] rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-4 shadow-[0_14px_38px_rgba(26,24,22,0.14)]"
+                style={{ maxHeight: `${datePlacement.maxHeight}px` }}
+                className={`absolute left-0 z-50 max-h-[calc(100vh-2rem)] w-full min-w-[272px] max-w-[320px] overflow-y-auto overscroll-contain rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-4 shadow-[0_14px_38px_rgba(26,24,22,0.14)] ${
+                  datePlacement.openUpward
+                    ? 'bottom-full mb-2'
+                    : 'top-full mt-2'
+                }`}
               >
                 {/* Header: Prev / Month Year / Next */}
                 <div className="flex items-center justify-between gap-2 pb-3">
@@ -488,11 +645,10 @@ export default function ConsultationSchedulePicker({
         {/* Right: Time Trigger + Custom 2-Column Hour/Minute Popover */}
         <div className="relative">
           <button
+            ref={timeTriggerRef}
             id={timeTriggerId}
             type="button"
-            onClick={() =>
-              setOpenMenu((prev) => (prev === 'time' ? null : 'time'))
-            }
+            onClick={handleToggleTime}
             aria-expanded={openMenu === 'time'}
             aria-haspopup="dialog"
             aria-describedby={
@@ -543,11 +699,27 @@ export default function ConsultationSchedulePicker({
               <motion.div
                 role="dialog"
                 aria-label="Pilih jam konsultasi WIB"
-                initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                data-lenis-prevent
+                data-lenis-prevent-wheel
+                data-lenis-prevent-touch
+                initial={{
+                  opacity: 0,
+                  y: timePlacement.openUpward ? -6 : 6,
+                  scale: 0.98,
+                }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                exit={{
+                  opacity: 0,
+                  y: timePlacement.openUpward ? -4 : 4,
+                  scale: 0.98,
+                }}
                 transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute left-0 top-full z-50 mt-2 w-full min-w-[244px] rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-4 shadow-[0_14px_38px_rgba(26,24,22,0.14)] sm:left-auto sm:right-0 sm:w-[264px]"
+                style={{ maxHeight: `${timePlacement.maxHeight}px` }}
+                className={`absolute left-0 z-50 max-h-[calc(100vh-2rem)] w-full min-w-[244px] overflow-y-auto overscroll-contain rounded-2xl border border-[#DFDBD4] bg-[#FFFFFF] p-4 shadow-[0_14px_38px_rgba(26,24,22,0.14)] sm:left-auto sm:right-0 sm:w-[264px] ${
+                  timePlacement.openUpward
+                    ? 'bottom-full mb-2'
+                    : 'top-full mt-2'
+                }`}
               >
                 <p className="border-b border-[#EAE5DC] pb-2.5 font-sans text-[11.5px] font-medium text-[#7A746C]">
                   Jam operasional: 09:00 - 17:00 WIB

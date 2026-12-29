@@ -27,13 +27,15 @@ import {
   DesignerPortfolioImage,
 } from '@/components/DesignerMedia';
 import ConsultationSchedulePicker, {
+  CONSULTATION_PAST_DATE_ERROR,
   CONSULTATION_TIME_ERROR,
   formatSchedulePreference,
+  isPastConsultationDate,
   isValidConsultationTime,
 } from '@/components/ConsultationSchedulePicker';
 import SubmissionPricingSummary from '@/components/SubmissionPricingSummary';
 import { ARCHTERIOR_WA_NUMBER } from '@/src/config/consultation';
-import { DESIGNERS } from '@/src/data/designers';
+import { DESIGNERS, STYLE_CATEGORIES } from '@/src/data/designers';
 import {
   CONSIDERED_CONSULTATION_METHODS,
   MEETING_CITY_NOTE,
@@ -93,10 +95,7 @@ const ROOM_FACILITY_OPTIONS = [
 ] as const;
 
 const DEFAULT_STYLE_OPTION = 'Belum tahu';
-const STYLE_OPTIONS = [
-  ...Array.from(new Set(DESIGNERS.map((designer) => designer.styleCategory))),
-  DEFAULT_STYLE_OPTION,
-];
+const STYLE_OPTIONS = [...STYLE_CATEGORIES, DEFAULT_STYLE_OPTION];
 
 const BUDGET_RANGE_OPTIONS = [
   'Di bawah Rp 400 Jt',
@@ -168,6 +167,7 @@ interface FormErrors {
   budgetRange?: string;
   targetStart?: string;
   referenceLinks?: Record<string, string>;
+  preferredDate?: string;
   preferredTime?: string;
   consent?: string;
 }
@@ -523,6 +523,12 @@ export default function ContactCsPage() {
       next.referenceLinks = linkErrors;
     }
     if (
+      formData.preferredDate.trim() &&
+      isPastConsultationDate(formData.preferredDate)
+    ) {
+      next.preferredDate = CONSULTATION_PAST_DATE_ERROR;
+    }
+    if (
       formData.preferredTime.trim() &&
       !isValidConsultationTime(formData.preferredTime)
     ) {
@@ -553,6 +559,7 @@ export default function ContactCsPage() {
         'budgetRange',
         'targetStart',
         'referenceLinks',
+        'preferredDate',
         'preferredTime',
         'consent',
       ];
@@ -560,6 +567,10 @@ export default function ContactCsPage() {
       if (firstField === 'referenceLinks' && validationErrors.referenceLinks) {
         const firstLinkId = Object.keys(validationErrors.referenceLinks)[0];
         scrollAndFocusElement(`cs-reference-link-${firstLinkId}`);
+        return;
+      }
+      if (firstField === 'preferredDate') {
+        scrollAndFocusElement('cs-preferred-date');
         return;
       }
       if (firstField === 'preferredTime') {
@@ -1923,9 +1934,15 @@ export default function ContactCsPage() {
                       <ConsultationSchedulePicker
                         selectedDate={formData.preferredDate}
                         selectedTime={formData.preferredTime}
-                        onDateChange={(preferredDate) =>
-                          setFormData((prev) => ({ ...prev, preferredDate }))
-                        }
+                        onDateChange={(preferredDate) => {
+                          setFormData((prev) => ({ ...prev, preferredDate }));
+                          if (errors.preferredDate) {
+                            setErrors((prev) => ({
+                              ...prev,
+                              preferredDate: undefined,
+                            }));
+                          }
+                        }}
                         onTimeChange={(preferredTime) => {
                           setFormData((prev) => ({ ...prev, preferredTime }));
                           if (errors.preferredTime) {
@@ -1936,6 +1953,8 @@ export default function ContactCsPage() {
                           }
                         }}
                         variant="soft"
+                        dateError={errors.preferredDate}
+                        dateTriggerId="cs-preferred-date"
                         timeError={errors.preferredTime}
                         timeTriggerId="cs-preferred-time"
                       />

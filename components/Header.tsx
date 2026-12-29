@@ -4,8 +4,11 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import ArchteriorLogo from '@/components/ArchteriorLogo';
-import type { DesignStyleId } from '@/components/PortfolioPage';
-import { HEADER_NAV_LINKS } from '@/src/data/designers';
+import {
+  HEADER_NAV_LINKS,
+  STYLE_CATEGORY_SLUGS,
+  type DesignStyleId,
+} from '@/src/data/designers';
 
 export type PageId = 'home' | 'designer' | 'services' | 'about' | 'kontak' | 'contact';
 
@@ -15,14 +18,7 @@ interface HeaderProps {
   onSelectStyleCategory?: (styleId: DesignStyleId) => void;
 }
 
-const DESIGNER_STYLE_SUBMENU: readonly { id: DesignStyleId; label: string }[] = [
-  { id: 'mid-century-contemporary', label: 'Mid-Century & Contemporary' },
-  { id: 'neo-classic', label: 'Neo-Classic' },
-  { id: 'tropical-minimalist', label: 'Tropical Minimalist' },
-  { id: 'japandi', label: 'Japandi' },
-  { id: 'industrial-modern', label: 'Industrial Modern' },
-  { id: 'modern-luxury', label: 'Modern Luxury' },
-];
+const DESIGNER_STYLE_SUBMENU = STYLE_CATEGORY_SLUGS;
 
 export default function Header({
   activeSection,
@@ -231,10 +227,10 @@ export default function Header({
                 e.preventDefault();
                 handleLinkClick('designer');
               }}
-              aria-label="Buka Katalog Design Archterior"
+              aria-label="Buka Katalog Desain Archterior"
               className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#1A1816] px-5 py-2.5 font-sans text-[12.5px] font-medium text-[#FFFFFF] transition-[background-color,transform] duration-200 hover:bg-[#33302D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 lg:inline-flex"
             >
-              Katalog Design
+              Katalog Desain
             </a>
 
             <button

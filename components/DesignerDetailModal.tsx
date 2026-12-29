@@ -27,7 +27,14 @@ interface DesignerDetailModalProps {
   designer: Designer | null;
   onClose: () => void;
   onRequestConsultation: (designer: Designer) => void;
+  compareIds: string[];
+  onAddToCompare: (designer: Designer) => boolean;
+  onOpenCompare: () => void;
+  compareLimitMessage?: string;
 }
+
+const DEFAULT_COMPARE_LIMIT_MESSAGE =
+  'Anda bisa membandingkan hingga 3 desainer. Hapus salah satu untuk mengganti pilihan.';
 
 const SWIPE_THRESHOLD_PX = 40;
 
@@ -50,6 +57,10 @@ export default function DesignerDetailModal({
   designer,
   onClose,
   onRequestConsultation,
+  compareIds,
+  onAddToCompare,
+  onOpenCompare,
+  compareLimitMessage = DEFAULT_COMPARE_LIMIT_MESSAGE,
 }: DesignerDetailModalProps) {
   return (
     <AnimatePresence>
@@ -59,6 +70,10 @@ export default function DesignerDetailModal({
           designer={designer}
           onClose={onClose}
           onRequestConsultation={onRequestConsultation}
+          compareIds={compareIds}
+          onAddToCompare={onAddToCompare}
+          onOpenCompare={onOpenCompare}
+          compareLimitMessage={compareLimitMessage}
         />
       )}
     </AnimatePresence>
@@ -69,13 +84,51 @@ function DesignerModalContent({
   designer,
   onClose,
   onRequestConsultation,
+  compareIds,
+  onAddToCompare,
+  onOpenCompare,
+  compareLimitMessage,
 }: {
   designer: Designer;
   onClose: () => void;
   onRequestConsultation: (designer: Designer) => void;
+  compareIds: string[];
+  onAddToCompare: (designer: Designer) => boolean;
+  onOpenCompare: () => void;
+  compareLimitMessage: string;
 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [showCompareLimitAlert, setShowCompareLimitAlert] = useState(false);
+
+  const isInCompare = compareIds.includes(designer.id);
+  const compareCount = compareIds.length;
+  const visibleLimitAlert = showCompareLimitAlert && compareCount >= 3 && !isInCompare;
+
+  const handleCompareButtonClick = () => {
+    if (isInCompare) {
+      if (compareCount >= 2) {
+        onOpenCompare();
+      } else {
+        onClose();
+      }
+      return;
+    }
+
+    const added = onAddToCompare(designer);
+    if (added) {
+      setShowCompareLimitAlert(false);
+      onClose();
+    } else {
+      setShowCompareLimitAlert(true);
+    }
+  };
+
+  const compareButtonLabel = !isInCompare
+    ? 'Bandingkan dengan Desainer Lainnya'
+    : compareCount >= 2
+      ? `Lihat Perbandingan (${compareCount} Desainer)`
+      : '✓ Di Daftar Perbandingan · Pilih Desainer Lain';
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const touchCurrentRef = useRef<{ x: number; y: number } | null>(null);
@@ -447,6 +500,23 @@ function DesignerModalContent({
             <span>Ajukan Proyek dengan {designer.name}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
+
+          <button
+            type="button"
+            onClick={handleCompareButtonClick}
+            className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3.5 font-sans text-[14.5px] font-medium text-neutral-900 transition-colors duration-200 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1816] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
+          >
+            <span>{compareButtonLabel}</span>
+          </button>
+
+          {visibleLimitAlert && (
+            <p
+              role="alert"
+              className="mt-2.5 rounded-xl border border-[#DFDBD4] bg-[#F2EFEA] px-3.5 py-2.5 text-center font-sans text-[12px] leading-relaxed text-[#5C5752]"
+            >
+              {compareLimitMessage}
+            </p>
+          )}
         </div>
       </motion.div>
     </div>

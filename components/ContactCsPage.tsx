@@ -629,7 +629,7 @@ export default function ContactCsPage() {
                 transition={{ duration: 0.72, ease: EASE_OUT_EXPO }}
                 className="font-serif text-[42px] font-normal leading-[1.06] tracking-[-0.02em] text-[#1A1816] text-balance sm:text-[52px] lg:text-[58px]"
               >
-                Mari Diskusikan Ruang Anda.
+                Mari Diskusikan Ruang Anda dengan Tim Archterior.
               </motion.h1>
             </div>
 

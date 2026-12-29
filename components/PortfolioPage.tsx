@@ -24,6 +24,8 @@ interface PortfolioPageProps {
   onSelectDesigner: (designer: Designer) => void;
   onOpenGallery: (designer: Designer) => void;
   initialCategory?: DesignStyleId | 'all' | null;
+  isCompareModalOpen?: boolean;
+  onCompareModalOpenChange?: (open: boolean) => void;
 }
 
 export type DesignStyleId =
@@ -165,8 +167,8 @@ const QUICK_SWITCHER_ITEMS: readonly {
 
 const COMPARE_STORAGE_KEY = 'archterior_compare_shortlist_v1';
 const COMPARE_CHANGE_EVENT = 'archterior-compare-shortlist-change';
-const MAX_COMPARE_DESIGNERS = 3;
-const COMPARE_LIMIT_MESSAGE =
+export const MAX_COMPARE_DESIGNERS = 3;
+export const COMPARE_LIMIT_MESSAGE =
   'Anda bisa membandingkan hingga 3 desainer. Hapus salah satu untuk mengganti pilihan.';
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
@@ -178,7 +180,7 @@ export const STYLE_LABEL_BY_DESIGNER_ID: Record<string, string> =
     return acc;
   }, {});
 
-function subscribeCompareStorage(callback: () => void) {
+export function subscribeCompareStorage(callback: () => void) {
   if (typeof window === 'undefined') return () => {};
   const handleChange = () => callback();
   window.addEventListener('storage', handleChange);
@@ -189,7 +191,7 @@ function subscribeCompareStorage(callback: () => void) {
   };
 }
 
-function getCompareStorageSnapshot(): string {
+export function getCompareStorageSnapshot(): string {
   if (typeof window === 'undefined') return '[]';
   try {
     return window.localStorage.getItem(COMPARE_STORAGE_KEY) ?? '[]';
@@ -198,11 +200,11 @@ function getCompareStorageSnapshot(): string {
   }
 }
 
-function getCompareServerSnapshot(): string {
+export function getCompareServerSnapshot(): string {
   return '[]';
 }
 
-function writeCompareStorage(nextIds: string[]) {
+export function writeCompareStorage(nextIds: string[]) {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(nextIds));
@@ -212,11 +214,36 @@ function writeCompareStorage(nextIds: string[]) {
   }
 }
 
+export function parseCompareIds(rawSnapshot: string): string[] {
+  try {
+    const parsed: unknown = JSON.parse(rawSnapshot);
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set<string>();
+    const validIds: string[] = [];
+    for (const id of parsed) {
+      if (
+        typeof id === 'string' &&
+        !seen.has(id) &&
+        DESIGNERS.some((designer) => designer.id === id)
+      ) {
+        seen.add(id);
+        validIds.push(id);
+        if (validIds.length >= MAX_COMPARE_DESIGNERS) break;
+      }
+    }
+    return validIds;
+  } catch {
+    return [];
+  }
+}
+
 export default function PortfolioPage({
   onNavigate,
   onSelectDesigner,
   onOpenGallery,
   initialCategory = null,
+  isCompareModalOpen: controlledCompareModalOpen,
+  onCompareModalOpenChange,
 }: PortfolioPageProps) {
   const [activeCategory, setActiveCategory] = useState<ActiveCategory>(
     initialCategory ?? null
@@ -228,7 +255,17 @@ export default function PortfolioPage({
     setPrevInitialCategory(initialCategory);
     setActiveCategory(initialCategory ?? null);
   }
-  const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+  const [internalCompareModalOpen, setInternalCompareModalOpen] =
+    useState(false);
+  const isCompareModalOpen =
+    controlledCompareModalOpen ?? internalCompareModalOpen;
+  const setIsCompareModalOpen = (open: boolean) => {
+    if (onCompareModalOpenChange) {
+      onCompareModalOpenChange(open);
+    } else {
+      setInternalCompareModalOpen(open);
+    }
+  };
   const [compareLimitMessage, setCompareLimitMessage] = useState<string | null>(
     null
   );
@@ -251,28 +288,10 @@ export default function PortfolioPage({
     getCompareServerSnapshot
   );
 
-  const compareIds = useMemo(() => {
-    try {
-      const parsed: unknown = JSON.parse(compareRawSnapshot);
-      if (!Array.isArray(parsed)) return [];
-      const seen = new Set<string>();
-      const validIds: string[] = [];
-      for (const id of parsed) {
-        if (
-          typeof id === 'string' &&
-          !seen.has(id) &&
-          DESIGNERS.some((designer) => designer.id === id)
-        ) {
-          seen.add(id);
-          validIds.push(id);
-          if (validIds.length >= MAX_COMPARE_DESIGNERS) break;
-        }
-      }
-      return validIds;
-    } catch {
-      return [];
-    }
-  }, [compareRawSnapshot]);
+  const compareIds = useMemo(
+    () => parseCompareIds(compareRawSnapshot),
+    [compareRawSnapshot]
+  );
 
   const handleToggleCompare = (designer: Designer) => {
     if (compareIds.includes(designer.id)) {

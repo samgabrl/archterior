@@ -9,7 +9,6 @@ import {
 } from '@/src/utils/consultationPricing';
 import {
   NO_CANDIDATE_TEXT,
-  SUBMISSION_PAYMENT_NOTE,
   UNAVAILABLE_METHOD_MESSAGE,
   evaluateConsultationSelection,
   getDesignersAboveBudget,
@@ -229,28 +228,6 @@ export default function SubmissionPricingSummary({
           ruang atau rekomendasi desainer lain bersama tim Archterior.
         </p>
       )}
-
-      {/* Consistent Always-Free Summary Rows */}
-      <div
-        className={`mt-4 space-y-1.5 border-t pt-3.5 font-sans text-[13px] ${rowBorderClass}`}
-      >
-        <div className="flex items-baseline justify-between gap-3">
-          <span className="text-[#5C5752]">
-            Pengajuan proyek dan diskusi awal
-          </span>
-          <span className="font-medium text-[#1A1816]">Gratis</span>
-        </div>
-        <div className="flex items-baseline justify-between gap-3">
-          <span className="text-[#5C5752]">
-            Biaya yang perlu dibayar sekarang
-          </span>
-          <span className="font-semibold text-[#1A1816] tabular-nums">Rp0</span>
-        </div>
-      </div>
-
-      <p className="mt-3 font-sans text-[11.5px] leading-relaxed text-[#7A746C]">
-        {SUBMISSION_PAYMENT_NOTE}
-      </p>
     </div>
   );
 }

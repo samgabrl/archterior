@@ -1,12 +1,21 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import Header, { type PageId } from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import HomeAboutIntroSection from '@/components/HomeAboutIntroSection';
 import StudioSections from '@/components/StudioSections';
-import PortfolioPage, { type DesignStyleId } from '@/components/PortfolioPage';
+import PortfolioPage, {
+  COMPARE_LIMIT_MESSAGE,
+  MAX_COMPARE_DESIGNERS,
+  getCompareServerSnapshot,
+  getCompareStorageSnapshot,
+  parseCompareIds,
+  subscribeCompareStorage,
+  writeCompareStorage,
+  type DesignStyleId,
+} from '@/components/PortfolioPage';
 import ServicesPage from '@/components/ServicesPage';
 import AboutUsPage from '@/components/AboutUsPage';
 import ConsultationPage from '@/components/ConsultationPage';
@@ -69,8 +78,48 @@ export default function ArchteriorExperience() {
   );
   const [galleryDesigner, setGalleryDesigner] = useState<Designer | null>(null);
   const [briefDesigner, setBriefDesigner] = useState<Designer | null>(null);
+  const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
   const [initialStyleCategory, setInitialStyleCategory] =
     useState<DesignStyleId | null>(null);
+
+  const compareRawSnapshot = useSyncExternalStore(
+    subscribeCompareStorage,
+    getCompareStorageSnapshot,
+    getCompareServerSnapshot
+  );
+
+  const compareIds = useMemo(
+    () => parseCompareIds(compareRawSnapshot),
+    [compareRawSnapshot]
+  );
+
+  const handleAddToCompareFromProfile = (designer: Designer): boolean => {
+    if (compareIds.includes(designer.id)) {
+      return true;
+    }
+    if (compareIds.length >= MAX_COMPARE_DESIGNERS) {
+      return false;
+    }
+    writeCompareStorage([...compareIds, designer.id]);
+    return true;
+  };
+
+  const handleOpenCompareFromProfile = () => {
+    setSelectedDesigner(null);
+    setGalleryDesigner(null);
+    setBriefDesigner(null);
+    if (currentPage !== 'designer') {
+      setNavProgressKey((prev) => prev + 1);
+      setCurrentPage('designer');
+      if (typeof window !== 'undefined') {
+        const nextHash = PAGE_TO_HASH.designer;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash);
+        }
+      }
+    }
+    setIsCompareModalOpen(true);
+  };
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -100,6 +149,7 @@ export default function ArchteriorExperience() {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
     setBriefDesigner(null);
+    setIsCompareModalOpen(false);
     if (page === currentPage && initialStyleCategory === null) {
       if (typeof window !== 'undefined') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -123,6 +173,7 @@ export default function ArchteriorExperience() {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
     setBriefDesigner(null);
+    setIsCompareModalOpen(false);
     if (currentPage !== 'designer') {
       setNavProgressKey((prev) => prev + 1);
     }
@@ -139,6 +190,7 @@ export default function ArchteriorExperience() {
   const handleOpenDesignerBrief = (designer: Designer) => {
     setSelectedDesigner(null);
     setGalleryDesigner(null);
+    setIsCompareModalOpen(false);
     setBriefDesigner(designer);
   };
 
@@ -204,6 +256,8 @@ export default function ArchteriorExperience() {
                   onNavigate={handleNavigate}
                   onSelectDesigner={(designer) => setSelectedDesigner(designer)}
                   onOpenGallery={(designer) => setGalleryDesigner(designer)}
+                  isCompareModalOpen={isCompareModalOpen}
+                  onCompareModalOpenChange={setIsCompareModalOpen}
                 />
               </motion.div>
             ) : currentPage === 'services' ? (
@@ -249,6 +303,10 @@ export default function ArchteriorExperience() {
           designer={selectedDesigner}
           onClose={() => setSelectedDesigner(null)}
           onRequestConsultation={handleOpenDesignerBrief}
+          compareIds={compareIds}
+          onAddToCompare={handleAddToCompareFromProfile}
+          onOpenCompare={handleOpenCompareFromProfile}
+          compareLimitMessage={COMPARE_LIMIT_MESSAGE}
         />
 
         <PortfolioGalleryModal

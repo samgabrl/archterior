@@ -13,6 +13,7 @@ import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import DesignerCard from '@/components/DesignerCard';
 import DesignerCompareModal from '@/components/DesignerCompareModal';
 import { DesignerAvatar } from '@/components/DesignerMedia';
+import ShowcaseVideoSection from '@/components/ShowcaseVideoSection';
 import type { PageId } from '@/components/Header';
 import {
   SCROLL_RESET_EVENT,
@@ -493,6 +494,18 @@ export default function PortfolioPage({
                     />
                   </motion.div>
                 </div>
+              </div>
+
+              {/* Showcase Portofolio & Alur Pengajuan Video (Only in 6-Style Overview) */}
+              <div className="mx-auto max-w-7xl px-6 md:px-12">
+                <ShowcaseVideoSection
+                  id="designers-showcase-video"
+                  heading="Showcase Portofolio & Alur Pengajuan"
+                  description="Lihat ragam karya desainer interior Archterior serta panduan singkat mengajukan rincian proyek dan konsultasi."
+                  videoSrc="/videos/archterior-showcase.mp4"
+                  videoAriaLabel="Video showcase portofolio dan alur pengajuan Archterior"
+                  sectionClassName="border-t border-[#DFDBD4] bg-[#FAF8F5] py-12 md:py-16"
+                />
               </div>
 
               {/* 6 Full-Width Centered Design-Style Blocks */}

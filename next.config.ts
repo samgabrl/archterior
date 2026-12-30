@@ -1,5 +1,6 @@
 import type {NextConfig} from 'next';
 import {PHASE_DEVELOPMENT_SERVER} from 'next/constants';
+import legacyAssetPaths from './src/config/legacy-asset-paths.json';
 
 export default function createNextConfig(phase: string): NextConfig {
   const isDevServer = phase === PHASE_DEVELOPMENT_SERVER;
@@ -23,6 +24,17 @@ export default function createNextConfig(phase: string): NextConfig {
           pathname: '/**', // This allows any path under the hostname
         },
       ],
+    },
+    // Keep previously published image and video URLs working after the move.
+    async rewrites() {
+      return {
+        beforeFiles: [],
+        afterFiles: [],
+        fallback: Object.entries(legacyAssetPaths).map(([source, destination]) => ({
+          source,
+          destination,
+        })),
+      };
     },
     output: 'standalone',
     transpilePackages: ['motion'],

@@ -1,15 +1,15 @@
 import {
   ARCHTERIOR_WA_NUMBER,
   CONSULTATION_DURATION_MINUTES,
-} from '@/src/config/consultation';
+} from '@/config/consultation';
 import type {
   ConsultationMethod,
   Designer,
-} from '@/src/data/designers';
+} from '@/data/designers';
 import {
   getConsultationSummaryRange,
   getMethodPriceDisplay,
-} from '@/src/utils/consultationPricing';
+} from '@/utils/consultationPricing';
 
 export const CONSIDERED_CONSULTATION_METHODS = [
   'Belum menentukan',

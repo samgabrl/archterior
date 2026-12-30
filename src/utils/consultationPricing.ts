@@ -1,9 +1,9 @@
-import { IS_CONSULTATION_DEMO_MODE } from '@/src/config/consultation';
+import { IS_CONSULTATION_DEMO_MODE } from '@/config/consultation';
 import type {
   ConsultationMethod,
   ConsultationMethodPricing,
   Designer,
-} from '@/src/data/designers';
+} from '@/data/designers';
 
 export const CONSULTATION_PRICE_PENDING_TEXT = 'Konfirmasi dengan tim';
 export const CONSULTATION_PRICE_UNAVAILABLE_TEXT = 'Tidak tersedia';

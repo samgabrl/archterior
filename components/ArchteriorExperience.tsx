@@ -5,7 +5,7 @@ import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import Header, { type PageId } from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import HomeAboutIntroSection from '@/components/HomeAboutIntroSection';
-import HomeIntroVideoSection from '@/components/HomeIntroVideoSection';
+import ArchteriorVideoPlayer from '@/components/ArchteriorVideoPlayer';
 import StudioSections from '@/components/StudioSections';
 import PortfolioPage, {
   COMPARE_LIMIT_MESSAGE,
@@ -287,7 +287,13 @@ export default function ArchteriorExperience() {
                   onMoreAboutUs={() => handleNavigate('about')}
                 />
 
-                <HomeIntroVideoSection />
+                <ArchteriorVideoPlayer
+                  id="intro-video"
+                  src="/videos/archterior-intro.mp4"
+                  title="Mengenal Archterior"
+                  subtitle="Lihat bagaimana Archterior membantu Anda menemukan desainer interior yang sesuai gaya dan anggaran."
+                  sectionClassName="border-b border-[#E5E1DA] bg-[#FAF8F5] py-14 md:py-20 px-4 sm:px-6"
+                />
 
                 <StudioSections
                   onSelectStyleCategory={handleSelectStyleCategory}

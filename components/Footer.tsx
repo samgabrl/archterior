@@ -283,7 +283,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           </motion.div>
 
           <p className="font-sans text-[12.5px] text-[#D4CFC7]">
-            © 2027 Archterior. Seluruh Hak Cipta Dilindungi.
+            Copyright © 2027 · Samuel Gabriel Markus, Fauzia Dhiyaa&apos; Farros, S.Kom., M.Kom.
           </p>
         </div>
       </div>

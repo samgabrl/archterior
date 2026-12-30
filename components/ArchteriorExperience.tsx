@@ -5,6 +5,7 @@ import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import Header, { type PageId } from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import HomeAboutIntroSection from '@/components/HomeAboutIntroSection';
+import HomeIntroVideoSection from '@/components/HomeIntroVideoSection';
 import StudioSections from '@/components/StudioSections';
 import PortfolioPage, {
   COMPARE_LIMIT_MESSAGE,
@@ -285,6 +286,8 @@ export default function ArchteriorExperience() {
                 <HomeAboutIntroSection
                   onMoreAboutUs={() => handleNavigate('about')}
                 />
+
+                <HomeIntroVideoSection />
 
                 <StudioSections
                   onSelectStyleCategory={handleSelectStyleCategory}
